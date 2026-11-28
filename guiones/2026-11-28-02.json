@@ -5,15 +5,71 @@
   "desarrollo": "Pasó este sábado, en el estadio Centenario de Montevideo. Palmeiras le ganó uno a cero a Estudiantes de La Plata. ¿Y sabes cómo? Minuto cincuenta y dos: centro de Arthur, el colombiano Jhon Arias la peina de cabeza, y Ramón Sosa la manda adentro. Ojo con esto: en 1968, en este mismo estadio, Estudiantes le ganó la final al Palmeiras. Ahora es la cuarta Libertadores del Verdao, y la tercera para Abel Ferreira.",
   "cierre": "¿Abel Ferreira ya es el mejor técnico de la historia del Palmeiras? Comenta, y sígueme en 11 Records.",
   "imagenes": [
-    {"buscar": "Palmeiras Libertadores champions celebration", "debe": ["Palmeiras"], "wiki": "Sociedade Esportiva Palmeiras"},
-    {"buscar": "Estadio Centenario Montevideo", "debe": ["Centenario"], "wiki": "Estadio Centenario"},
-    {"buscar": "Estudiantes de La Plata team", "debe": ["Estudiantes"], "wiki": "Club Estudiantes de La Plata"},
-    {"buscar": "Jhon Arias footballer", "debe": ["Jhon", "Arias"], "wiki": "Jhon Arias"},
-    {"buscar": "Ramón Sosa footballer", "debe": ["Ramon", "Sosa"], "wiki": "Ramón Sosa"},
-    {"buscar": "Estadio Centenario Montevideo stands", "debe": ["Centenario", "Montevideo"]},
-    {"buscar": "Palmeiras Libertadores trophy", "debe": ["Palmeiras"]},
-    {"buscar": "Abel Ferreira Palmeiras", "debe": ["Abel", "Ferreira"], "wiki": "Abel Ferreira"},
-    {"buscar": "Palmeiras torcida Allianz Parque", "debe": ["Palmeiras"]}
+    {
+      "buscar": "Palmeiras football match",
+      "debe": [
+        "Palmeiras"
+      ],
+      "wiki": "Allianz Parque"
+    },
+    {
+      "buscar": "Estadio Centenario Montevideo",
+      "debe": [
+        "Centenario"
+      ],
+      "wiki": "Estadio Centenario"
+    },
+    {
+      "buscar": "Estudiantes de La Plata",
+      "debe": [
+        "Estudiantes",
+        "Plata"
+      ],
+      "wiki": "Estadio Jorge Luis Hirschi"
+    },
+    {
+      "buscar": "Jhon Arias footballer",
+      "debe": [
+        "Jhon",
+        "Arias"
+      ],
+      "wiki": "Jhon Arias"
+    },
+    {
+      "buscar": "Ramón Sosa footballer",
+      "debe": [
+        "Ramon",
+        "Sosa"
+      ],
+      "wiki": "Ramón Sosa"
+    },
+    {
+      "buscar": "Estadio Centenario Montevideo stands",
+      "debe": [
+        "Centenario",
+        "Montevideo"
+      ]
+    },
+    {
+      "buscar": "Palmeiras Libertadores trophy",
+      "debe": [
+        "Palmeiras"
+      ]
+    },
+    {
+      "buscar": "Abel Ferreira Palmeiras",
+      "debe": [
+        "Abel",
+        "Ferreira"
+      ],
+      "wiki": "Abel Ferreira"
+    },
+    {
+      "buscar": "Palmeiras torcida Allianz Parque",
+      "debe": [
+        "Palmeiras"
+      ]
+    }
   ],
   "fuente": "https://www.elcolombiano.com/deportes/futbol/palmeiras-estudiantes-resultado-final-copa-libertadores-EC44200510"
 }
