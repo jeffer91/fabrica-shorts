@@ -1,0 +1,18 @@
+{
+  "id": "2026-11-29-01",
+  "titular": "Alavés asalta el Bernabéu, Madrid cae a tercero",
+  "gancho": "¡Batacazo en el Bernabéu! El Real Madrid de Mourinho perdió en casa contra el Alavés.",
+  "desarrollo": "Pasó este sábado, en la jornada catorce de LaLiga. El Alavés ganó dos a uno, en pleno Santiago Bernabéu. ¿Y sabes qué es lo peor? Con esta derrota, el Madrid perdió el segundo lugar. Ahora el Atlético de Madrid es segundo, con treinta y cuatro puntos. El Real Madrid cae al tercer puesto, con treinta y tres. Y ojo con esto: el Barcelona es líder con treinta y seis, y todavía tiene un partido pendiente.",
+  "cierre": "¿Mourinho ya está en problemas en el Madrid? Comenta, y sígueme en 11 Records.",
+  "imagenes": [
+    {"buscar": "Santiago Bernabéu stadium Real Madrid", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium"},
+    {"buscar": "José Mourinho manager", "debe": ["Mourinho"], "wiki": "José Mourinho"},
+    {"buscar": "Estadio de Mendizorroza Deportivo Alavés", "debe": ["Mendizorroza"], "wiki": "Mendizorroza"},
+    {"buscar": "Santiago Bernabéu stadium interior", "debe": ["Bernabeu"]},
+    {"buscar": "Metropolitano Stadium Atlético Madrid", "debe": ["Metropolitano"], "wiki": "Metropolitano Stadium"},
+    {"buscar": "Estadio Santiago Bernabéu exterior", "debe": ["Santiago", "Bernabeu"]},
+    {"buscar": "Camp Nou FC Barcelona stadium", "debe": ["Camp", "Nou"], "wiki": "Camp Nou"},
+    {"buscar": "José Mourinho Real Madrid", "debe": ["Mourinho"], "wiki": "José Mourinho"}
+  ],
+  "fuente": "https://www.semana.com/deportes/articulo/tabla-de-posiciones-de-laliga-de-espana-real-madrid-cayo-derrotado-en-el-santiago-bernabeu/202632/"
+}
