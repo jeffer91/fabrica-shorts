@@ -1,0 +1,18 @@
+{
+  "id": "2026-11-29-02",
+  "titular": "Arsenal y City empatan, y estalla el VAR",
+  "gancho": "¡Polémica en el Emirates! El VAR le negó un penal al City en el descuento.",
+  "desarrollo": "Pasó este domingo: Arsenal y City empataron dos a dos. Haaland abrió el marcador, y Havertz empató de cabeza. Luego, el argentino Enzo Fernández volvió a poner arriba al City. Cerca del final, Timber empató tras una larga revisión del VAR. Y ojo con esto: en el descuento, el balón pegó en el brazo de Gyökeres, ¡y no hubo penal! El Arsenal sigue líder, seis puntos arriba, y el City suma cinco partidos sin ganar en liga.",
+  "cierre": "¿Era penal o no? Comenta tu opinión, y sígueme en 11 Records.",
+  "imagenes": [
+    {"buscar": "Emirates Stadium Arsenal", "debe": ["Emirates"], "wiki": "Emirates Stadium"},
+    {"buscar": "Erling Haaland Manchester City", "debe": ["Haaland"], "wiki": "Erling Haaland"},
+    {"buscar": "Kai Havertz Arsenal", "debe": ["Havertz"], "wiki": "Kai Havertz"},
+    {"buscar": "Enzo Fernández footballer", "debe": ["Enzo", "Fernandez"], "wiki": "Enzo Fernández"},
+    {"buscar": "Jurriën Timber Arsenal", "debe": ["Jurrien", "Timber"], "wiki": "Jurriën Timber"},
+    {"buscar": "Viktor Gyökeres", "debe": ["Gyokeres"], "wiki": "Viktor Gyökeres"},
+    {"buscar": "Mikel Arteta Arsenal manager", "debe": ["Arteta"], "wiki": "Mikel Arteta"},
+    {"buscar": "Erling Haaland Manchester City 2025", "debe": ["Haaland"], "wiki": "Erling Haaland"}
+  ],
+  "fuente": "https://www.skysports.com/football/arsenal-vs-manchester-city/report/559554"
+}
