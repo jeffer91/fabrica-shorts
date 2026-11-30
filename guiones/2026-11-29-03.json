@@ -1,0 +1,19 @@
+{
+  "id": "2026-11-29-03",
+  "titular": "¡Enner Valencia mete a Boca en semifinales!",
+  "gancho": "¡Otra vez Enner Valencia! El ecuatoriano metió a Boca en semifinales con un cabezazo.",
+  "desarrollo": "Pasó este domingo en La Bombonera, por los cuartos de final del Torneo Clausura. Boca y Gimnasia de La Plata empataban cero a cero en los noventa minutos. ¿Y sabes qué pasó en el alargue? Apareció el Superman ecuatoriano. Enner Valencia ganó por arriba, y de cabeza puso el uno a cero. Ojo con esto: no es la primera vez que salva a Boca. Ahora, el equipo del Vasco Arruabarrena enfrentará a Rosario Central en semifinales.",
+  "cierre": "¿Enner es el nuevo ídolo de Boca? Comenta, y sígueme en 11 Records.",
+  "imagenes": [
+    {"buscar": "Enner Valencia", "debe": ["Enner", "Valencia"], "wiki": "Enner Valencia"},
+    {"buscar": "La Bombonera stadium Boca Juniors", "debe": ["Bombonera"], "wiki": "La Bombonera"},
+    {"buscar": "Estadio Juan Carmelo Zerillo Gimnasia", "debe": ["Zerillo"], "wiki": "Estadio Juan Carmelo Zerillo"},
+    {"buscar": "Enner Valencia Ecuador", "debe": ["Enner", "Valencia"]},
+    {"buscar": "Enner Valencia footballer goal", "debe": ["Enner", "Valencia"]},
+    {"buscar": "La Bombonera Boca Juniors fans", "debe": ["Bombonera"]},
+    {"buscar": "Rodolfo Arruabarrena", "debe": ["Arruabarrena"], "wiki": "Rodolfo Arruabarrena"},
+    {"buscar": "Estadio Gigante de Arroyito Rosario Central", "debe": ["Arroyito"], "wiki": "Estadio Gigante de Arroyito"},
+    {"buscar": "Enner Valencia 2024", "debe": ["Enner", "Valencia"]}
+  ],
+  "fuente": "https://www.ambito.com/deportes/boca-vencio-gimnasia-el-alargue-la-mano-enner-valencia-y-clasifico-las-semifinales-del-torneo-clausura-n6350618"
+}
