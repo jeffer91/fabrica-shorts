@@ -5,15 +5,68 @@
   "desarrollo": "Pasó este domingo en Riazor, por la fecha catorce de LaLiga. Lamine Yamal abrió el marcador en el arranque. Pero ojo, Aubameyang, ex del Barça, empató enseguida. Dani Olmo puso el dos a uno, y en el segundo tiempo apareció Raphinha. ¿Y sabes qué? El brasileño marcó tres goles, el último ya en tiempo añadido. Cinco a uno final. Con esto, el Barça de Hansi Flick le saca cinco puntos al Atlético de Madrid.",
   "cierre": "¿Este Barça ya es candidato a todo? Comenta, y sígueme en 11 Records.",
   "imagenes": [
-    {"buscar": "Raphinha Barcelona", "debe": ["Raphinha"], "wiki": "Raphinha"},
-    {"buscar": "Estadio Riazor A Coruña", "debe": ["Riazor"], "wiki": "Estadio Riazor"},
-    {"buscar": "Lamine Yamal Barcelona", "debe": ["Lamine", "Yamal"], "wiki": "Lamine Yamal"},
-    {"buscar": "Pierre-Emerick Aubameyang", "debe": ["Aubameyang"], "wiki": "Pierre-Emerick Aubameyang"},
-    {"buscar": "Dani Olmo Barcelona", "debe": ["Olmo"], "wiki": "Dani Olmo"},
-    {"buscar": "Raphinha FC Barcelona goal", "debe": ["Raphinha"]},
-    {"buscar": "Raphinha Brazil national team", "debe": ["Raphinha"]},
-    {"buscar": "Hansi Flick Barcelona", "debe": ["Flick"], "wiki": "Hansi Flick"},
-    {"buscar": "Metropolitano Stadium Atletico Madrid", "debe": ["Metropolitano"], "wiki": "Metropolitano Stadium"}
+    {
+      "buscar": "Raphinha",
+      "debe": [
+        "Raphinha"
+      ],
+      "wiki": "Raphinha"
+    },
+    {
+      "buscar": "Riazor",
+      "debe": [
+        "Riazor"
+      ],
+      "wiki": "Estadio Riazor"
+    },
+    {
+      "buscar": "Lamine Yamal",
+      "debe": [
+        "Lamine",
+        "Yamal"
+      ],
+      "wiki": "Lamine Yamal"
+    },
+    {
+      "buscar": "Aubameyang",
+      "debe": [
+        "Aubameyang"
+      ],
+      "wiki": "Pierre-Emerick Aubameyang"
+    },
+    {
+      "buscar": "Dani Olmo",
+      "debe": [
+        "Olmo"
+      ],
+      "wiki": "Dani Olmo"
+    },
+    {
+      "buscar": "Raphinha 2024",
+      "debe": [
+        "Raphinha"
+      ]
+    },
+    {
+      "buscar": "Raphinha 2023",
+      "debe": [
+        "Raphinha"
+      ]
+    },
+    {
+      "buscar": "Hansi Flick",
+      "debe": [
+        "Flick"
+      ],
+      "wiki": "Hansi Flick"
+    },
+    {
+      "buscar": "Estadio Metropolitano Madrid",
+      "debe": [
+        "Metropolitano"
+      ],
+      "wiki": "Metropolitano Stadium"
+    }
   ],
   "fuente": "https://www.espn.com/soccer/report/_/gameId/401882794"
 }
