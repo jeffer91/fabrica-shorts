@@ -1,0 +1,19 @@
+{
+  "id": "2026-11-30-02",
+  "titular": "¡Argentina golea a México en el Mundial Sub-17!",
+  "gancho": "¡Paliza en Qatar! Argentina le metió cuatro goles a México, y lo sacó del Mundial Sub-17.",
+  "desarrollo": "Pasó este lunes en Doha, por los dieciseisavos de final. Giovanni Baroni abrió el marcador con un tiro libre. México tuvo un penal para empatar, pero el arquero Valentín Reigia lo atajó. ¿Y sabes qué? Igual México empató antes del descanso. Pero en el segundo tiempo, Argentina pasó por encima. Alan Alcaraz, Simón Escobar y Tobías Goytia sellaron el cuatro a uno. La albiceleste de Diego Placente ahora enfrenta a Croacia en octavos.",
+  "cierre": "¿Argentina puede ser campeona en Qatar? Comenta, y sígueme en 11 Records.",
+  "imagenes": [
+    {"buscar": "Argentina national football team", "debe": ["Argentina", "football"]},
+    {"buscar": "Mexico national football team", "debe": ["Mexico", "football"]},
+    {"buscar": "Aspire Zone Doha", "debe": ["Aspire"], "wiki": "Aspire Zone"},
+    {"buscar": "FIFA U-17 World Cup", "debe": ["U-17", "World Cup"]},
+    {"buscar": "Argentina football fans", "debe": ["Argentina", "fans"]},
+    {"buscar": "Mexico football fans", "debe": ["Mexico", "fans"]},
+    {"buscar": "Argentina national football team celebration", "debe": ["Argentina"], "wiki": "Argentina national football team"},
+    {"buscar": "Diego Placente", "debe": ["Placente"], "wiki": "Diego Placente"},
+    {"buscar": "Croatia national football team", "debe": ["Croatia", "football"], "wiki": "Croatia national football team"}
+  ],
+  "fuente": "https://www.espn.com.mx/futbol/mundial/nota/_/id/17582908/mexico-vs-argentina-mundial-sub-17-goleada-eliminada"
+}
