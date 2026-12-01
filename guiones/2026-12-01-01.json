@@ -48,18 +48,16 @@
       "wiki": "Rúben Amorim"
     },
     {
-      "buscar": "SS Lazio team Stadio Olimpico",
+      "buscar": "Lazio Juventus Stadio Olimpico",
       "debe": [
         "Lazio"
-      ],
-      "wiki": "SS Lazio"
+      ]
     },
     {
       "buscar": "San Siro stadium Milan",
       "debe": [
         "Siro"
-      ],
-      "wiki": "San Siro"
+      ]
     }
   ],
   "fuente": "https://www.espn.com/soccer/report/_/gameId/401875019"
