@@ -5,14 +5,62 @@
   "desarrollo": "Pasó este lunes en Cerdeña, por la Serie A. Elia Caprile quiso salir jugando, sin nadie que lo presionara. Pero le entregó la pelota directo a Adrien Rabiot. ¿Y sabes qué hizo el francés? No perdonó, y se la picó por encima. Ese gol bastó. Mike Maignan sostuvo el uno a cero con varias atajadas. El Milan de Rúben Amorim suma cuatro triunfos seguidos en liga, y queda cuarto, a cinco puntos del líder Lazio.",
   "cierre": "¿Le alcanza al Milan para pelear el Scudetto? Comenta, y sígueme en 11 Records.",
   "imagenes": [
-    {"buscar": "Unipol Domus Cagliari stadium", "debe": ["Domus"], "wiki": "Unipol Domus"},
-    {"buscar": "Elia Caprile goalkeeper", "debe": ["Caprile"], "wiki": "Elia Caprile"},
-    {"buscar": "Adrien Rabiot AC Milan", "debe": ["Rabiot"], "wiki": "Adrien Rabiot"},
-    {"buscar": "Adrien Rabiot France", "debe": ["Rabiot"], "wiki": "Adrien Rabiot"},
-    {"buscar": "Mike Maignan AC Milan", "debe": ["Maignan"], "wiki": "Mike Maignan"},
-    {"buscar": "Rúben Amorim coach", "debe": ["Amorim"], "wiki": "Rúben Amorim"},
-    {"buscar": "San Siro stadium Milan", "debe": ["Siro"], "wiki": "San Siro"},
-    {"buscar": "SS Lazio team Stadio Olimpico", "debe": ["Lazio"], "wiki": "SS Lazio"}
+    {
+      "buscar": "Unipol Domus Cagliari stadium",
+      "debe": [
+        "Domus"
+      ],
+      "wiki": "Unipol Domus"
+    },
+    {
+      "buscar": "Cagliari Calcio players",
+      "debe": [
+        "Cagliari",
+        "Calcio"
+      ],
+      "wiki": "Cagliari Calcio"
+    },
+    {
+      "buscar": "Adrien Rabiot AC Milan",
+      "debe": [
+        "Rabiot"
+      ],
+      "wiki": "Adrien Rabiot"
+    },
+    {
+      "buscar": "Adrien Rabiot France",
+      "debe": [
+        "Rabiot"
+      ]
+    },
+    {
+      "buscar": "Mike Maignan",
+      "debe": [
+        "Maignan"
+      ],
+      "wiki": "Mike Maignan"
+    },
+    {
+      "buscar": "Rúben Amorim coach",
+      "debe": [
+        "Amorim"
+      ],
+      "wiki": "Rúben Amorim"
+    },
+    {
+      "buscar": "SS Lazio team Stadio Olimpico",
+      "debe": [
+        "Lazio"
+      ],
+      "wiki": "SS Lazio"
+    },
+    {
+      "buscar": "San Siro stadium Milan",
+      "debe": [
+        "Siro"
+      ],
+      "wiki": "San Siro"
+    }
   ],
   "fuente": "https://www.espn.com/soccer/report/_/gameId/401875019"
 }
