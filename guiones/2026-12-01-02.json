@@ -11,14 +11,7 @@
         "Pavlovic",
         "Bayern"
       ],
-      "wiki": "Aleksandar Pavlović"
-    },
-    {
-      "buscar": "Aleksandar Pavlović FC Bayern München footballer",
-      "debe": [
-        "Aleksandar",
-        "Pavlovic"
-      ]
+      "wiki": "Aleksandar Pavlović (footballer)"
     },
     {
       "buscar": "Allianz Arena Munich stadium",
@@ -49,15 +42,21 @@
       ]
     },
     {
-      "buscar": "Aleksandar Pavlović Germany national football team",
+      "buscar": "Aleksandar Pavlović Bayern Munich 2024",
       "debe": [
         "Aleksandar",
-        "Pavlovic"
-      ],
-      "wiki": "Aleksandar Pavlović"
+        "Pavlovic",
+        "Bayern"
+      ]
     },
     {
       "buscar": "FC Bayern Munich fans Allianz Arena",
+      "debe": [
+        "Bayern"
+      ]
+    },
+    {
+      "buscar": "FC Bayern München team celebration",
       "debe": [
         "Bayern"
       ]
