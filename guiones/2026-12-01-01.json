@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-01-01",
+  "titular": "¡Regalo del arquero! Rabiot y el Milan ganan",
+  "gancho": "¡Qué regalo! El arquero del Cagliari le sirvió el gol al Milan, en el minuto ocho.",
+  "desarrollo": "Pasó este lunes en Cerdeña, por la Serie A. Elia Caprile quiso salir jugando, sin nadie que lo presionara. Pero le entregó la pelota directo a Adrien Rabiot. ¿Y sabes qué hizo el francés? No perdonó, y se la picó por encima. Ese gol bastó. Mike Maignan sostuvo el uno a cero con varias atajadas. El Milan de Rúben Amorim suma cuatro triunfos seguidos en liga, y queda cuarto, a cinco puntos del líder Lazio.",
+  "cierre": "¿Le alcanza al Milan para pelear el Scudetto? Comenta, y sígueme en 11 Records.",
+  "imagenes": [
+    {"buscar": "Unipol Domus Cagliari stadium", "debe": ["Domus"], "wiki": "Unipol Domus"},
+    {"buscar": "Elia Caprile goalkeeper", "debe": ["Caprile"], "wiki": "Elia Caprile"},
+    {"buscar": "Adrien Rabiot AC Milan", "debe": ["Rabiot"], "wiki": "Adrien Rabiot"},
+    {"buscar": "Adrien Rabiot France", "debe": ["Rabiot"], "wiki": "Adrien Rabiot"},
+    {"buscar": "Mike Maignan AC Milan", "debe": ["Maignan"], "wiki": "Mike Maignan"},
+    {"buscar": "Rúben Amorim coach", "debe": ["Amorim"], "wiki": "Rúben Amorim"},
+    {"buscar": "San Siro stadium Milan", "debe": ["Siro"], "wiki": "San Siro"},
+    {"buscar": "SS Lazio team Stadio Olimpico", "debe": ["Lazio"], "wiki": "SS Lazio"}
+  ],
+  "fuente": "https://www.espn.com/soccer/report/_/gameId/401875019"
+}
