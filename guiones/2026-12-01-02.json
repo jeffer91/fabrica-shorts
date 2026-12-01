@@ -5,14 +5,63 @@
   "desarrollo": "Hablamos de Aleksandar Pavlović, del Bayern Múnich. Este martes, por la Copa de Alemania, el Bayern recibió al Hertha de Berlín, que juega en segunda división. Michael Olise abrió el marcador en el arranque, y al descanso ya iba tres a uno. ¿Y Pavlović? Marcó uno en el primer tiempo, y dos más en el final, el último en el descuento. Seis a uno, y el Bayern se mete en cuartos de final.",
   "cierre": "¿El Bayern ya volvió, o fue solo un rival débil? Comenta, y sígueme en 11 Records.",
   "imagenes": [
-    {"buscar": "Aleksandar Pavlović FC Bayern Munich", "debe": ["Pavlovic", "Bayern"]},
-    {"buscar": "Aleksandar Pavlović Bayern 2024", "debe": ["Pavlovic", "Bayern"]},
-    {"buscar": "Allianz Arena Munich stadium", "debe": ["Allianz", "Arena"], "wiki": "Allianz Arena"},
-    {"buscar": "Hertha BSC players", "debe": ["Hertha"], "wiki": "Hertha BSC"},
-    {"buscar": "Michael Olise Bayern", "debe": ["Olise"], "wiki": "Michael Olise"},
-    {"buscar": "FC Bayern Munich players", "debe": ["Bayern"]},
-    {"buscar": "Aleksandar Pavlovic FC Bayern 2025", "debe": ["Pavlovic", "Bayern"]},
-    {"buscar": "FC Bayern Munich fans Allianz Arena", "debe": ["Bayern"]}
+    {
+      "buscar": "Aleksandar Pavlović FC Bayern Munich",
+      "debe": [
+        "Pavlovic",
+        "Bayern"
+      ],
+      "wiki": "Aleksandar Pavlović"
+    },
+    {
+      "buscar": "Aleksandar Pavlović FC Bayern München footballer",
+      "debe": [
+        "Aleksandar",
+        "Pavlovic"
+      ]
+    },
+    {
+      "buscar": "Allianz Arena Munich stadium",
+      "debe": [
+        "Allianz",
+        "Arena"
+      ],
+      "wiki": "Allianz Arena"
+    },
+    {
+      "buscar": "Hertha BSC players",
+      "debe": [
+        "Hertha"
+      ],
+      "wiki": "Hertha BSC"
+    },
+    {
+      "buscar": "Michael Olise Bayern",
+      "debe": [
+        "Olise"
+      ],
+      "wiki": "Michael Olise"
+    },
+    {
+      "buscar": "FC Bayern Munich players",
+      "debe": [
+        "Bayern"
+      ]
+    },
+    {
+      "buscar": "Aleksandar Pavlović Germany national football team",
+      "debe": [
+        "Aleksandar",
+        "Pavlovic"
+      ],
+      "wiki": "Aleksandar Pavlović"
+    },
+    {
+      "buscar": "FC Bayern Munich fans Allianz Arena",
+      "debe": [
+        "Bayern"
+      ]
+    }
   ],
   "fuente": "https://www.sportschau.de/fussball/dfbpokal/fc-bayern-meldet-sich-mit-gala-fussball-zurueck,spielbericht-dfb-pokal-bayern-muenchen-hertha-bsc-100.html"
 }
