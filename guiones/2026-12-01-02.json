@@ -56,9 +56,10 @@
       ]
     },
     {
-      "buscar": "FC Bayern München team celebration",
+      "buscar": "FC Bayern München Allianz Arena match",
       "debe": [
-        "Bayern"
+        "Bayern",
+        "Allianz"
       ]
     }
   ],
