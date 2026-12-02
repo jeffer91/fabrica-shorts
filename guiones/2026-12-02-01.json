@@ -13,11 +13,11 @@
       "wiki": "Drew Spence"
     },
     {
-      "buscar": "Jamaica women's national football team Reggae Girlz",
+      "buscar": "Jamaica women's national football team World Cup 2019",
       "debe": [
         "Jamaica"
       ],
-      "wiki": "Jamaica women's national football team"
+      "wiki": "Khadija Shaw"
     },
     {
       "buscar": "United States women's national soccer team USWNT",
@@ -35,10 +35,11 @@
       "wiki": "Drew Spence"
     },
     {
-      "buscar": "Jamaica women national team players match",
+      "buscar": "Jamaica women football Reggae Girlz 2023",
       "debe": [
         "Jamaica"
-      ]
+      ],
+      "wiki": "Allyson Swaby"
     },
     {
       "buscar": "Emma Hayes USWNT coach",
@@ -54,13 +55,6 @@
         "Canada"
       ],
       "wiki": "Canada women's national soccer team"
-    },
-    {
-      "buscar": "Mexico women's national football team",
-      "debe": [
-        "Mexico"
-      ],
-      "wiki": "Mexico women's national football team"
     }
   ],
   "fuente": "https://www.concacaf.com/competitions/w-championship/news/jamaica-beats-the-uswnt-in-w-championship-semifinals"
