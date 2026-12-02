@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-02-02",
+  "titular": "Pochettino se hunde: Newcastle tumba al United",
+  "gancho": "¡El Manchester United está en zona de descenso, y con Pochettino en el banco!",
+  "desarrollo": "Mira lo que pasó este miércoles en Newcastle. Harvey Barnes abrió el marcador en el minuto treinta, tras un pase largo de Thiaw. Y cuando faltaban cinco minutos, Barnes volvió a aparecer, ahora con asistencia de Elanga. Luke Shaw descontó al final, pero no alcanzó. Dos a uno, y otra derrota para el United. ¿Y sabes qué? Se quedó con apenas ocho puntos, hundido en la zona de descenso de la Premier.",
+  "cierre": "¿Pochettino puede salvar al United, o ya es tarde? Comenta, y sígueme en 11 Records.",
+  "imagenes": [
+    {"buscar": "Manchester United Old Trafford", "debe": ["Old", "Trafford"], "wiki": "Old Trafford"},
+    {"buscar": "Mauricio Pochettino manager", "debe": ["Pochettino"], "wiki": "Mauricio Pochettino"},
+    {"buscar": "St James' Park Newcastle stadium", "debe": ["James"], "wiki": "St James' Park"},
+    {"buscar": "Harvey Barnes Newcastle United", "debe": ["Harvey", "Barnes"], "wiki": "Harvey Barnes"},
+    {"buscar": "Malick Thiaw footballer", "debe": ["Thiaw"], "wiki": "Malick Thiaw"},
+    {"buscar": "Harvey Barnes footballer", "debe": ["Harvey", "Barnes"], "wiki": "Harvey Barnes"},
+    {"buscar": "Anthony Elanga footballer", "debe": ["Elanga"], "wiki": "Anthony Elanga"},
+    {"buscar": "Luke Shaw Manchester United", "debe": ["Luke", "Shaw"], "wiki": "Luke Shaw"},
+    {"buscar": "Mauricio Pochettino coach", "debe": ["Pochettino"], "wiki": "Mauricio Pochettino"}
+  ],
+  "fuente": "https://www.lanacion.com.ar/deportes/canchallena/newcastle-united-vencio-por-2-1-a-manchester-united-por-la-premier-league-2026-nid02122026/"
+}
