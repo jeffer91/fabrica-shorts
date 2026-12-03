@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-03-01",
+  "titular": "Lamine tumba al Atlético, pero sale lesionado",
+  "gancho": "¡Lamine Yamal tumbó al Atlético de Madrid, y después salió cojeando del Camp Nou!",
+  "desarrollo": "Mira lo que pasó este miércoles. Lamine se fue de tres rivales, Koke lo derribó, y fue penal. Raphinha no perdonó: uno a cero. Al volver del descanso, Lamine recortó hacia adentro y la clavó. ¡Dos a cero! El Atlético de Simeone apretó hasta el final, pero el Barça ganó dos a uno. ¿El susto? Lamine salió lesionado, y Flick dijo que espera que no sea grave. El Barça ya le saca seis puntos al Real Madrid.",
+  "cierre": "¿El Barça ya huele a campeón, o el Madrid lo alcanza? Comenta, y sígueme en 11 Records.",
+  "imagenes": [
+    {"buscar": "Camp Nou stadium Barcelona", "debe": ["Camp", "Nou"], "wiki": "Camp Nou"},
+    {"buscar": "Lamine Yamal FC Barcelona", "debe": ["Lamine", "Yamal"], "wiki": "Lamine Yamal"},
+    {"buscar": "Koke Atletico Madrid", "debe": ["Koke"], "wiki": "Koke (footballer, born 1992)"},
+    {"buscar": "Raphinha FC Barcelona", "debe": ["Raphinha"], "wiki": "Raphinha"},
+    {"buscar": "Lamine Yamal Barcelona goal", "debe": ["Lamine", "Yamal"], "wiki": "Lamine Yamal"},
+    {"buscar": "Diego Simeone Atletico Madrid coach", "debe": ["Simeone"], "wiki": "Diego Simeone"},
+    {"buscar": "Hansi Flick Barcelona coach", "debe": ["Flick"], "wiki": "Hansi Flick"},
+    {"buscar": "Lamine Yamal Spain", "debe": ["Lamine", "Yamal"], "wiki": "Lamine Yamal"}
+  ],
+  "fuente": "https://www.aljazeera.com/sports/2026/12/3/lamine-yamal-shines-in-barcelonas-2-1-win-over-atletico-madrid"
+}
