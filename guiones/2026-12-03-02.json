@@ -5,14 +5,63 @@
   "desarrollo": "Mira lo que pasó en Stamford Bridge. Mateta puso arriba al Crystal Palace, y el Chelsea de Xabi Alonso iba camino a su cuarta derrota seguida. ¿Y sabes qué? Ya en el descuento, Colwill empató. Y entonces apareció Estevão, que entró de cambio, y la clavó en el primer palo. ¡Dos a uno! El brasileño terminó llorando, y con razón: solo Rooney e Iheanacho, siendo adolescentes, habían metido dos goles ganadores después del noventa en la Premier.",
   "cierre": "¿Estevão tiene que ser titular con Xabi Alonso? Comenta, y sígueme en 11 Records.",
   "imagenes": [
-    {"buscar": "Stamford Bridge stadium Chelsea", "debe": ["Stamford", "Bridge"], "wiki": "Stamford Bridge (stadium)"},
-    {"buscar": "Jean-Philippe Mateta Crystal Palace", "debe": ["Mateta"], "wiki": "Jean-Philippe Mateta"},
-    {"buscar": "Xabi Alonso coach", "debe": ["Xabi", "Alonso"], "wiki": "Xabi Alonso"},
-    {"buscar": "Levi Colwill Chelsea", "debe": ["Colwill"], "wiki": "Levi Colwill"},
-    {"buscar": "Estevao Willian Palmeiras Chelsea", "debe": ["Estevao"], "wiki": "Estêvão (footballer, born 2007)"},
-    {"buscar": "Estevao Brazil national team", "debe": ["Estevao"], "wiki": "Estêvão (footballer, born 2007)"},
-    {"buscar": "Wayne Rooney Everton", "debe": ["Rooney"], "wiki": "Wayne Rooney"},
-    {"buscar": "Kelechi Iheanacho", "debe": ["Iheanacho"], "wiki": "Kelechi Iheanacho"}
+    {
+      "buscar": "Stamford Bridge stadium Chelsea",
+      "debe": [
+        "Stamford",
+        "Bridge"
+      ],
+      "wiki": "Stamford Bridge (stadium)"
+    },
+    {
+      "buscar": "Jean-Philippe Mateta Crystal Palace",
+      "debe": [
+        "Mateta"
+      ],
+      "wiki": "Jean-Philippe Mateta"
+    },
+    {
+      "buscar": "Xabi Alonso coach",
+      "debe": [
+        "Xabi",
+        "Alonso"
+      ],
+      "wiki": "Xabi Alonso"
+    },
+    {
+      "buscar": "Levi Colwill",
+      "debe": [
+        "Colwill"
+      ],
+      "wiki": "Levi Colwill"
+    },
+    {
+      "buscar": "Estêvão Palmeiras",
+      "debe": [
+        "Estevao"
+      ],
+      "wiki": "Estêvão (footballer, born 2007)"
+    },
+    {
+      "buscar": "Wayne Rooney Everton",
+      "debe": [
+        "Rooney"
+      ],
+      "wiki": "Wayne Rooney"
+    },
+    {
+      "buscar": "Kelechi Iheanacho",
+      "debe": [
+        "Iheanacho"
+      ],
+      "wiki": "Kelechi Iheanacho"
+    },
+    {
+      "buscar": "Estêvão Willian",
+      "debe": [
+        "Estevao"
+      ]
+    }
   ],
   "fuente": "https://www.skysports.com/football/chelsea-vs-crystal-palace/report/559567"
 }
