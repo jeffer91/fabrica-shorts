@@ -5,14 +5,61 @@
   "desarrollo": "Mira lo que pasó en la última fecha del Brasileirão. El Botafogo visitó al Santos en Vila Belmiro, y perdió cuatro a cero. Terminó decimoséptimo, y es el cuarto descenso de su historia. ¿Y sabes qué? No cayó solo. El Internacional perdió tres a dos contra el Cruzeiro, y bajó por segunda vez. Mientras tanto, el Grêmio le ganó uno a cero al Mirassol, y se salvó.",
   "cierre": "¿Cómo puede caer un campeón de América tan rápido? Comenta, y sígueme en 11 Records.",
   "imagenes": [
-    {"buscar": "Botafogo Copa Libertadores 2024 champions", "debe": ["Botafogo"], "wiki": "Botafogo de Futebol e Regatas"},
-    {"buscar": "Estadio Nilton Santos Botafogo", "debe": ["Nilton", "Santos"], "wiki": "Estádio Nilton Santos"},
-    {"buscar": "Vila Belmiro stadium Santos", "debe": ["Vila", "Belmiro"], "wiki": "Estádio Urbano Caldeira"},
-    {"buscar": "Botafogo torcida fans", "debe": ["Botafogo"]},
-    {"buscar": "Estadio Beira-Rio Internacional", "debe": ["Beira"], "wiki": "Estádio Beira-Rio"},
-    {"buscar": "Mineirao stadium Cruzeiro", "debe": ["Mineirao"], "wiki": "Mineirão"},
-    {"buscar": "Arena do Gremio stadium", "debe": ["Arena", "Gremio"], "wiki": "Arena do Grêmio"},
-    {"buscar": "Botafogo team players", "debe": ["Botafogo"]}
+    {
+      "buscar": "Botafogo Libertadores 2024",
+      "debe": [
+        "Botafogo",
+        "2024"
+      ]
+    },
+    {
+      "buscar": "Engenhao stadium Rio de Janeiro",
+      "debe": [
+        "Engenhao"
+      ]
+    },
+    {
+      "buscar": "Vila Belmiro Santos",
+      "debe": [
+        "Belmiro"
+      ],
+      "wiki": "Vila Belmiro"
+    },
+    {
+      "buscar": "Botafogo torcida fans",
+      "debe": [
+        "Botafogo"
+      ]
+    },
+    {
+      "buscar": "Estadio Beira-Rio Internacional",
+      "debe": [
+        "Beira"
+      ],
+      "wiki": "Estádio Beira-Rio"
+    },
+    {
+      "buscar": "Mineirao stadium Cruzeiro",
+      "debe": [
+        "Mineirao"
+      ],
+      "wiki": "Mineirão"
+    },
+    {
+      "buscar": "Arena do Gremio stadium",
+      "debe": [
+        "Arena",
+        "Gremio"
+      ],
+      "wiki": "Arena do Grêmio"
+    },
+    {
+      "buscar": "Torcida do Botafogo bandeira",
+      "debe": [
+        "Botafogo",
+        "Torcida"
+      ]
+    }
   ],
   "fuente": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/inter-e-rebaixado-e-botafogo-cai-pela-4-vez"
 }
