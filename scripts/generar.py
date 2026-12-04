@@ -79,7 +79,10 @@ def numeros_a_palabras(texto):
     texto = re.sub(r"\b(\d+)\s*-\s*(\d+)\b", lambda m: f"{m.group(1)} a {m.group(2)}", texto)
     texto = re.sub(r"(\d+)\s*%", lambda m: m.group(1) + " por ciento", texto)
     texto = re.sub(r"\b(\d+)º", lambda m: num2words(int(m.group(1)), lang="es", to="ordinal"), texto)
-    return re.sub(r"\d+", lambda m: num2words(int(m.group(0)), lang="es"), texto)
+    texto = re.sub(r"\d+", lambda m: num2words(int(m.group(0)), lang="es"), texto)
+    # "cincuenta y uno goles" -> "cincuenta y un goles" (antes de un sustantivo, no en "uno a cero")
+    return re.sub(r"\b(veinti)?uno(?= (?!a\b|y\b|o\b)[a-záéíóúñ])",
+                  lambda m: "veintiún" if m.group(1) else "un", texto)
 
 
 def preparar_referencia(tmp):
