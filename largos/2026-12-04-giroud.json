@@ -5,7 +5,8 @@
  "titulo": "Giroud le quitó el récord a Henry… y Mbappé se lo quitó a él",
  "miniatura": {
   "imagen": {
-   "buscar": "Olivier Giroud France 2022",
+   "archivo": "Olivier Giroud in 2017.jpg",
+   "buscar": "Olivier Giroud",
    "debe": [
     "Giroud"
    ],
@@ -22,14 +23,15 @@
    "rotulo": "UN DÍA COMO HOY · 4 DE DICIEMBRE",
    "imagenes": [
     {
-     "buscar": "Olivier Giroud France",
+     "archivo": "Olivier Giroud in 2017.jpg",
+     "buscar": "Olivier Giroud",
      "debe": [
       "Giroud"
      ],
      "wiki": "Olivier Giroud"
     },
     {
-     "buscar": "Thierry Henry France",
+     "buscar": "Thierry Henry",
      "debe": [
       "Henry"
      ],
@@ -55,13 +57,14 @@
      "wiki": "Al Thumama Stadium"
     },
     {
-     "buscar": "Robert Lewandowski Poland",
+     "buscar": "Robert Lewandowski",
      "debe": [
       "Lewandowski"
      ],
      "wiki": "Robert Lewandowski"
     },
     {
+     "archivo": "Olivier Giroud in 2017.jpg",
      "buscar": "Olivier Giroud",
      "debe": [
       "Giroud"
@@ -84,7 +87,8 @@
    "rotulo": "GIROUD 51 · HENRY 51",
    "imagenes": [
     {
-     "buscar": "Olivier Giroud 2018 World Cup",
+     "archivo": "Olivier Giroud in 2017.jpg",
+     "buscar": "Olivier Giroud",
      "debe": [
       "Giroud"
      ],
@@ -115,14 +119,14 @@
    "rotulo": "LLORIS Y VARANE SALVAN A FRANCIA",
    "imagenes": [
     {
-     "buscar": "Hugo Lloris France",
+     "buscar": "Hugo Lloris",
      "debe": [
       "Lloris"
      ],
      "wiki": "Hugo Lloris"
     },
     {
-     "buscar": "Raphaël Varane France",
+     "buscar": "Raphaël Varane",
      "debe": [
       "Varane"
      ],
@@ -141,7 +145,8 @@
      "wiki": "Kylian Mbappé"
     },
     {
-     "buscar": "Olivier Giroud goal",
+     "archivo": "Olivier Giroud in 2017.jpg",
+     "buscar": "Olivier Giroud",
      "debe": [
       "Giroud"
      ],
@@ -250,14 +255,15 @@
    "rotulo": "EL CHICO DEL PASE",
    "imagenes": [
     {
-     "buscar": "Kylian Mbappé Paris Saint-Germain",
+     "buscar": "Kylian Mbappe 2017",
      "debe": [
       "Mbapp"
      ],
      "wiki": "Kylian Mbappé"
     },
     {
-     "buscar": "Olivier Giroud Milan",
+     "archivo": "Olivier Giroud in 2017.jpg",
+     "buscar": "Olivier Giroud",
      "debe": [
       "Giroud"
      ],
@@ -269,6 +275,7 @@
    "rotulo": "GIROUD: 57 GOLES EN 137 PARTIDOS",
    "imagenes": [
     {
+     "archivo": "Olivier Giroud in 2017.jpg",
      "buscar": "Olivier Giroud",
      "debe": [
       "Giroud"
@@ -334,6 +341,21 @@
       "Henry"
      ],
      "wiki": "Thierry Henry"
+    },
+    {
+     "archivo": "Olivier Giroud in 2017.jpg",
+     "buscar": "Olivier Giroud",
+     "debe": [
+      "Giroud"
+     ],
+     "wiki": "Olivier Giroud"
+    },
+    {
+     "buscar": "Kylian Mbappé",
+     "debe": [
+      "Mbapp"
+     ],
+     "wiki": "Kylian Mbappé"
     }
    ],
    "tarjeta": {

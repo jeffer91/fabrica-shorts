@@ -66,39 +66,59 @@ def conseguir_voz(pedido, tmp):
 
 
 # ---------- 2. imagenes ----------
+def archivo_commons(nombre):
+    """Foto exacta de Wikimedia Commons por nombre de archivo (la mas segura: la elige Claude)."""
+    nombre = nombre if nombre.lower().startswith("file:") else "File:" + nombre
+    c = g.api_json("https://commons.wikimedia.org/w/api.php", {
+        "action": "query", "format": "json", "titles": nombre, "prop": "imageinfo",
+        "iiprop": "url|mime|extmetadata", "iiurlwidth": 1600})
+    for q in c.get("query", {}).get("pages", {}).values():
+        ii = (q.get("imageinfo") or [{}])[0]
+        url = ii.get("thumburl") or ii.get("url")
+        if url:
+            return url, g.credito(ii.get("extmetadata", {})), nombre
+    return None
+
+
+def buscar_una(item, usadas):
+    """Orden: archivo exacto -> busqueda en Commons (fotos nuevas) -> foto principal de Wikipedia
+    (puede repetirse entre escenas: siempre es la persona correcta)."""
+    if isinstance(item, dict) and item.get("archivo"):
+        hit = archivo_commons(item["archivo"])
+        if hit:
+            return hit
+    ped = g.leer_pedido(item)
+    hit = g.buscar_commons(ped["buscar"], ped["debe"], usadas) if ped["buscar"] else None
+    if not hit and ped["wiki"]:
+        hit = g.foto_principal_wikipedia(ped["wiki"], set())
+    return hit
+
+
 def conseguir_imagenes(pedido, tmp):
     """Por escena, la lista de imagenes (Image, credito). Comparte las ya bajadas entre escenas."""
-    cache, creditos, por_escena, usadas = {}, [], [], set()
-    n = 0
+    por_url, creditos, por_escena, usadas = {}, [], [], set()
     for i, esc in enumerate(pedido["escenas"]):
-        lista = []
+        lista, en_escena = [], set()
         for item in esc.get("imagenes", []):
-            ped = g.leer_pedido(item)
-            clave = (ped["buscar"], tuple(ped["debe"]), ped["wiki"])
-            if clave not in cache:
-                hit = None
-                try:
-                    hit = g.buscar_commons(ped["buscar"], ped["debe"], usadas) if ped["buscar"] else None
-                    if not hit and ped["wiki"]:
-                        hit = g.foto_principal_wikipedia(ped["wiki"], usadas)
-                except Exception as e:
-                    print("Busqueda fallo:", ped["buscar"], repr(e)[:120])
-                img = None
-                if hit:
-                    img = g.bajar(hit[0], tmp / f"img{n}.jpg"); n += 1
+            try:
+                hit = buscar_una(item, usadas)
+            except Exception as e:
+                print("Busqueda fallo:", item, repr(e)[:120]); hit = None
+            if not hit or hit[0] in en_escena:
+                print(f"Escena {i + 1}: sin imagen segura para {item}")
+                continue
+            url = hit[0]
+            if url not in por_url:
+                img = g.bajar(url, tmp / f"img{len(por_url)}.jpg")
+                por_url[url] = (img, hit[1]) if img is not None else None
                 if img is not None:
-                    usadas.add(hit[0])
-                    cache[clave] = (img, hit[1])
                     creditos.append(hit[1])
-                    print(f"Escena {i + 1}: {ped['buscar']} -> {hit[2]}")
-                    time.sleep(0.6)
-                else:
-                    cache[clave] = None
-                    print(f"Escena {i + 1}: sin imagen segura para {ped['buscar']}")
-            if cache[clave]:
-                lista.append(cache[clave])
+                time.sleep(0.6)
+            if por_url[url]:
+                lista.append(por_url[url]); usadas.add(url); en_escena.add(url)
+                print(f"Escena {i + 1}: {hit[2]}")
         por_escena.append(lista)
-    validas = [x for x in cache.values() if x]
+    validas = [x for x in por_url.values() if x]
     for i, lista in enumerate(por_escena):           # escena sin foto: usa una ya validada
         if not lista and validas:
             por_escena[i] = [validas[i % len(validas)]]
@@ -547,9 +567,8 @@ def miniatura(pedido, por_escena, tmp, salida):
     m = pedido.get("miniatura", {})
     img = None
     if m.get("imagen"):
-        ped = g.leer_pedido(m["imagen"])
         try:
-            hit = g.buscar_commons(ped["buscar"], ped["debe"], set()) or (g.foto_principal_wikipedia(ped["wiki"], set()) if ped["wiki"] else None)
+            hit = buscar_una(m["imagen"], set())
             img = g.bajar(hit[0], tmp / "mini.jpg") if hit else None
         except Exception:
             img = None
