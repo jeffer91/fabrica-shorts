@@ -81,7 +81,7 @@ def numeros_a_palabras(texto):
     texto = re.sub(r"\b(\d+)º", lambda m: num2words(int(m.group(1)), lang="es", to="ordinal"), texto)
     texto = re.sub(r"\d+", lambda m: num2words(int(m.group(0)), lang="es"), texto)
     # "cincuenta y uno goles" -> "cincuenta y un goles" (antes de un sustantivo, no en "uno a cero")
-    return re.sub(r"\b(veinti)?uno(?= (?!a\b|y\b|o\b)[a-záéíóúñ])",
+    return re.sub(r"\b(veinti)?uno(?= (?!(?:a|al|y|o|u|de|del|en|por|con|para|sin|contra|que|más|menos|solo|entre|ante|tras|hasta|desde|es|fue|era)\b)[a-záéíóúñ])",
                   lambda m: "veintiún" if m.group(1) else "un", texto)
 
 
