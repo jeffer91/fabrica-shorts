@@ -152,18 +152,23 @@ class Foto:
         r = np.random.default_rng(semilla)
         self.dir = r.choice([-1, 1]), r.choice([-1, 1])
         self.zoom_in = bool(r.integers(0, 2))
-        if w > h or img.width / img.height < 1.1:
+        ar_img, ar_out = img.width / img.height, w / h
+        if (w > h and ar_img >= 1.2) or (h > w and ar_img < 1.1):
             esc = max(w / img.width, h / img.height) * 1.18
             self.modo = "cubrir"
             self.img = img.resize((int(img.width * esc) + 2, int(img.height * esc) + 2), Image.LANCZOS)
         else:
             self.modo = "centro"
-            fondo = img.resize((max(w, int(img.width * h / img.height)), h), Image.BILINEAR)
-            fondo = fondo.crop(((fondo.width - w) // 2, 0, (fondo.width - w) // 2 + w, h))
+            fondo = img.resize((w, max(h, int(img.height * w / img.width))), Image.BILINEAR) if ar_img < ar_out \
+                else img.resize((max(w, int(img.width * h / img.height)), h), Image.BILINEAR)
+            fx, fy = (fondo.width - w) // 2, (fondo.height - h) // 2
+            fondo = fondo.crop((fx, fy, fx + w, fy + h))
             self.fondo = Image.blend(fondo.filter(ImageFilter.GaussianBlur(30)), Image.new("RGB", (w, h), "black"), 0.45)
-            ancho = int(w * 0.94)
-            self.img = img.resize((int(ancho * 1.12), int(img.height * ancho / img.width * 1.12)), Image.LANCZOS)
-            self.ancho = ancho
+            caja_w, caja_h = (w * 0.94, h * 0.55) if h > w else (w * 0.9, h * 0.94)
+            esc = min(caja_w / img.width, caja_h / img.height)
+            self.base_w, self.base_h = img.width * esc, img.height * esc
+            self.cy = h * (0.40 if h > w else 0.5)
+            self.img = img.resize((int(self.base_w * 1.1), int(self.base_h * 1.1)), Image.LANCZOS)
 
     def cuadro(self, p):
         """p: 0..1 dentro del tramo de esta foto."""
@@ -182,9 +187,9 @@ class Foto:
             return self.img.resize((self.w, self.h), Image.BILINEAR, box=(x, y, x + cw, y + ch))
         out = self.fondo.copy()
         z = 1 + 0.08 * (p if self.zoom_in else 1 - p)
-        iw, ih = int(self.ancho * z), int(self.img.height / self.img.width * self.ancho * z)
+        iw, ih = int(self.base_w * z), int(self.base_h * z)
         im = self.img.resize((iw, ih), Image.BILINEAR)
-        out.paste(im, ((self.w - iw) // 2, int(self.h * 0.40 - ih / 2)))
+        out.paste(im, ((self.w - iw) // 2, int(self.cy - ih / 2)))
         return out
 
 
@@ -228,7 +233,8 @@ def tarjeta(t, dur, datos, W, H):
         if tipo == "marcador":
             goles = datos.get("goles", [])
             paso = max(0.5, dur - 1.2) / max(1, len(goles))
-            vis = sum(1 for k in range(len(goles)) if t >= 0.5 + k * paso)
+            rev = datos.get("_rev") or [0.5 + k * paso for k in range(len(goles))]
+            vis = sum(1 for r in rev if t >= r)
             if goles:
                 gl = sum(1 for x in goles[:vis] if x.get("lado", "L") == "L")
                 gv = vis - gl
@@ -239,7 +245,7 @@ def tarjeta(t, dur, datos, W, H):
             f_g = G.fuente("mont", pw * 0.034, "ExtraBold")
             y = int(pw * 0.43)
             for k, gtxt in enumerate(goles[:vis]):
-                aparece = G.salida(G.prog(t, 0.5 + k * paso, 0.3))
+                aparece = G.salida(G.prog(t, rev[k], 0.3))
                 gi = G.texto_img(f"{gtxt['min']}  {gtxt['jugador']}", f_g,
                                  color=G.BLANCO if gtxt.get("lado", "L") == "L" else (200, 210, 255), sombra=False)
                 gi.putalpha(gi.getchannel("A").point(lambda v, a=aparece: int(v * a)))
@@ -391,6 +397,7 @@ def render_formato(W, H, pedido, por_escena, tiempos, palabras, dur_voz, corte, 
     ending = LectorVideo(RAIZ / "marca" / f"ending_{o}.mp4", W, H)
 
     lin_ini = [l["inicio"] for l in tiempos]
+    sincronizar_goles(escenas, palabras, lin_ini, dur_voz)
     lin_fin = [l["inicio"] + l["duracion"] for l in tiempos]
     total = dur_voz + INTRO_DUR + ENDING_DUR
     n_cuadros = int(total * FPS)
@@ -511,6 +518,30 @@ def render_formato(W, H, pedido, por_escena, tiempos, palabras, dur_voz, corte, 
         raise SystemExit("ffmpeg fallo al codificar " + salida_mp4.name)
     tmp.replace(salida_mp4)
     print("Video listo:", salida_mp4, f"{salida_mp4.stat().st_size / 1e6:.1f} MB")
+
+
+def sincronizar_goles(escenas, palabras, lin_ini, dur_voz):
+    """Cada gol con "dice": "dos a cero" aparece justo cuando la voz lo dice (sin "dice": al entrar la tarjeta)."""
+    norm = [g.normalizar(p[0]) for p in palabras]
+    for i, esc in enumerate(escenas):
+        tj = esc.get("tarjeta")
+        if not tj or tj.get("tipo") != "marcador" or not tj.get("goles"):
+            continue
+        e_ini = lin_ini[i]
+        e_fin = lin_ini[i + 1] if i + 1 < len(lin_ini) else dur_voz
+        a, b = tj.get("en", [0, 1])
+        t_card = e_ini + a * (e_fin - e_ini)
+        rev = []
+        for k, gol in enumerate(tj["goles"]):
+            r = 0.4 + 0.15 * k
+            frase = [g.normalizar(x) for x in g.numeros_a_palabras(gol.get("dice", "")).split()]
+            if frase:
+                for j in range(len(norm) - len(frase) + 1):
+                    if palabras[j][1] >= e_ini - 0.2 and palabras[j][1] < e_fin and norm[j:j + len(frase)] == frase:
+                        r = max(0.3, palabras[j][1] - t_card)
+                        break
+            rev.append(r)
+        tj["_rev"] = rev
 
 
 _SOMBRAS = {}

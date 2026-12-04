@@ -190,17 +190,19 @@
      {
       "min": "74'",
       "jugador": "MBAPPÉ",
-      "lado": "L"
+      "lado": "L",
+      "dice": "dos a cero"
      },
      {
       "min": "90+1'",
       "jugador": "MBAPPÉ",
-      "lado": "L"
+      "lado": "L",
+      "dice": "tres a cero"
      }
     ],
     "detalle": "OCTAVOS · QATAR 2022",
     "en": [
-     0.35,
+     0.12,
      1.0
     ]
    }
@@ -241,7 +243,8 @@
      {
       "min": "90+9'",
       "jugador": "LEWANDOWSKI (PEN.)",
-      "lado": "V"
+      "lado": "V",
+      "dice": "descontó"
      }
     ],
     "detalle": "FINAL · A CUARTOS VS INGLATERRA",
