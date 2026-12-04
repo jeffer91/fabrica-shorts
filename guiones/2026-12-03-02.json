@@ -29,18 +29,17 @@
       "wiki": "Xabi Alonso"
     },
     {
-      "buscar": "Levi Colwill",
-      "debe": [
-        "Colwill"
-      ],
-      "wiki": "Levi Colwill"
-    },
-    {
       "buscar": "Estêvão Palmeiras",
       "debe": [
         "Estevao"
       ],
       "wiki": "Estêvão (footballer, born 2007)"
+    },
+    {
+      "buscar": "Estevao Willian Brazil",
+      "debe": [
+        "Estevao"
+      ]
     },
     {
       "buscar": "Wayne Rooney Everton",
@@ -55,12 +54,6 @@
         "Alonso"
       ],
       "wiki": "Xabi Alonso"
-    },
-    {
-      "buscar": "Estevao Willian Brazil",
-      "debe": [
-        "Estevao"
-      ]
     }
   ],
   "fuente": "https://www.skysports.com/football/chelsea-vs-crystal-palace/report/559567"
