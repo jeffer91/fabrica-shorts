@@ -5,14 +5,62 @@
   "desarrollo": "Mira lo que pasó este jueves en la Copa del Rey. El Real Ávila, que juega en categorías inferiores, le ganó uno a cero al Getafe. Un solo gol, y a resistir con todo hasta el final. ¿Y sabes qué? El Getafe es el séptimo equipo de Primera eliminado en solo dos rondas. Antes cayeron el Espanyol, el Racing, el Levante, el Rayo, el Elche y el Celta. ¡Esta Copa no perdona a nadie!",
   "cierre": "¿Quién será el próximo grande en caer? Comenta, y sígueme en 11 Records.",
   "imagenes": [
-    {"buscar": "Getafe CF players", "debe": ["Getafe"], "wiki": "Getafe CF"},
-    {"buscar": "José Bordalás Getafe coach", "debe": ["Bordalas"], "wiki": "José Bordalás"},
-    {"buscar": "Copa del Rey trophy", "debe": ["Copa", "Rey"]},
-    {"buscar": "Murallas de Ávila walls", "debe": ["Avila", "Muralla"]},
-    {"buscar": "Real Ávila CF football", "debe": ["Real", "Avila"], "wiki": "Real Ávila CF"},
-    {"buscar": "Coliseum Alfonso Pérez Getafe stadium", "debe": ["Coliseum"], "wiki": "Coliseum Alfonso Pérez"},
-    {"buscar": "Estadio de Vallecas Rayo Vallecano", "debe": ["Vallecas"], "wiki": "Estadio de Vallecas"},
-    {"buscar": "Estadio Balaídos Celta Vigo", "debe": ["Balaidos"], "wiki": "Balaídos"}
+    {
+      "buscar": "Getafe CF players",
+      "debe": [
+        "Getafe"
+      ],
+      "wiki": "Getafe CF"
+    },
+    {
+      "buscar": "José Bordalás",
+      "debe": [
+        "Bordalas"
+      ],
+      "wiki": "José Bordalás"
+    },
+    {
+      "buscar": "Murallas de Ávila walls",
+      "debe": [
+        "Avila",
+        "Muralla"
+      ]
+    },
+    {
+      "buscar": "Real Ávila CF football",
+      "debe": [
+        "Real",
+        "Avila"
+      ],
+      "wiki": "Real Ávila CF"
+    },
+    {
+      "buscar": "Coliseum Alfonso Pérez Getafe stadium",
+      "debe": [
+        "Coliseum"
+      ],
+      "wiki": "Coliseum Alfonso Pérez"
+    },
+    {
+      "buscar": "Getafe CF match",
+      "debe": [
+        "Getafe"
+      ]
+    },
+    {
+      "buscar": "Estadio de Vallecas Rayo Vallecano",
+      "debe": [
+        "Vallecas"
+      ],
+      "wiki": "Estadio de Vallecas"
+    },
+    {
+      "buscar": "Balaídos",
+      "debe": [
+        "Balaidos"
+      ],
+      "wiki": "Estadio Abanca-Balaídos"
+    }
   ],
   "fuente": "https://www.madridactual.es/deportes/futbol/futbol-de-madrid/avila-getafe-eliminado-copa-rey-20261203-8132178.html"
 }
