@@ -8,106 +8,134 @@
   :root{--bg:#0b1026;--card:#151b3a;--line:#2a3366;--txt:#eef1ff;--mut:#9aa3d0;--ac:#facc15;--ok:#22c55e;--bad:#ef4444;--btn:#dc2626}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#0b1026,#2a0d3f 60%,#0e3a5c);color:var(--txt);min-height:100vh}
-  main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+  main{max-width:680px;margin:0 auto;padding:20px 16px 90px}
   h1{font-size:1.5rem;margin:8px 0 4px}
-  .sub{color:var(--mut);margin:0 0 20px}
+  .sub{color:var(--mut);margin:0 0 14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
   .card h2{margin:0 0 10px;font-size:1.15rem;display:flex;gap:10px;align-items:center}
   .num{background:var(--btn);border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center;font-size:.9rem;flex:none}
-  .estado{margin-left:auto;font-size:.8rem;padding:3px 10px;border-radius:99px;background:#2a3366;color:var(--mut)}
+  .estado{margin-left:auto;font-size:.8rem;padding:3px 10px;border-radius:99px;background:#2a3366;color:var(--mut);white-space:nowrap}
   .estado.ok{background:#14532d;color:#bbf7d0}
-  button,.boton{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;background:var(--btn);color:#fff;cursor:pointer}
-  button.sec{background:#2a3366}
-  button:disabled{opacity:.45}
-  input[type=text],input[type=password]{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1026;color:var(--txt)}
+  button,.boton{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;background:var(--btn);color:#fff;cursor:pointer;display:inline-block}
+  button.sec,.boton.sec{background:#2a3366}
+  button.verde{background:#15803d}
+  button:disabled{opacity:.45;cursor:default}
+  input[type=text]{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1026;color:var(--txt)}
   .fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .guion{background:#0b1026;border-left:4px solid var(--ac);border-radius:10px;padding:16px;font-size:1.25rem;line-height:1.6}
-  .guion b{color:var(--ac)}
-  .tip{color:var(--mut);font-size:.9rem;margin:8px 0}
-  .barra{height:10px;background:#0b1026;border-radius:99px;overflow:hidden;margin-top:12px}
-  .barra i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
-  .tiempo{font-variant-numeric:tabular-nums;font-size:1.6rem;font-weight:700;margin-top:8px}
-  .rec{animation:lat 1s infinite}
-  @keyframes lat{50%{opacity:.5}}
-  .marcos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .marco{position:relative;aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;overflow:hidden;background:#0b1026;cursor:pointer;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:.85rem;padding:8px}
-  .marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .marco svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .marco .et{position:absolute;bottom:6px;left:6px;right:6px;background:#000a;border-radius:8px;padding:4px;color:#fff;font-weight:600;z-index:2}
-  .prompt{background:#0b1026;border-radius:10px;padding:12px;font-size:.9rem;margin:8px 0;white-space:pre-wrap}
+  .tip{color:var(--mut);font-size:.92rem;margin:8px 0;line-height:1.45}
+  .tip b{color:var(--txt)}
+  ul.reglas{margin:6px 0 0;padding-left:20px;line-height:1.6}
+  ul.reglas li b{color:var(--ac)}
+  .progreso{height:12px;background:#0b1026;border-radius:99px;overflow:hidden;margin-top:8px}
+  .progreso i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+
+  /* camara */
+  .cam{position:relative;width:100%;aspect-ratio:3/4;max-height:70vh;margin:0 auto;background:#000;border-radius:16px;overflow:hidden}
+  .cam video{width:100%;height:100%;object-fit:cover}
+  .cam video.espejo{transform:scaleX(-1)}
+  .cam .guia{position:absolute;inset:0;pointer-events:none}
+  .cam .cartel{position:absolute;left:10px;right:10px;top:10px;background:#000b;border-radius:12px;padding:10px 12px;font-size:1.05rem;line-height:1.35;text-align:center}
+  .cam .cartel b{color:var(--ac);font-size:1.2rem;display:block}
+  .cam .cuenta{position:absolute;inset:0;display:none;place-items:center;font-size:7rem;font-weight:800;color:#fff;text-shadow:0 4px 20px #000}
+  .cam .rec{position:absolute;right:14px;bottom:14px;background:var(--bad);border-radius:99px;padding:6px 12px;font-weight:700;display:none}
+  .cam .apagada{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mut);padding:20px}
+  .lat{animation:lat 1s infinite}
+  @keyframes lat{50%{opacity:.4}}
+
+  .gestos{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:12px}
+  .g{background:#0b1026;border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;text-align:left;color:var(--txt);font:inherit}
+  .g .e{font-size:1.6rem}
+  .g .n{font-weight:700;display:block;margin-top:2px}
+  .g .s{font-size:.78rem;color:var(--mut)}
+  .g.activo{border-color:var(--ac)}
+  .g.hecho .s{color:#86efac}
+
+  .toma{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+  .toma:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .toma h3{margin:0 0 6px;font-size:1.02rem;display:flex;gap:8px;align-items:center}
+  .guion{background:#0b1026;border-left:4px solid var(--ac);border-radius:10px;padding:14px;font-size:1.18rem;line-height:1.6}
+  .reloj{font-variant-numeric:tabular-nums;font-size:1.4rem;font-weight:700;margin-top:8px}
+  .barra{height:8px;background:#0b1026;border-radius:99px;overflow:hidden;margin-top:6px}
+  .barra i{display:block;height:100%;width:0;background:var(--ac)}
+  audio,video.revisar{width:100%;margin-top:10px;border-radius:12px}
+  #log{position:fixed;left:12px;right:12px;bottom:12px;max-width:656px;margin:auto;padding:12px 14px;border-radius:12px;background:#111;border:1px solid var(--line);display:none;z-index:9}
   details summary{cursor:pointer;color:var(--ac);font-weight:600;margin-top:10px}
-  #log{position:fixed;left:12px;right:12px;bottom:12px;max-width:616px;margin:auto;padding:12px 14px;border-radius:12px;background:#111;border:1px solid var(--line);display:none;z-index:9}
-  a{color:var(--ac)}
-  .videos a{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
-  ol{padding-left:20px;margin:6px 0}
 </style>
 </head>
 <body>
 <main>
-  <h1>🎬 Estudio de tu fábrica de shorts</h1>
-  <p class="sub">Sube tu voz y tu avatar. Graba, sube y listo. Todo se guarda solo en tu fábrica.</p>
+  <h1>🎬 Estudio · 11 Records</h1>
+  <p class="sub">Graba aquí tus gestos y tu voz. Todo se guarda solo y la fábrica lo usa en los próximos videos.</p>
 
   <section class="card" id="sinEnlace" hidden>
     <h2>🔒 Abre el estudio desde tu enlace personal</h2>
-    <p class="tip">Este estudio solo funciona con el enlace privado que te dio Claude. Ábrelo una vez desde ese enlace y este celular lo recordará.</p>
+    <p class="tip">Este estudio solo funciona con el enlace privado que te dio Claude. Ábrelo una vez desde ese enlace y este equipo lo recordará.</p>
   </section>
 
-  <!-- 1. Voz -->
+  <section class="card">
+    <h2>Tu avance <span class="estado" id="eTotal">0 de 12</span></h2>
+    <div class="progreso"><i id="barTotal"></i></div>
+    <p class="tip" id="txtTotal">Graba los 8 gestos y las 4 tomas de voz. Puedes hacerlo en partes: lo que guardes queda guardado.</p>
+  </section>
+
+  <!-- 1. GESTOS -->
   <section class="card" id="c1">
-    <h2><span class="num">1</span> Tu voz <span class="estado" id="e1">Pendiente</span></h2>
-    <p class="tip">Lugar callado, sin música, celular a un palmo de la boca. Lee con tu tono de noticias, con energía y sin prisa. Meta: <b>20 a 30 segundos</b>.</p>
-    <div class="guion" id="textoLeer">
-      Hola, soy <b>[tu nombre]</b> y estas son las noticias de hoy.
-      ¿Ya te enteraste de lo que pasó? Tranquilo, aquí te lo cuento en menos de un minuto,
-      con datos verificados y sin rodeos. Hoy tenemos tres noticias que te van a interesar.
-      ¡Quédate hasta el final, porque la última te va a sorprender!
-      Y si te sirve, sígueme y compártelo con quien lo necesite.
+    <h2><span class="num">1</span> Tus gestos <span class="estado" id="e1">0 de 8</span></h2>
+    <p class="tip">Son 8 clips cortos de <b>12 segundos</b>. <b>No hables</b> en ellos: la fábrica le pone la boca a tu cara según lo que diga la voz. Si hablas en el clip, la boca y la voz no coinciden.</p>
+    <ul class="reglas tip">
+      <li><b>Boca cerrada y relajada</b> todo el clip (puedes sonreír sin abrirla).</li>
+      <li><b>Celular fijo</b> (apoyado o en trípode) y en el mismo sitio para los 8 clips.</li>
+      <li><b>Misma camisa</b>, misma luz y mismo fondo en todos.</li>
+      <li>Luz <b>de frente</b> (una ventana delante de ti). Nada de luz detrás.</li>
+      <li>Cara <b>dentro del círculo</b>, mirando a la cámara. <b>Manos nunca delante de la boca.</b></li>
+      <li>Haz el gesto <b>suave y natural</b>, repítelo 2 o 3 veces en los 12 segundos.</li>
+    </ul>
+
+    <div class="cam" id="cam">
+      <video id="vista" class="espejo" playsinline muted autoplay></video>
+      <svg class="guia" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+        <circle cx="150" cy="190" r="118" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="8 6"/>
+        <ellipse cx="150" cy="175" rx="62" ry="80" fill="none" stroke="#ffffff88" stroke-width="1.5" stroke-dasharray="4 5"/>
+      </svg>
+      <div class="cartel" id="cartel"><b>Elige un gesto abajo</b>Luego pulsa Grabar</div>
+      <div class="cuenta" id="cuenta">3</div>
+      <div class="rec lat" id="rec">● GRABANDO 12</div>
+      <div class="apagada" id="apagada"><div>📷<br>Pulsa <b>Encender cámara</b>.<br>Usa la cámara frontal.</div></div>
     </div>
-    <div class="tiempo" id="reloj">0:00</div>
-    <div class="barra"><i id="progreso"></i></div>
-    <p class="tip" id="ayudaTiempo">Pulsa grabar y lee el texto completo.</p>
     <div class="fila">
-      <button id="bGrabar" onclick="grabar()">⏺ Grabar</button>
-      <button id="bParar" class="sec" onclick="parar()" disabled>⏹ Parar</button>
-      <label class="boton" style="background:#2a3366">📁 Subir archivo<input type="file" accept="audio/*" hidden onchange="archivoAudio(this)"></label>
+      <button class="sec" id="bCam" onclick="encenderCam()">📷 Encender cámara</button>
+      <button id="bGrabG" onclick="grabarGesto()" disabled>⏺ Grabar gesto</button>
+      <label class="boton sec">📁 Subir video<input type="file" accept="video/*" hidden onchange="archivoGesto(this)"></label>
     </div>
-    <audio id="escuchar" controls hidden style="width:100%;margin-top:12px"></audio>
-    <div class="fila"><button id="bSubirVoz" onclick="subirVoz()" disabled>✅ Guardar esta voz</button></div>
+    <div id="revG" hidden>
+      <video id="verG" class="revisar" controls playsinline></video>
+      <p class="tip">¿Se ve bien? Cara dentro del círculo, boca cerrada, sin manos en la cara.</p>
+      <div class="fila">
+        <button class="verde" id="bGuardarG" onclick="guardarGesto()">✅ Guardar este gesto</button>
+        <button class="sec" onclick="repetirGesto()">↺ Repetir</button>
+      </div>
+    </div>
+
+    <div class="gestos" id="listaG"></div>
   </section>
 
-  <!-- 2. Avatar -->
+  <!-- 2. VOZ -->
   <section class="card" id="c2">
-    <h2><span class="num">2</span> Tu avatar <span class="estado" id="e2">Pendiente</span></h2>
-    <p class="tip">Dos imágenes <b>idénticas</b> (misma pose, tamaño y posición). Solo cambia la boca. Encaja la cara dentro del óvalo guía. Se guardan como cuadrado de 1024×1024.</p>
-    <div class="marcos">
-      <label class="marco" id="m1">
-        <span>Toca para elegir<br><b>Boca cerrada</b><br>(sonriendo)</span>
-        <input type="file" accept="image/*" hidden onchange="elegirFoto(this,'cerrada')">
-        <span class="et">1 · Boca cerrada</span>
-      </label>
-      <label class="marco" id="m2">
-        <span>Toca para elegir<br><b>Boca abierta</b><br>(diciendo "A")</span>
-        <input type="file" accept="image/*" hidden onchange="elegirFoto(this,'abierta')">
-        <span class="et">2 · Boca abierta</span>
-      </label>
-    </div>
-    <div class="fila"><button id="bSubirAv" onclick="subirAvatar()" disabled>✅ Guardar avatar</button></div>
-    <details>
-      <summary>¿No tienes la caricatura? Hazla gratis con ChatGPT</summary>
-      <p class="tip">1. Sube una foto tuya de frente a ChatGPT y pega:</p>
-      <div class="prompt" id="p1">Convierte esta foto en una caricatura estilo ilustración moderna, de frente mirando a la cámara, cabeza y hombros, centrada, la cara ocupa el 60% de la imagen, fondo transparente, formato cuadrado 1024x1024, boca cerrada sonriendo.</div>
-      <button class="sec" onclick="copiar('p1')">Copiar</button>
-      <p class="tip">2. En el mismo chat:</p>
-      <div class="prompt" id="p2">Ahora exactamente la misma imagen, misma pose, mismo tamaño y misma posición, solo con la boca abierta como diciendo "A". Fondo transparente, 1024x1024.</div>
-      <button class="sec" onclick="copiar('p2')">Copiar</button>
-    </details>
+    <h2><span class="num">2</span> Tu voz <span class="estado" id="e2">0 de 4</span></h2>
+    <p class="tip">Son 4 tomas cortas, una por cada tono. La fábrica usa la toma que corresponde a cada frase: noticia, emoción, pregunta o cierre.</p>
+    <ul class="reglas tip">
+      <li>Lugar <b>callado</b>: sin música, tele, ventilador ni eco.</li>
+      <li>Celular a <b>un palmo</b> de la boca. Siempre el mismo celular.</li>
+      <li>Lee <b>con tu tono de noticias</b>, claro y sin prisa. Si te equivocas, repite la toma.</li>
+    </ul>
+    <div id="tomas"></div>
   </section>
 
   <!-- 3. Marca -->
   <section class="card" id="c3">
     <h2><span class="num">3</span> Tu canal <span class="estado" id="e3">Pendiente</span></h2>
-    <p class="tip">Nombre que sale abajo en cada video.</p>
-    <input type="text" id="canal" placeholder="Ej. Noticias con Jeffer">
+    <p class="tip">Nombre que sale en cada video.</p>
+    <input type="text" id="canal" placeholder="Ej. 11 Records">
     <div class="fila">
       <label class="tip">Barra del titular <input type="color" id="cBarra" value="#dc2626"></label>
       <label class="tip">Palabra resaltada <input type="color" id="cRes" value="#facc15"></label>
@@ -117,22 +145,45 @@
 
   <section class="card">
     <h2><span class="num">4</span> ¡Listo!</h2>
-    <p class="tip">Cuando los pasos 1, 2 y 3 digan <b>Listo ✓</b>, avísale a Claude para generar tu video de prueba con tu voz y tu cara.</p>
+    <p class="tip">Cuando el avance diga <b>12 de 12</b>, avísale a Claude para generar un video de prueba con tus gestos y tu voz nueva. Si algo no te gusta, vuelve a grabar solo ese gesto o esa toma.</p>
   </section>
 </main>
 <div id="log"></div>
 
 <script>
 const FN = "https://omqmynobelpqzbzipxjz.supabase.co/functions/v1/estudio";
-let clave = "", audioBlob = null, audioExt = "webm", fotos = {cerrada: null, abierta: null};
+const SEG_GESTO = 12;
+const GESTOS = [
+  { id: "neutral",  e: "🙂", n: "Neutral",  s: "Como escuchando",       c: "Mira a la cámara, tranquilo. Parpadea y mueve un poco la cabeza, como escuchando a alguien." },
+  { id: "asentir",  e: "👍", n: "Asentir",  s: "Sí con la cabeza",       c: "Asiente despacio con la cabeza 2 o 3 veces, como diciendo «así es». Boca cerrada." },
+  { id: "sorpresa", e: "😮", n: "Sorpresa", s: "«¡No puede ser!»",       c: "Levanta las cejas y abre los ojos, como sorprendido. Boca cerrada o apenas entreabierta." },
+  { id: "sonrisa",  e: "😄", n: "Sonrisa",  s: "Contando algo bueno",    c: "Sonríe de forma natural, sin enseñar mucho los dientes. Como contando una buena noticia." },
+  { id: "serio",    e: "😐", n: "Serio",    s: "Lesión o derrota",       c: "Cara seria o preocupada. Frunce un poco el ceño y mueve la cabeza levemente a los lados." },
+  { id: "senalar",  e: "👉", n: "Señalar",  s: "Mostrando la imagen",    c: "Señala hacia un lado (a la altura del pecho), como mostrando algo. La mano nunca delante de la cara." },
+  { id: "pregunta", e: "🤔", n: "Pregunta", s: "«¿Tú qué opinas?»",      c: "Ladea la cabeza, levanta una ceja o encoge los hombros, como preguntando. Boca cerrada." },
+  { id: "emocion",  e: "🔥", n: "Emoción",  s: "Golazo o récord",        c: "Emoción contenida: sonrisa grande, puño cerrado a la altura del pecho, cabeza que asiente." },
+];
+const TOMAS = [
+  { id: "narracion", n: "📰 Noticia (tu tono normal)", min: 25, max: 35,
+    t: "Hola, bienvenidos a once récords. Hoy les traigo la noticia más comentada del fútbol mundial. El Real Madrid ganó tres a uno en el Santiago Bernabéu, con doblete de Mbappé y un gol de Vinícius. Mientras tanto, en México, el América sigue líder del torneo, y en Inglaterra Haaland volvió a marcar con el Manchester City. Son datos verificados, sin rodeos, y te los cuento en menos de un minuto." },
+  { id: "emocion", n: "🔥 Emoción y sorpresa", min: 10, max: 18,
+    t: "¡Increíble! ¡Nadie lo esperaba! Un golazo de media cancha en el último minuto, y el estadio entero se vino abajo. ¡Esto es historia pura del fútbol!" },
+  { id: "pregunta", n: "🤔 Pregunta e intriga", min: 7, max: 14,
+    t: "¿Y ahora qué va a pasar? ¿Será el mejor fichaje de la temporada? ¿Tú qué opinas? Te leo en los comentarios." },
+  { id: "cierre", n: "👋 Cierre", min: 7, max: 14,
+    t: "Y eso es todo por hoy. Si te gustó, sígueme para más noticias de fútbol todos los días. ¡Nos vemos mañana en once récords!" },
+];
+
+let clave = "", hechos = { gesto: new Set(), voz: new Set() }, gestoSel = null, camStream = null, clipG = null, clipGExt = "webm";
 const h = new URLSearchParams(location.hash.slice(1)).get("k");
 try { if (h) localStorage.setItem("fabrica_k", h); clave = h || localStorage.getItem("fabrica_k") || ""; } catch (e) { clave = h || ""; }
 if (h) history.replaceState(null, "", location.pathname);
 
 const $ = id => document.getElementById(id);
+const espera = ms => new Promise(r => setTimeout(r, ms));
 function aviso(t, ms = 3500) { const l = $("log"); l.textContent = t; l.style.display = "block"; clearTimeout(l._t); if (ms) l._t = setTimeout(() => l.style.display = "none", ms); }
-function marcar(n, ok, txt) { const e = $("e" + n); e.textContent = txt || (ok ? "Listo ✓" : "Pendiente"); e.classList.toggle("ok", ok); }
-function sinClave() { if (!clave) { aviso("Abre el estudio desde tu enlace personal"); return true; } return false; }
+function sinClave() { if (!clave) { aviso("Abre el estudio desde tu enlace personal", 6000); return true; } return false; }
+function extDe(mime, def) { return /mp4/.test(mime) ? (def === "audio" ? "m4a" : "mp4") : /ogg/.test(mime) ? "ogg" : /quicktime/.test(mime) ? "mov" : "webm"; }
 
 async function api(accion, form) {
   const r = await fetch(FN + "?k=" + encodeURIComponent(clave) + "&accion=" + accion, form ? { method: "POST", body: form } : {});
@@ -140,98 +191,197 @@ async function api(accion, form) {
   if (!r.ok) throw new Error(j.error || ("Error " + r.status));
   return j;
 }
-async function subir(tipo, blob, extra = {}) {
-  const f = new FormData(); f.append("tipo", tipo);
-  if (blob) f.append("archivo", blob, tipo);
-  for (const k in extra) f.append(k, extra[k]);
-  return api("subir", f);
+// Sube directo a Storage con una URL firmada (archivos grandes de video sin pasar por la funcion)
+async function subirFirmado(tipo, nombre, blob, ext) {
+  if (blob.size > 50 * 1024 * 1024) throw new Error("El archivo pesa más de 50 MB. Grábalo aquí mismo o usa un clip más corto.");
+  const f = new FormData(); f.append("tipo", tipo); f.append("nombre", nombre); f.append("ext", ext);
+  const { url } = await api("firmar", f);
+  const r = await fetch(url, { method: "PUT", body: blob, headers: { "Content-Type": blob.type || "application/octet-stream", "x-upsert": "true" } });
+  if (!r.ok) { const t = await r.text().catch(() => ""); throw new Error("No se pudo subir (" + r.status + ") " + t.slice(0, 120)); }
 }
 
-// ---- 1. voz
-let rec, partes = [], t0, intervalo;
-async function grabar() {
+function pintarAvance() {
+  const g = hechos.gesto.size, v = hechos.voz.size, tot = g + v;
+  $("e1").textContent = g + " de 8"; $("e1").classList.toggle("ok", g === 8);
+  $("e2").textContent = v + " de 4"; $("e2").classList.toggle("ok", v === 4);
+  $("eTotal").textContent = tot + " de 12"; $("eTotal").classList.toggle("ok", tot === 12);
+  $("barTotal").style.width = (tot / 12 * 100) + "%";
+  $("txtTotal").innerHTML = tot === 12 ? "<b>¡Todo listo! ✓</b> Avísale a Claude para hacer el video de prueba."
+    : "Faltan " + (8 - g) + " gestos y " + (4 - v) + " tomas de voz. Lo que guardes queda guardado.";
+  document.querySelectorAll(".g").forEach(b => {
+    const ok = hechos.gesto.has(b.dataset.id);
+    b.classList.toggle("hecho", ok);
+    b.querySelector(".s").textContent = ok ? "Guardado ✓ (toca para repetir)" : GESTOS.find(x => x.id === b.dataset.id).s;
+  });
+  TOMAS.forEach(t => { const e = $("et_" + t.id); const ok = hechos.voz.has(t.id); e.textContent = ok ? "Guardada ✓" : "Pendiente"; e.classList.toggle("ok", ok); });
+}
+
+// ---------- 1. GESTOS ----------
+function pintarGestos() {
+  $("listaG").innerHTML = GESTOS.map(g =>
+    `<button class="g" data-id="${g.id}" onclick="elegirGesto('${g.id}')"><span class="e">${g.e}</span><span class="n">${g.n}</span><span class="s">${g.s}</span></button>`).join("");
+}
+function elegirGesto(id, mover = true) {
+  gestoSel = GESTOS.find(g => g.id === id);
+  document.querySelectorAll(".g").forEach(b => b.classList.toggle("activo", b.dataset.id === id));
+  $("cartel").innerHTML = `<b>${gestoSel.e} ${gestoSel.n}</b>${gestoSel.c}`;
+  $("bGrabG").disabled = !camStream;
+  $("revG").hidden = true; clipG = null;
+  if (mover) $("cam").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (mover && !camStream) aviso("Ahora pulsa Encender cámara");
+}
+async function encenderCam() {
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 }, frameRate: { ideal: 30 } }, audio: false });
+    $("vista").srcObject = camStream; $("apagada").style.display = "none";
+    $("bCam").textContent = "📷 Cámara encendida"; $("bCam").disabled = true;
+    $("bGrabG").disabled = !gestoSel;
+    if (!gestoSel) aviso("Elige un gesto en la lista de abajo");
+  } catch (e) { aviso("No se pudo usar la cámara: " + e.message, 7000); }
+}
+async function grabarGesto() {
+  if (!camStream || !gestoSel) return;
+  $("bGrabG").disabled = true; $("revG").hidden = true;
+  const cu = $("cuenta"); cu.style.display = "grid";
+  for (const n of [3, 2, 1]) { cu.textContent = n; await espera(900); }
+  cu.style.display = "none";
+  const tipo = ["video/mp4;codecs=avc1", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm", "video/mp4"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+  const rec = new MediaRecorder(camStream, { ...(tipo ? { mimeType: tipo } : {}), videoBitsPerSecond: 3500000 });
+  const partes = []; rec.ondataavailable = e => e.data.size && partes.push(e.data);
+  const fin = new Promise(r => rec.onstop = r);
+  rec.start(250);
+  const r = $("rec"); r.style.display = "block";
+  for (let s = SEG_GESTO; s > 0; s--) { r.textContent = "● GRABANDO " + s; await espera(1000); }
+  rec.stop(); await fin; r.style.display = "none";
+  const mt = rec.mimeType || tipo || "video/webm";
+  mostrarClip(new Blob(partes, { type: mt }), extDe(mt, "video"));
+  $("bGrabG").disabled = false;
+}
+function archivoGesto(inp) {
+  const f = inp.files[0]; inp.value = ""; if (!f) return;
+  if (!gestoSel) return aviso("Primero elige qué gesto es en la lista de abajo", 6000);
+  mostrarClip(f, (f.name.split(".").pop() || "mp4").toLowerCase());
+}
+function mostrarClip(blob, ext) {
+  clipG = blob; clipGExt = ext;
+  const v = $("verG"); v.src = URL.createObjectURL(blob); $("revG").hidden = false;
+  $("bGuardarG").textContent = "✅ Guardar «" + gestoSel.n + "»";
+  v.scrollIntoView({ behavior: "smooth", block: "center" });
+  aviso("Revísalo. Si está bien, toca Guardar");
+}
+function repetirGesto() { $("revG").hidden = true; clipG = null; $("cam").scrollIntoView({ behavior: "smooth", block: "start" }); }
+async function guardarGesto() {
+  if (sinClave() || !clipG || !gestoSel) return;
+  const b = $("bGuardarG"); b.disabled = true; aviso("Subiendo «" + gestoSel.n + "»…", 0);
+  try {
+    await subirFirmado("gesto", gestoSel.id, clipG, clipGExt);
+    hechos.gesto.add(gestoSel.id); pintarAvance();
+    aviso("«" + gestoSel.n + "» guardado ✓");
+    $("revG").hidden = true; clipG = null;
+    const sig = GESTOS.find(g => !hechos.gesto.has(g.id));
+    if (sig) elegirGesto(sig.id); else { $("cartel").innerHTML = "<b>¡Los 8 gestos listos! ✓</b>Ahora graba tu voz abajo"; $("c2").scrollIntoView({ behavior: "smooth" }); }
+  } catch (e) { aviso("Error: " + e.message, 8000); }
+  b.disabled = false;
+}
+
+// ---------- 2. VOZ ----------
+const tomaBlob = {}, tomaExt = {};
+let recV = null, recVid = null, t0V = 0, intV = null;
+function pintarTomas() {
+  $("tomas").innerHTML = TOMAS.map(t => `
+    <div class="toma" id="t_${t.id}">
+      <h3>${t.n} <span class="estado" id="et_${t.id}">Pendiente</span></h3>
+      <p class="tip">Meta: <b>${t.min} a ${t.max} segundos</b>.</p>
+      <div class="guion">${t.t}</div>
+      <div class="reloj" id="rl_${t.id}">0:00</div>
+      <div class="barra"><i id="br_${t.id}"></i></div>
+      <div class="fila">
+        <button id="bg_${t.id}" onclick="grabarToma('${t.id}')">⏺ Grabar</button>
+        <button id="bp_${t.id}" class="sec" onclick="pararToma()" disabled>⏹ Parar</button>
+        <label class="boton sec">📁 Subir audio<input type="file" accept="audio/*" hidden onchange="archivoToma(this,'${t.id}')"></label>
+      </div>
+      <audio id="au_${t.id}" controls hidden></audio>
+      <div class="fila"><button class="verde" id="bs_${t.id}" onclick="guardarToma('${t.id}')" hidden>✅ Guardar esta toma</button></div>
+    </div>`).join("");
+}
+async function grabarToma(id) {
+  if (recV && recV.state === "recording") pararToma();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
     const tipo = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg"].find(t => MediaRecorder.isTypeSupported(t)) || "";
-    rec = new MediaRecorder(stream, tipo ? { mimeType: tipo } : {});
-    const mt = rec.mimeType || "audio/webm";
-    audioExt = mt.includes("mp4") ? "m4a" : mt.includes("ogg") ? "ogg" : "webm";
-    partes = []; rec.ondataavailable = e => partes.push(e.data);
-    rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); listo(new Blob(partes, { type: mt })); };
-    rec.start(); t0 = Date.now();
-    $("bGrabar").disabled = true; $("bParar").disabled = false; $("reloj").classList.add("rec");
-    intervalo = setInterval(tic, 200);
-  } catch (e) { aviso("No se pudo usar el micrófono: " + e.message, 6000); }
+    recV = new MediaRecorder(stream, { ...(tipo ? { mimeType: tipo } : {}), audioBitsPerSecond: 128000 });
+    recVid = id;
+    const mt = recV.mimeType || "audio/webm", partes = [];
+    recV.ondataavailable = e => e.data.size && partes.push(e.data);
+    recV.onstop = () => { stream.getTracks().forEach(t => t.stop()); listaToma(id, new Blob(partes, { type: mt }), extDe(mt, "audio")); };
+    recV.start(250); t0V = Date.now();
+    $("bg_" + id).disabled = true; $("bp_" + id).disabled = false; $("rl_" + id).classList.add("lat");
+    intV = setInterval(() => ticToma(id), 200);
+  } catch (e) { aviso("No se pudo usar el micrófono: " + e.message, 7000); }
 }
-function tic() {
-  const s = (Date.now() - t0) / 1000;
-  $("reloj").textContent = Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-  $("progreso").style.width = Math.min(100, s / 30 * 100) + "%";
-  $("progreso").style.background = s < 20 ? "#facc15" : s <= 30 ? "#22c55e" : "#ef4444";
-  $("ayudaTiempo").textContent = s < 20 ? "Sigue leyendo… (mínimo 20 s)" : s <= 30 ? "¡Perfecto! Termina la frase y pulsa Parar." : "Pasaste los 30 s; solo se usan los primeros 30.";
-  if (s > 40) parar();
+function ticToma(id) {
+  const t = TOMAS.find(x => x.id === id), s = (Date.now() - t0V) / 1000;
+  $("rl_" + id).textContent = Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  const b = $("br_" + id); b.style.width = Math.min(100, s / t.max * 100) + "%";
+  b.style.background = s < t.min ? "#facc15" : s <= t.max ? "#22c55e" : "#ef4444";
+  if (s > t.max + 10) pararToma();
 }
-function parar() { if (rec && rec.state === "recording") rec.stop(); clearInterval(intervalo); $("bGrabar").disabled = false; $("bParar").disabled = true; $("reloj").classList.remove("rec"); }
-function listo(blob) { audioBlob = blob; const a = $("escuchar"); a.src = URL.createObjectURL(blob); a.hidden = false; $("bSubirVoz").disabled = false; aviso("Escúchala. Si te gusta, toca Guardar esta voz"); }
-function archivoAudio(inp) { const f = inp.files[0]; if (!f) return; audioExt = (f.name.split(".").pop() || "m4a").toLowerCase(); listo(f); }
-async function subirVoz() {
-  if (sinClave() || !audioBlob) return;
-  $("bSubirVoz").disabled = true; aviso("Subiendo tu voz…", 0);
-  try { await subir("voz", audioBlob, { ext: audioExt }); marcar(1, true); aviso("Voz guardada ✓"); }
-  catch (e) { aviso("Error: " + e.message, 7000); }
-  $("bSubirVoz").disabled = false;
+function pararToma() {
+  if (recV && recV.state === "recording") recV.stop();
+  clearInterval(intV);
+  if (recVid) { $("bg_" + recVid).disabled = false; $("bp_" + recVid).disabled = true; $("rl_" + recVid).classList.remove("lat"); }
 }
-
-// ---- 2. avatar
-const GUIA = '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="44" rx="22" ry="28" fill="none" stroke="#facc15" stroke-width="1" stroke-dasharray="3 2"/><path d="M14 100 Q50 70 86 100" fill="none" stroke="#facc15" stroke-width="1" stroke-dasharray="3 2"/></svg>';
-function elegirFoto(inp, cual) {
-  const f = inp.files[0]; if (!f) return;
-  const img = new Image();
-  img.onload = () => {
-    const c = document.createElement("canvas"); c.width = c.height = 1024;
-    const lado = Math.min(img.width, img.height);
-    c.getContext("2d").drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, 1024, 1024);
-    c.toBlob(b => {
-      fotos[cual] = b;
-      const m = $(cual === "cerrada" ? "m1" : "m2");
-      m.querySelectorAll("img,svg").forEach(x => x.remove());
-      const v = document.createElement("img"); v.src = URL.createObjectURL(b); m.prepend(v);
-      m.insertAdjacentHTML("beforeend", GUIA);
-      $("bSubirAv").disabled = !(fotos.cerrada && fotos.abierta);
-      if (fotos.cerrada && fotos.abierta) aviso("Revisa que la cara quede igual en las dos y toca Guardar avatar");
-    }, "image/png");
-  };
-  img.src = URL.createObjectURL(f);
+function listaToma(id, blob, ext) {
+  tomaBlob[id] = blob; tomaExt[id] = ext;
+  const a = $("au_" + id); a.src = URL.createObjectURL(blob); a.hidden = false; $("bs_" + id).hidden = false;
+  aviso("Escúchala. Si suena bien y sin errores, toca Guardar");
 }
-async function subirAvatar() {
-  if (sinClave()) return;
-  $("bSubirAv").disabled = true; aviso("Subiendo avatar…", 0);
-  try { await subir("cerrada", fotos.cerrada); await subir("abierta", fotos.abierta); marcar(2, true); aviso("Avatar guardado ✓"); }
-  catch (e) { aviso("Error: " + e.message, 7000); }
-  $("bSubirAv").disabled = false;
+function archivoToma(inp, id) { const f = inp.files[0]; inp.value = ""; if (f) listaToma(id, f, (f.name.split(".").pop() || "m4a").toLowerCase()); }
+async function guardarToma(id) {
+  if (sinClave() || !tomaBlob[id]) return;
+  const b = $("bs_" + id); b.disabled = true; aviso("Subiendo tu voz…", 0);
+  try {
+    await subirFirmado("voz", id, tomaBlob[id], tomaExt[id]);
+    hechos.voz.add(id); pintarAvance(); b.hidden = true; aviso("Toma guardada ✓");
+  } catch (e) { aviso("Error: " + e.message, 8000); }
+  b.disabled = false;
 }
 
-// ---- 3. marca
+// ---------- 3. MARCA ----------
 async function subirMarca() {
   if (sinClave()) return;
   const nombre = $("canal").value.trim(); if (!nombre) return aviso("Escribe el nombre del canal");
   try {
-    await subir("marca", null, { datos: JSON.stringify({ nombre_canal: nombre, color_barra: $("cBarra").value, color_resaltado: $("cRes").value }) });
-    marcar(3, true); aviso("Canal guardado ✓");
+    const f = new FormData(); f.append("tipo", "marca");
+    f.append("datos", JSON.stringify({ nombre_canal: nombre, color_barra: $("cBarra").value, color_resaltado: $("cRes").value }));
+    await api("subir", f);
+    $("e3").textContent = "Listo ✓"; $("e3").classList.add("ok"); aviso("Canal guardado ✓");
   } catch (e) { aviso("Error: " + e.message, 7000); }
 }
-async function copiar(id) { try { await navigator.clipboard.writeText($(id).textContent); aviso("Copiado ✓"); } catch (e) { aviso("Mantén presionado el texto para copiarlo"); } }
 
-// ---- estado inicial
+// ---------- inicio ----------
 async function iniciar() {
+  pintarGestos(); pintarTomas(); pintarAvance();
   $("sinEnlace").hidden = !!clave;
   if (!clave) return;
   try {
     const e = await api("estado");
-    marcar(1, e.voz.length > 0);
-    marcar(2, e.assets.length >= 2);
-    if (e.marca) { $("canal").value = e.marca.nombre_canal || ""; if (e.marca.color_barra) $("cBarra").value = e.marca.color_barra; if (e.marca.color_resaltado) $("cRes").value = e.marca.color_resaltado; marcar(3, !!e.marca.nombre_canal); }
-  } catch (err) { aviso(err.message, 6000); if (/no valido/i.test(err.message)) { clave = ""; try { localStorage.removeItem("fabrica_k"); } catch (x) {} $("sinEnlace").hidden = false; } }
+    const nombre = r => r.split("/").pop().replace(/\.[^.]+$/, "");
+    (e.gestos || []).forEach(r => hechos.gesto.add(nombre(r)));
+    (e.voz || []).map(nombre).filter(n => TOMAS.some(t => t.id === n)).forEach(n => hechos.voz.add(n));
+    pintarAvance();
+    if (e.marca) {
+      $("canal").value = e.marca.nombre_canal || "";
+      if (e.marca.color_barra) $("cBarra").value = e.marca.color_barra;
+      if (e.marca.color_resaltado) $("cRes").value = e.marca.color_resaltado;
+      if (e.marca.nombre_canal) { $("e3").textContent = "Listo ✓"; $("e3").classList.add("ok"); }
+    }
+    const sig = GESTOS.find(g => !hechos.gesto.has(g.id));
+    if (sig) elegirGesto(sig.id, false);
+  } catch (err) {
+    aviso(err.message, 6000);
+    if (/no valido/i.test(err.message)) { clave = ""; try { localStorage.removeItem("fabrica_k"); } catch (x) {} $("sinEnlace").hidden = false; }
+  }
 }
 iniciar();
 </script>

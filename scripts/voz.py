@@ -45,6 +45,7 @@ def main():
         piezas += [wav, torch.zeros(1, int(sr * pausa))]
         t += dur + pausa
 
+    g.guardar_dudosas(pedido["id"])
     crudo = tmp / "crudo.wav"
     ta.save(str(crudo), torch.cat(piezas, dim=1), sr)
     final_wav = tmp / "final.wav"

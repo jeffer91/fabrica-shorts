@@ -52,8 +52,11 @@ jobs:
           path: |
             wav2lip
             wav2lip_cache
-          key: wav2lip-v1-${{ hashFiles('avatar/**', 'scripts/preparar_wav2lip.sh') }}
-          restore-keys: wav2lip-v1-
+          # la clave cambia en cada ejecucion para guardar las caras de los gestos nuevos del estudio
+          key: wav2lip-v2-${{ github.run_id }}
+          restore-keys: |
+            wav2lip-v2-
+            wav2lip-v1-
 
       - name: Preparar Wav2Lip
         continue-on-error: true

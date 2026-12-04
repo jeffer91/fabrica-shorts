@@ -3,3 +3,4 @@ __pycache__/
 wav2lip/
 wav2lip_cache/
 temp/
+gestos/

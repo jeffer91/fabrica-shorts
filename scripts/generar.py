@@ -85,20 +85,38 @@ def numeros_a_palabras(texto):
                   lambda m: "veintiún" if m.group(1) else "un", texto)
 
 
-def preparar_referencia(tmp):
-    """Limpia tu grabacion: quita ruido y silencios y deja solo voz. El modelo usa ~10 s de referencia."""
+TOMAS_VOZ = ("narracion", "emocion", "pregunta", "cierre")
+
+
+def audios_voz():
+    """Tus tomas de voz del estudio: narracion, emocion, pregunta y cierre. La grabacion vieja de una
+    sola toma (mi_voz) o cualquier otro audio cuenta como narracion."""
     audios = sorted(p for p in (RAIZ / "voz").glob("*") if p.suffix.lower() in AUDIO_EXT)
-    if not audios:
+    tomas = {}
+    for a in audios:
+        if a.stem in TOMAS_VOZ:
+            tomas[a.stem] = a
+    if "narracion" not in tomas and audios:
+        otros = [a for a in audios if a.stem not in TOMAS_VOZ]
+        tomas["narracion"] = (otros or audios)[0]
+    return tomas
+
+
+def preparar_referencia(tmp, archivo=None, nombre="referencia"):
+    """Limpia tu grabacion: quita ruido y silencios y deja solo voz. El modelo usa ~10-20 s de referencia."""
+    if archivo is None:
+        archivo = audios_voz().get("narracion")
+    if not archivo:
         return None
-    dst = tmp / "referencia.wav"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-fflags", "+discardcorrupt", "-i", str(audios[0]),
+    dst = Path(tmp) / f"{nombre}.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-fflags", "+discardcorrupt", "-i", str(archivo),
                     "-ac", "1", "-ar", "24000",
                     "-af", "highpass=f=70,afftdn=nf=-25,"
                            "silenceremove=start_periods=1:start_threshold=-40dB:"
                            "stop_periods=-1:stop_duration=0.6:stop_threshold=-40dB,"
                            "loudnorm=I=-16:TP=-1.5",
                     "-t", "20", "-c:a", "pcm_s16le", str(dst)], check=True)
-    print("Voz de referencia:", audios[0].name, f"({duracion_wav(dst):.1f} s limpios)")
+    print(f"Voz de referencia ({nombre}):", Path(archivo).name, f"({duracion_wav(dst):.1f} s limpios)")
     return dst
 
 
@@ -231,12 +249,31 @@ def texto_hablado(frase):
     return numeros_a_palabras(aplicar_pronunciacion(frase))
 
 
+EXAG = {"narracion": 0.6, "emocion": 0.72, "pregunta": 0.6, "cierre": 0.62}
+
+
 def preparar_voz(carpeta_tmp):
-    """Carga el modelo, tu voz de referencia y el juez de tomas una sola vez."""
+    """Carga el modelo, tus tomas de voz (una por tono) y el juez de tomas una sola vez."""
     modelo = cargar_modelo_voz()
-    ref = preparar_referencia(Path(carpeta_tmp))
-    if ref:
-        modelo.prepare_conditionals(str(ref), exaggeration=0.6)
+    modelo.conds_tomas = {}
+    tomas = audios_voz()
+    for nombre in TOMAS_VOZ:
+        if nombre not in tomas:
+            continue
+        try:
+            ref = preparar_referencia(Path(carpeta_tmp), tomas[nombre], f"ref_{nombre}")
+            if nombre != "narracion" and duracion_wav(ref) < 5:
+                print(f"  toma '{nombre}' muy corta, se usa la de narracion")
+                continue
+            modelo.prepare_conditionals(str(ref), exaggeration=EXAG[nombre])
+            modelo.conds_tomas[nombre] = modelo.conds
+        except Exception as e:
+            print(f"  no se pudo usar la toma '{nombre}':", repr(e)[:200])
+    if "narracion" in modelo.conds_tomas:
+        modelo.conds = modelo.conds_tomas["narracion"]
+        print("Tonos de voz disponibles:", ", ".join(modelo.conds_tomas))
+    elif modelo.conds_tomas:
+        modelo.conds = next(iter(modelo.conds_tomas.values()))
     else:
         print("AVISO: no hay audio en voz/, se usa la voz por defecto")
     juez = None
@@ -248,6 +285,58 @@ def preparar_voz(carpeta_tmp):
     return modelo, juez
 
 
+PAL_EMOCION = ("golazo", "record", "historic", "increible", "campeon", "hat-trick", "hattrick", "doblete",
+               "triplete", "goleada", "remontada", "brutal", "espectacular", "locura", "gano", "gana ")
+PAL_SERIO = ("lesion", "baja", "derrota", "perdio", "pierde", "eliminad", "elimina", "crisis", "despedid",
+             "sancion", "fallec", "muerte", "polemica", "escandalo", "grave", "fractura")
+
+
+def sin_tildes(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", t.lower()) if not unicodedata.combining(c))
+
+
+def tono_de(frase, i, n):
+    """Que toma de tu voz usar en cada bloque: pregunta, emocion, cierre o narracion."""
+    f = sin_tildes(frase)
+    if i == n - 1 and any(w in f for w in ("sigueme", "siguenos", "comenta", "nos vemos", "suscrib")):
+        return "cierre"
+    if "?" in frase:
+        return "pregunta"
+    if "!" in frase or any(w in f for w in PAL_EMOCION):
+        return "emocion"
+    return "narracion"
+
+
+def palabras_clave(frase):
+    """Nombres propios y palabras del diccionario de pronunciacion: las que mas se equivocan."""
+    global _PRON
+    if _PRON is None:
+        _PRON = cargar_pronunciacion()
+    dicc = {sin_tildes(k) for k in _PRON}
+    claves, primera = [], True
+    for w in re.findall(r"[\wÁÉÍÓÚÜÑáéíóúüñ'-]+", frase):
+        if sin_tildes(w) in dicc or (w[:1].isupper() and not primera and len(w) > 2):
+            claves.append(w)
+        primera = False
+    return claves
+
+
+DUDOSAS = []
+
+
+def guardar_dudosas(origen):
+    """Anota en salidas/palabras_dudosas.txt los nombres que la voz no logro decir claro, para
+    agregarlos a pronunciacion.json."""
+    if not DUDOSAS:
+        return
+    f = RAIZ / "salidas" / "palabras_dudosas.txt"
+    f.parent.mkdir(exist_ok=True)
+    with open(f, "a", encoding="utf-8") as h:
+        h.write(f"{origen}: {', '.join(DUDOSAS)}\n")
+    print("Palabras dudosas anotadas:", ", ".join(DUDOSAS))
+
+
 def sintetizar(modelo, juez, texto, tmp, tomas=2, semilla=0):
     """Genera por bloques de 2-3 frases con tono de narrador. De cada bloque hace 2 tomas y se queda
     con la que Whisper entiende mejor (evita palabras comidas, repeticiones o sonidos raros).
@@ -255,17 +344,25 @@ def sintetizar(modelo, juez, texto, tmp, tomas=2, semilla=0):
     import difflib, torch, torchaudio as ta
     tmp = Path(tmp)
     partes = []
-    for i, frase in enumerate(dividir_bloques(texto)):
+    bloques = dividir_bloques(texto)
+    conds_tomas = getattr(modelo, "conds_tomas", {}) or {}
+    for i, frase in enumerate(bloques):
         hablada = texto_hablado(frase)
         if hablada != numeros_a_palabras(frase):
             print("  pronunciacion:", hablada)
-        mejor, mejor_p = None, -1
+        tono = tono_de(frase, i, len(bloques))
+        if tono not in conds_tomas:
+            tono = "narracion"
+        if conds_tomas.get(tono) is not None:
+            modelo.conds = conds_tomas[tono]
+        claves = [normalizar(w) for w in palabras_clave(hablada)]
+        mejor, mejor_p, mejor_faltan = None, -1, []
         for k in range((tomas + 1) if juez else 1):
-            if k == tomas and mejor_p >= 0.8:      # 3a toma solo si las 2 primeras salieron mal
+            if k == tomas and mejor_p >= 0.8 and not mejor_faltan:   # 3a toma solo si las 2 primeras salieron mal
                 break
             torch.manual_seed(semilla + 1000 * i + k)
-            # cfg_weight bajo = ritmo mas natural y menos "leido"; exaggeration da energia de narrador
-            wav = modelo.generate(hablada, language_id="es", exaggeration=0.6, cfg_weight=0.35,
+            # cfg_weight bajo = ritmo mas natural y menos "leido"; exaggeration da energia segun el tono
+            wav = modelo.generate(hablada, language_id="es", exaggeration=EXAG.get(tono, 0.6), cfg_weight=0.35,
                                   temperature=0.8).cpu()
             wav = suavizar_bordes(recortar_silencio(wav, modelo.sr), modelo.sr)
             if not juez:
@@ -276,11 +373,17 @@ def sintetizar(modelo, juez, texto, tmp, tomas=2, semilla=0):
             segs, _ = juez.transcribe(str(f), language="es")
             oido = texto_hablado(" ".join(s.text for s in segs))
             p = difflib.SequenceMatcher(None, normalizar_frase(hablada).split(), normalizar_frase(oido).split()).ratio()
+            # los nombres propios pesan mas: si uno no se entiende, la toma pierde puntos y se repite
+            oidas = {normalizar(w) for w in oido.split()}
+            faltan = [c for c in claves if c and c not in oidas]
+            if claves:
+                p = 0.6 * p + 0.4 * (1 - len(faltan) / len(claves))
             if p > mejor_p:
-                mejor, mejor_p = wav, p
-            if p > 0.95:
+                mejor, mejor_p, mejor_faltan = wav, p, faltan
+            if p > 0.95 and not faltan:
                 break
-        print(f"Bloque {i + 1}: parecido {mejor_p:.2f}")
+        print(f"Bloque {i + 1} [{tono}]: parecido {mejor_p:.2f}" + (f" | no se entendio: {', '.join(mejor_faltan)}" if mejor_faltan else ""))
+        DUDOSAS.extend(w for w in mejor_faltan if w not in DUDOSAS)
         partes += [mejor, torch.zeros(1, int(modelo.sr * pausa_despues(frase)))]
     return torch.cat(partes, dim=1)
 
@@ -650,21 +753,225 @@ def cargar_avatar(marca, tam=210):
 VID_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv"}
 
 
-def avatar_sincronizado(wav_path, tmp):
-    """Tu clip de avatar/ con la boca movida segun la voz (Wav2Lip). Devuelve la ruta del video o
-    None si no hay clip o algo falla; en ese caso se usa el avatar de imagenes."""
-    clips = sorted(p for p in (RAIZ / "avatar").glob("*") if p.suffix.lower() in VID_EXT)
-    w2l = Path(os.environ.get("WAV2LIP_DIR", RAIZ / "wav2lip")).resolve()
+GESTOS = ("neutral", "asentir", "sorpresa", "sonrisa", "serio", "senalar", "pregunta", "emocion")
+W2L_FPS = 25
+W2L_LADO = 480
+
+
+def clips_gestos():
+    """Tus clips de gestos del estudio (gestos/<nombre>.webm|mp4...), sin hablar."""
+    d = RAIZ / "gestos"
+    if not d.is_dir():
+        return {}
+    return {p.stem: p for p in sorted(d.iterdir()) if p.suffix.lower() in VID_EXT and p.stem in GESTOS}
+
+
+def elegir_gestos(palabras, dur, disponibles):
+    """Reparte el video en tramos (una frase cada uno) y elige el gesto que va con lo que se dice:
+    sorpresa en el gancho, pregunta con '?', emocion con '!' o un golazo, serio con una lesion,
+    sonrisa en el cierre, y neutral/asentir/senalar para contar la noticia. Devuelve [(gesto, ini, fin)]."""
+    def hay(g):
+        return g if g in disponibles else None
+
+    def primero(*gs):
+        for g in gs:
+            if hay(g):
+                return g
+        return next(iter(disponibles))
+
+    frases = []
+    if palabras:
+        ini = 0.0
+        actual = []
+        for k, (p, a, b) in enumerate(palabras):
+            actual.append(p)
+            fin_frase = p.endswith((".", "!", "?", "…", ":", ";")) or k == len(palabras) - 1
+            if fin_frase and (b - ini >= 1.6 or k == len(palabras) - 1):
+                frases.append([" ".join(actual), ini, b])
+                ini, actual = b, []
+        if frases:
+            frases[0][1] = 0.0
+            frases[-1][2] = max(frases[-1][2], dur)
+            for k in range(1, len(frases)):        # sin huecos entre tramos
+                frases[k][1] = frases[k - 1][2]
+    if not frases:
+        t = 0.0
+        while t < dur:
+            frases.append(["", t, min(dur, t + 5.0)])
+            t += 5.0
+
+    relleno = [g for g in ("neutral", "asentir", "senalar", "neutral", "sonrisa") if hay(g)] or list(disponibles)
+    tramos, r = [], 0
+    for k, (texto, a, b) in enumerate(frases):
+        f = sin_tildes(texto)
+        if k == 0 and texto:
+            g = primero("sorpresa", "emocion", "neutral")
+        elif k == len(frases) - 1 and texto and any(w in f for w in ("sigueme", "siguenos", "comenta", "nos vemos", "suscrib")):
+            g = primero("sonrisa", "asentir", "neutral")
+        elif "?" in texto:
+            g = primero("pregunta", "neutral")
+        elif any(w in f for w in PAL_SERIO):
+            g = primero("serio", "neutral")
+        elif "!" in texto or any(w in f for w in PAL_EMOCION):
+            g = primero("emocion", "sonrisa", "sorpresa", "neutral")
+        elif re.search(r"\d", texto) or any(w in f for w in ("segun", "este ", "esta ", "aqui")):
+            g = primero("senalar", "asentir", "neutral")
+        else:
+            g = relleno[r % len(relleno)]
+            r += 1
+        if tramos and tramos[-1][0] == g and len(disponibles) > 1:     # no repetir el mismo gesto seguido
+            g = next((x for x in relleno + list(disponibles) if x != g), g)
+        if b - a > 8.0:                                                 # frase larga: dos gestos
+            m = (a + b) / 2
+            otro = next((x for x in relleno + list(disponibles) if x != g), g)
+            tramos += [(g, a, m), (otro, m, b)]
+        else:
+            tramos.append((g, a, b))
+    return tramos
+
+
+def normalizar_clip(clip, cache):
+    """Clip cuadrado, 25 fps y 480x480 (lo que espera Wav2Lip). Se guarda en la cache."""
+    import hashlib
+    huella = hashlib.md5(clip.read_bytes()).hexdigest()[:12]
+    dst = cache / f"norm-{huella}.mp4"
+    if not dst.exists() or dst.stat().st_size < 10000:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(clip), "-an",
+                        "-vf", f"fps={W2L_FPS},crop='min(iw,ih)':'min(iw,ih)',scale={W2L_LADO}:{W2L_LADO}:flags=lanczos,format=yuv420p",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", str(dst)], check=True)
+    return dst, huella
+
+
+def cajas_de_clip(norm, huella, w2l, cache, tmp):
+    """Detecta la cara en cada cuadro del clip una sola vez (lo mas lento) y lo guarda en la cache."""
+    npy = cache / f"caras-{huella}.npy"
+    n = contar_cuadros(norm)
+    if npy.exists():
+        cajas = np.load(npy)
+        if len(cajas) >= n:
+            return cajas[:n]
+    silencio = tmp / f"sil-{huella}.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono",
+                    "-t", f"{n / W2L_FPS + 1.0:.2f}", str(silencio)], check=True)
+    salida = (tmp / f"det-{huella}.mp4").resolve()
+    r = subprocess.run([sys.executable, "inference.py", "--checkpoint_path", "checkpoints/wav2lip_gan.pth",
+                        "--face", str(norm.resolve()), "--audio", str(silencio.resolve()), "--outfile", str(salida),
+                        "--pads", "0", "15", "0", "0", "--nosmooth"],
+                       cwd=w2l, env=dict(os.environ, W2L_CACHE=str(npy.resolve())),
+                       capture_output=True, text=True, timeout=1800)
+    if r.returncode != 0 or not npy.exists():
+        raise RuntimeError("no se detecto la cara: " + (r.stderr or r.stdout)[-400:])
+    cajas = np.load(npy)
+    if len(cajas) < n:
+        raise RuntimeError(f"cara detectada en {len(cajas)} de {n} cuadros")
+    return cajas[:n]
+
+
+def contar_cuadros(video):
+    r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+                        "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", str(video)],
+                       capture_output=True, text=True)
+    try:
+        return int(r.stdout.strip().split(",")[0])
+    except ValueError:
+        return 0
+
+
+def armar_base_gestos(tramos, clips, cajas, salida):
+    """Une los gestos en un solo video (25 fps) del largo de la voz. Cada tramo empieza al inicio
+    de su gesto y, si dura mas que el clip, va y vuelve (sin saltos). Devuelve las cajas de la
+    cara de cada cuadro, ya suavizadas, para que Wav2Lip no tenga que buscarla otra vez."""
+    import cv2
+    out = cv2.VideoWriter(str(salida), cv2.VideoWriter_fourcc(*"mp4v"), W2L_FPS, (W2L_LADO, W2L_LADO))
+    todas = []
+    for g, a, b in tramos:
+        n = max(1, round(b * W2L_FPS) - round(a * W2L_FPS))
+        cap = cv2.VideoCapture(str(clips[g]))
+        cuadros = []
+        while True:
+            ok, fr = cap.read()
+            if not ok:
+                break
+            cuadros.append(fr)
+        cap.release()
+        m = min(len(cuadros), len(cajas[g]))
+        if m == 0:
+            continue
+        ida = list(range(m)) + list(range(m - 2, 0, -1)) if m > 2 else list(range(m))
+        idx = [ida[k % len(ida)] for k in range(n)]
+        for k in idx:
+            out.write(cuadros[k])
+        c = cajas[g][idx].astype(float)
+        if len(c) >= 5:                                   # suaviza el temblor de la caja de la cara
+            ker = np.ones(5) / 5
+            c = np.stack([np.convolve(np.pad(c[:, j], 2, mode="edge"), ker, mode="valid") for j in range(4)], axis=1)
+        todas.append(c.round().astype(int))
+    out.release()
+    return np.concatenate(todas) if todas else None
+
+
+def avatar_con_gestos(wav_path, voz16, tmp, w2l, palabras, dur):
+    clips_orig = clips_gestos()
+    if not clips_orig:
+        return None
+    cache = RAIZ / "wav2lip_cache"
+    cache.mkdir(exist_ok=True)
+    tmp = Path(tmp)
+    clips, cajas = {}, {}
+    t0 = time.time()
+    for g, clip in clips_orig.items():
+        try:
+            norm, huella = normalizar_clip(clip, cache)
+            cajas[g] = cajas_de_clip(norm, huella, w2l, cache, tmp)
+            clips[g] = norm
+        except Exception as e:
+            print(f"Gesto '{g}' descartado:", repr(e)[:300])
     if not clips:
         return None
+    print(f"Gestos listos ({time.time() - t0:.0f} s):", ", ".join(clips))
+    tramos = elegir_gestos(palabras, dur, clips)
+    print("Gestos del video:", " | ".join(f"{g} {a:.1f}-{b:.1f}" for g, a, b in tramos))
+    base = (tmp / "base_gestos.mp4").resolve()
+    cajas_base = armar_base_gestos(tramos, clips, cajas, base)
+    if cajas_base is None:
+        return None
+    npy = (tmp / "caras-base.npy").resolve()
+    np.save(npy, cajas_base)
+    salida = (tmp / "avatar_sync.mp4").resolve()
+    t0 = time.time()
+    r = subprocess.run([sys.executable, "inference.py", "--checkpoint_path", "checkpoints/wav2lip_gan.pth",
+                        "--face", str(base), "--audio", str(voz16), "--outfile", str(salida),
+                        "--pads", "0", "15", "0", "0"],
+                       cwd=w2l, env=dict(os.environ, W2L_CACHE=str(npy)), capture_output=True, text=True, timeout=2400)
+    if r.returncode != 0 or not salida.exists() or salida.stat().st_size < 10000:
+        print("Wav2Lip con gestos fallo:\n", (r.stderr or r.stdout)[-1500:])
+        return None
+    print(f"Avatar: {len(set(g for g, _, _ in tramos))} gestos con labios sincronizados ({time.time() - t0:.0f} s)")
+    return salida
+
+
+def avatar_sincronizado(wav_path, tmp, palabras=None):
+    """Tu cara con la boca movida segun la voz (Wav2Lip). Si grabaste gestos en el estudio, cambia de
+    gesto en cada frase; si no, usa el clip de avatar/. Devuelve la ruta del video o None si algo falla
+    (en ese caso se usa el avatar de imagenes)."""
+    w2l = Path(os.environ.get("WAV2LIP_DIR", RAIZ / "wav2lip")).resolve()
     if not (w2l / "checkpoints" / "wav2lip_gan.pth").exists():
         print("Avatar en video: falta Wav2Lip, se usa el avatar de imagenes")
         return None
-    voz16 = (tmp / "voz16.wav").resolve()
-    salida = (tmp / "avatar_sync.mp4").resolve()
+    voz16 = (Path(tmp) / "voz16k.wav").resolve()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path), "-ac", "1", "-ar", "16000",
+                    str(voz16)], check=True)
     try:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path), "-ac", "1", "-ar", "16000",
-                        str(voz16)], check=True)
+        sync = avatar_con_gestos(wav_path, voz16, tmp, w2l, palabras, duracion_wav(voz16))
+        if sync:
+            return sync
+    except Exception as e:
+        print("Gestos no disponibles, se usa el clip de avatar/:", repr(e)[:300])
+    clips = sorted(p for p in (RAIZ / "avatar").glob("*") if p.suffix.lower() in VID_EXT)
+    if not clips:
+        return None
+    salida = (Path(tmp) / "avatar_sync.mp4").resolve()
+    try:
         import hashlib
         huella = hashlib.md5(clips[0].read_bytes()).hexdigest()[:12]
         cache = RAIZ / "wav2lip_cache"
@@ -828,7 +1135,7 @@ def render(guion, wav_path, salida_mp4, tmp):
     sub_y = IMG_Y + IMG_H + 95
     avatar = cargar_avatar(marca)
     av_video, tam_av = None, AV_TAM
-    sync = avatar_sincronizado(wav_path, tmp)
+    sync = avatar_sincronizado(wav_path, tmp, palabras)
     if sync:
         av_video, tam_av = AvatarVideo(sync, AV_VID, marca), AV_VID
     av_x, av_y = 28, IMG_Y + IMG_H - tam_av + 10      # sobre la esquina inferior izquierda de la imagen
@@ -946,6 +1253,7 @@ def main():
         normalizar_y_ajustar(os.environ["AUDIO_DE_PRUEBA"], wav)
     else:
         generar_voz(guion["texto"], wav)
+        guardar_dudosas(guion["id"])
     mp4 = carpeta_salida / f"{guion['id']}.mp4"
     render(guion, wav, mp4, tmp)
     print("LISTO", mp4)

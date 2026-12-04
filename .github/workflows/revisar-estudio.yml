@@ -1,4 +1,5 @@
 name: Revisar estudio
+# Comprueba que el estudio responde y que la subida directa (URL firmada) funciona, sin tocar tus archivos.
 on: workflow_dispatch
 jobs:
   revisar:
@@ -7,6 +8,11 @@ jobs:
     steps:
       - run: |
           F="https://omqmynobelpqzbzipxjz.supabase.co/functions/v1/estudio?k=0YtogzqxG1IbA8KKuOsmMh1f"
-          curl -s -X POST "$F&accion=subir" -F tipo=marca -F 'datos={"nombre_canal":"Mi canal de noticias"}'; echo
-          curl -s "$F&accion=estado"; echo
+          echo "== estado"; curl -s "$F&accion=estado"; echo
+          echo "== firmar prueba"
+          url=$(curl -s -X POST "$F&accion=firmar" -F tipo=prueba -F nombre=prueba -F ext=txt | jq -r .url)
+          echo "hola" > p.txt
+          curl -s -o /dev/null -w "subida directa -> %{http_code}\n" -X PUT -H "Content-Type: text/plain" -H "Origin: https://jeffer91.github.io" --data-binary @p.txt "$url"
+          curl -s -o /dev/null -w "CORS preflight -> %{http_code}\n" -X OPTIONS -H "Origin: https://jeffer91.github.io" -H "Access-Control-Request-Method: PUT" -H "Access-Control-Request-Headers: content-type,x-upsert" "$url"
+          echo "== nombre no valido (debe ser 400)"; curl -s -X POST "$F&accion=firmar" -F tipo=gesto -F nombre=otro; echo
           curl -s -o /dev/null -w "sin clave -> %{http_code}\n" "https://omqmynobelpqzbzipxjz.supabase.co/functions/v1/estudio?k=mal"

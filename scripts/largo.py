@@ -648,7 +648,7 @@ def main():
 
     avatar = None
     if os.environ.get("SIN_AVATAR") != "1":
-        avatar = g.avatar_sincronizado(voz_wav, tmp)
+        avatar = g.avatar_sincronizado(voz_wav, tmp, palabras)
     if avatar is None:
         clips = sorted(p for p in (RAIZ / "avatar").glob("*") if p.suffix.lower() in g.VID_EXT)
         if clips:                               # sin Wav2Lip: el clip en bucle (sin labios sincronizados)
