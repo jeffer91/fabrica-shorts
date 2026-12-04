@@ -1,0 +1,125 @@
+name: Generar video largo
+
+# Sube largos/<id>.json: voz clonada + intro + fotos + tarjetas + avatar + subtitulos + musica + ending.
+# Deja en salidas/largo/<id>.json los enlaces del video horizontal, vertical y la miniatura.
+on:
+  push:
+    paths: ["largos/**.json"]
+  workflow_dispatch:
+    inputs:
+      pedido:
+        description: "Ruta del pedido (ej. largos/2026-12-04-giroud.json)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fabrica
+  cancel-in-progress: false
+
+jobs:
+  largo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Traer lo ultimo (por si la voz se genero en otro paso)
+        run: git pull -q --ff-only origin main || true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Cache de modelos (voz y subtitulos)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: modelos-v3-latam
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+      - name: Cache de Wav2Lip
+        uses: actions/cache@v4
+        with:
+          path: |
+            wav2lip
+            wav2lip_cache
+          key: wav2lip-v1-${{ hashFiles('avatar/**', 'scripts/preparar_wav2lip.sh') }}
+          restore-keys: wav2lip-v1-
+
+      - name: Preparar Wav2Lip
+        continue-on-error: true
+        run: |
+          pip install --no-deps "opencv-python-headless==4.10.0.84" tqdm
+          bash scripts/preparar_wav2lip.sh wav2lip
+
+      - name: Traer voz y avatar del estudio
+        env:
+          FN: https://omqmynobelpqzbzipxjz.supabase.co/functions/v1/estudio
+          K: 0YtogzqxG1IbA8KKuOsmMh1f
+        run: |
+          lista=$(curl -sf --retry 4 --retry-all-errors "$FN?k=$K&accion=lista" | jq -r '.archivos[]') || { echo "Estudio no disponible"; exit 0; }
+          if echo "$lista" | grep -q '^voz/'; then find voz -type f ! -name .gitkeep -delete; fi
+          for r in $(echo "$lista" | grep -E '^(voz|avatar)/'); do
+            mkdir -p "$(dirname "$r")"
+            curl -sf --retry 4 --retry-all-errors --retry-delay 3 "$FN?k=$K&accion=bajar&ruta=$r" -o "$r" && echo "Traido: $r" || echo "FALLO al traer $r"
+          done
+
+      - name: Generar videos largos pendientes
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://omqmynobelpqzbzipxjz.supabase.co' }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY || vars.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcW15bm9iZWxwcXpiemlweGp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNDQwODUsImV4cCI6MjEwOTcyMDA4NX0.-70SSFVWYJ1mnZlVbSbQu2lmSupJC9_6EBT4VK4ynx8' }}
+        run: |
+          if [ -n "${{ github.event.inputs.pedido }}" ]; then
+            lista="${{ github.event.inputs.pedido }}"
+          else
+            lista=""
+            for p in largos/*.json; do
+              [ -e "$p" ] || continue
+              id=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$p")
+              [ -e "salidas/largo/$id.json" ] || lista="$lista $p"
+            done
+          fi
+          echo "Pedidos: $lista"
+          mkdir -p salidas/largo
+          subir() {  # subir <archivo> <tipo> -> imprime la URL publica (vacio si falla)
+            nombre="$(basename "$1" | sed "s/\.\([a-z0-9]*\)$/-$(date +%H%M%S).\1/")"
+            curl -sf -X POST "$SUPABASE_URL/storage/v1/object/shorts/$nombre" \
+              -H "Authorization: Bearer $SUPABASE_KEY" -H "apikey: $SUPABASE_KEY" \
+              -H "Content-Type: $2" --data-binary "@$1" >/dev/null && \
+              echo "$SUPABASE_URL/storage/v1/object/public/shorts/$nombre"
+          }
+          for p in $lista; do
+            id=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$p")
+            python scripts/largo.py "$p" build/largo
+            cp build/largo/$id-imagenes.jpg build/largo/$id-miniatura.jpg build/largo/$id-creditos.json salidas/largo/ || true
+            uh=$(subir build/largo/$id-h.mp4 video/mp4 || true)
+            uv=$(subir build/largo/$id-v.mp4 video/mp4 || true)
+            um=$(subir build/largo/$id-miniatura.jpg image/jpeg || true)
+            # si Supabase no acepta el archivo (limite de tamano), el video queda en el repositorio
+            raw="https://raw.githubusercontent.com/${{ github.repository }}/main/salidas/largo"
+            [ -z "$uh" ] && cp build/largo/$id-h.mp4 salidas/largo/ && uh="$raw/$id-h.mp4"
+            [ -z "$uv" ] && cp build/largo/$id-v.mp4 salidas/largo/ && uv="$raw/$id-v.mp4"
+            [ -z "$um" ] && um="$raw/$id-miniatura.jpg"
+            printf '{"id":"%s","horizontal":"%s","vertical":"%s","miniatura":"%s","estado":"listo","fecha":"%s"}\n' \
+              "$id" "$uh" "$uv" "$um" "$(date -Iseconds)" > salidas/largo/$id.json
+            cat salidas/largo/$id.json
+          done
+
+      - name: Guardar resultado
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          rm -rf salidas/voz/tmp-*
+          git add salidas/largo salidas/voz
+          git commit -m "Video largo generado" || echo "nada nuevo"
+          git stash -u -q || true
+          git pull --rebase -q && git push

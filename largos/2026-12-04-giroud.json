@@ -1,0 +1,354 @@
+{
+ "id": "2026-12-04-giroud",
+ "voz": "voces/2026-12-04-giroud.json",
+ "fecha_corta": "4 DIC",
+ "titulo": "Giroud le quitó el récord a Henry… y Mbappé se lo quitó a él",
+ "miniatura": {
+  "imagen": {
+   "buscar": "Olivier Giroud France 2022",
+   "debe": [
+    "Giroud"
+   ],
+   "wiki": "Olivier Giroud"
+  },
+  "lineas": [
+   "52 → 58",
+   "EL RÉCORD QUE"
+  ],
+  "linea_dorada": "DURÓ POCO"
+ },
+ "escenas": [
+  {
+   "rotulo": "UN DÍA COMO HOY · 4 DE DICIEMBRE",
+   "imagenes": [
+    {
+     "buscar": "Olivier Giroud France",
+     "debe": [
+      "Giroud"
+     ],
+     "wiki": "Olivier Giroud"
+    },
+    {
+     "buscar": "Thierry Henry France",
+     "debe": [
+      "Henry"
+     ],
+     "wiki": "Thierry Henry"
+    },
+    {
+     "buscar": "Kylian Mbappé France",
+     "debe": [
+      "Mbapp"
+     ],
+     "wiki": "Kylian Mbappé"
+    }
+   ]
+  },
+  {
+   "rotulo": "MUNDIAL QATAR 2022 · OCTAVOS DE FINAL",
+   "imagenes": [
+    {
+     "buscar": "Al Thumama Stadium",
+     "debe": [
+      "Thumama"
+     ],
+     "wiki": "Al Thumama Stadium"
+    },
+    {
+     "buscar": "Robert Lewandowski Poland",
+     "debe": [
+      "Lewandowski"
+     ],
+     "wiki": "Robert Lewandowski"
+    },
+    {
+     "buscar": "Olivier Giroud",
+     "debe": [
+      "Giroud"
+     ],
+     "wiki": "Olivier Giroud"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "versus",
+    "a": "FRANCIA",
+    "b": "POLONIA",
+    "detalle": "OCTAVOS · QATAR 2022",
+    "en": [
+     0.0,
+     0.4
+    ]
+   }
+  },
+  {
+   "rotulo": "GIROUD 51 · HENRY 51",
+   "imagenes": [
+    {
+     "buscar": "Olivier Giroud 2018 World Cup",
+     "debe": [
+      "Giroud"
+     ],
+     "wiki": "Olivier Giroud"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "tabla",
+    "titulo": "MÁXIMOS GOLEADORES DE FRANCIA",
+    "nota": "Antes del 4 de diciembre de 2022",
+    "filas": [
+     [
+      "THIERRY HENRY",
+      51
+     ],
+     [
+      "OLIVIER GIROUD",
+      51
+     ]
+    ],
+    "en": [
+     0.45,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "LLORIS Y VARANE SALVAN A FRANCIA",
+   "imagenes": [
+    {
+     "buscar": "Hugo Lloris France",
+     "debe": [
+      "Lloris"
+     ],
+     "wiki": "Hugo Lloris"
+    },
+    {
+     "buscar": "Raphaël Varane France",
+     "debe": [
+      "Varane"
+     ],
+     "wiki": "Raphaël Varane"
+    }
+   ]
+  },
+  {
+   "rotulo": "MINUTO 44 · GOL DE GIROUD",
+   "imagenes": [
+    {
+     "buscar": "Kylian Mbappé",
+     "debe": [
+      "Mbapp"
+     ],
+     "wiki": "Kylian Mbappé"
+    },
+    {
+     "buscar": "Olivier Giroud goal",
+     "debe": [
+      "Giroud"
+     ],
+     "wiki": "Olivier Giroud"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "dato",
+    "numero": 52,
+    "texto": "GOLES CON FRANCIA",
+    "sub": "GIROUD SUPERA A HENRY (51)",
+    "en": [
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "MBAPPÉ: DOBLETE",
+   "imagenes": [
+    {
+     "buscar": "Kylian Mbappé France 2022",
+     "debe": [
+      "Mbapp"
+     ],
+     "wiki": "Kylian Mbappé"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "FRANCIA",
+    "visita": "POLONIA",
+    "gl": 3,
+    "gv": 0,
+    "goles": [
+     {
+      "min": "44'",
+      "jugador": "GIROUD",
+      "lado": "L"
+     },
+     {
+      "min": "74'",
+      "jugador": "MBAPPÉ",
+      "lado": "L"
+     },
+     {
+      "min": "90+1'",
+      "jugador": "MBAPPÉ",
+      "lado": "L"
+     }
+    ],
+    "detalle": "OCTAVOS · QATAR 2022",
+    "en": [
+     0.35,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "FINAL: FRANCIA 3 - 1 POLONIA",
+   "imagenes": [
+    {
+     "buscar": "Robert Lewandowski penalty",
+     "debe": [
+      "Lewandowski"
+     ],
+     "wiki": "Robert Lewandowski"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "FRANCIA",
+    "visita": "POLONIA",
+    "gl": 3,
+    "gv": 1,
+    "goles": [
+     {
+      "min": "44'",
+      "jugador": "GIROUD",
+      "lado": "L"
+     },
+     {
+      "min": "74'",
+      "jugador": "MBAPPÉ",
+      "lado": "L"
+     },
+     {
+      "min": "90+1'",
+      "jugador": "MBAPPÉ",
+      "lado": "L"
+     },
+     {
+      "min": "90+9'",
+      "jugador": "LEWANDOWSKI (PEN.)",
+      "lado": "V"
+     }
+    ],
+    "detalle": "FINAL · A CUARTOS VS INGLATERRA",
+    "en": [
+     0.3,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "EL CHICO DEL PASE",
+   "imagenes": [
+    {
+     "buscar": "Kylian Mbappé Paris Saint-Germain",
+     "debe": [
+      "Mbapp"
+     ],
+     "wiki": "Kylian Mbappé"
+    },
+    {
+     "buscar": "Olivier Giroud Milan",
+     "debe": [
+      "Giroud"
+     ],
+     "wiki": "Olivier Giroud"
+    }
+   ]
+  },
+  {
+   "rotulo": "GIROUD: 57 GOLES EN 137 PARTIDOS",
+   "imagenes": [
+    {
+     "buscar": "Olivier Giroud",
+     "debe": [
+      "Giroud"
+     ],
+     "wiki": "Olivier Giroud"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "dato",
+    "numero": 57,
+    "texto": "GOLES DE GIROUD CON FRANCIA",
+    "sub": "EN 137 PARTIDOS",
+    "en": [
+     0.3,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "16 DE JUNIO DE 2026 · FRANCIA 3 - 1 SENEGAL",
+   "imagenes": [
+    {
+     "buscar": "Kylian Mbappé Real Madrid",
+     "debe": [
+      "Mbapp"
+     ],
+     "wiki": "Kylian Mbappé"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "tabla",
+    "titulo": "MÁXIMOS GOLEADORES DE FRANCIA",
+    "nota": "Desde el 16 de junio de 2026",
+    "filas": [
+     [
+      "KYLIAN MBAPPÉ",
+      58,
+      "99 PJ"
+     ],
+     [
+      "OLIVIER GIROUD",
+      57,
+      "137 PJ"
+     ],
+     [
+      "THIERRY HENRY",
+      51,
+      "123 PJ"
+     ]
+    ],
+    "en": [
+     0.35,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "¿QUIÉN ES EL MEJOR 9 DE FRANCIA?",
+   "imagenes": [
+    {
+     "buscar": "Thierry Henry",
+     "debe": [
+      "Henry"
+     ],
+     "wiki": "Thierry Henry"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "encuesta",
+    "titulo": "¿EL MEJOR 9 DE FRANCIA?",
+    "opciones": [
+     "HENRY",
+     "GIROUD",
+     "MBAPPÉ"
+    ],
+    "en": [
+     0.2,
+     1.0
+    ]
+   }
+  }
+ ]
+}
