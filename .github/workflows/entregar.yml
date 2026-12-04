@@ -1,0 +1,37 @@
+name: Entregar video para revisar
+
+# Copia los videos de salidas/largo/<id>.json a la rama "entregas" (un solo commit, se reemplaza cada vez),
+# para poder bajarlos y revisarlos sin llenar la rama main.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Id del video largo (ej. 2026-12-04-giroud)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  entregar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar y publicar en la rama entregas
+        env:
+          ID: ${{ github.event.inputs.id }}
+        run: |
+          mkdir -p /tmp/e
+          for k in horizontal vertical; do
+            url=$(jq -r ".$k" "salidas/largo/$ID.json")
+            curl -sfL --retry 3 "$url" -o "/tmp/e/$ID-$k.mp4"
+          done
+          cp salidas/largo/$ID-miniatura.jpg /tmp/e/ || true
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git checkout -q --orphan entregas
+          git rm -rfq . && git clean -fdxq
+          cp /tmp/e/* .
+          git add -A && git commit -qm "Entrega $ID"
+          git push -f origin entregas
