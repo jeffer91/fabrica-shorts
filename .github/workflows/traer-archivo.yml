@@ -1,0 +1,38 @@
+name: Traer archivo
+
+# Descarga un archivo publico (musica, imagen, audio) y lo guarda en el repositorio.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Enlace publico del archivo"
+        required: true
+      destino:
+        description: "Ruta donde guardarlo (ej. musica/epica.mp3)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        env:
+          URL: ${{ github.event.inputs.url }}
+          DESTINO: ${{ github.event.inputs.destino }}
+        run: |
+          case "$DESTINO" in ..*|/*|*/../*) echo "Ruta no valida"; exit 1;; esac
+          mkdir -p "$(dirname "$DESTINO")"
+          curl -sfL --retry 3 --max-filesize 100000000 "$URL" -o "$DESTINO"
+          ls -la "$DESTINO"
+      - name: Guardar
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git add "${{ github.event.inputs.destino }}"
+          git commit -m "Archivo traido" || echo "nada nuevo"
+          git pull --rebase -q && git push
