@@ -1,0 +1,81 @@
+name: Generar voz
+
+# Programa de voz: sube voces/<id>.json (lista de lineas) y devuelve salidas/voz/<id>/completo.mp3
+on:
+  push:
+    paths: ["voces/**.json"]
+  workflow_dispatch:
+    inputs:
+      pedido:
+        description: "Ruta del pedido (ej. voces/2026-12-04-giroud.json)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fabrica
+  cancel-in-progress: false
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Cache de modelos (voz y subtitulos)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: modelos-v3-latam
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+      - name: Traer tu voz de referencia del estudio
+        env:
+          FN: https://omqmynobelpqzbzipxjz.supabase.co/functions/v1/estudio
+          K: 0YtogzqxG1IbA8KKuOsmMh1f
+        run: |
+          lista=$(curl -sf --retry 4 --retry-all-errors "$FN?k=$K&accion=lista" | jq -r '.archivos[]') || { echo "Estudio no disponible"; exit 0; }
+          if echo "$lista" | grep -q '^voz/'; then find voz -type f ! -name .gitkeep -delete; fi
+          for r in $(echo "$lista" | grep '^voz/'); do
+            mkdir -p "$(dirname "$r")"
+            curl -sf --retry 4 --retry-all-errors --retry-delay 3 "$FN?k=$K&accion=bajar&ruta=$r" -o "$r" && echo "Traido: $r" || echo "FALLO al traer $r"
+          done
+
+      - name: Generar voces pendientes
+        run: |
+          if [ -n "${{ github.event.inputs.pedido }}" ]; then
+            lista="${{ github.event.inputs.pedido }}"
+          else
+            lista=""
+            for p in voces/*.json; do
+              [ -e "$p" ] || continue
+              id=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$p")
+              [ -e "salidas/voz/$id/completo.mp3" ] || lista="$lista $p"
+            done
+          fi
+          echo "Pedidos: $lista"
+          for p in $lista; do python scripts/voz.py "$p"; done
+          rm -rf salidas/voz/tmp-*
+
+      - name: Guardar resultado
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git add salidas/voz
+          git commit -m "Voz generada" || echo "nada nuevo"
+          git stash -u -q || true
+          git pull --rebase -q && git push

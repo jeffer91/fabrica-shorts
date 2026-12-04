@@ -197,12 +197,41 @@ def suavizar_bordes(wav, sr, ms=12):
     return wav
 
 
-def generar_voz(texto, salida_wav, tomas=2):
-    """Genera por bloques de 2-3 frases con tono de narrador. De cada bloque hace 2 tomas y se queda
-    con la que Whisper entiende mejor (evita palabras comidas, repeticiones o sonidos raros)."""
-    import difflib, torch, torchaudio as ta
+def cargar_pronunciacion():
+    """Lee pronunciacion.json: como debe sonar cada palabra (solo el audio, no los subtitulos)."""
+    f = RAIZ / "pronunciacion.json"
+    if not f.exists():
+        return {}
+    datos = json.loads(f.read_text(encoding="utf-8"))
+    return {k: v for k, v in datos.items() if not k.startswith("_")}
+
+
+_PRON = None
+
+
+def aplicar_pronunciacion(texto):
+    """'México' -> 'Méjico', 'Giroud' -> 'Yirú'... El modelo lee la x como 'ks' y los nombres
+    extranjeros letra por letra; aqui se escriben como suenan. Respeta mayuscula inicial."""
+    global _PRON
+    if _PRON is None:
+        _PRON = cargar_pronunciacion()
+    for escrita in sorted(_PRON, key=len, reverse=True):
+        dicha = _PRON[escrita]
+        patron = re.compile(r"(?<![\w])" + re.escape(escrita) + r"(?![\w])", re.IGNORECASE)
+        def cambio(m, dicha=dicha):
+            return dicha[:1].upper() + dicha[1:] if m.group(0)[:1].isupper() else dicha[:1].lower() + dicha[1:]
+        texto = patron.sub(cambio, texto)
+    return texto
+
+
+def texto_hablado(frase):
+    return numeros_a_palabras(aplicar_pronunciacion(frase))
+
+
+def preparar_voz(carpeta_tmp):
+    """Carga el modelo, tu voz de referencia y el juez de tomas una sola vez."""
     modelo = cargar_modelo_voz()
-    ref = preparar_referencia(Path(salida_wav).parent)
+    ref = preparar_referencia(Path(carpeta_tmp))
     if ref:
         modelo.prepare_conditionals(str(ref), exaggeration=0.6)
     else:
@@ -213,15 +242,25 @@ def generar_voz(texto, salida_wav, tomas=2):
         juez = WhisperModel("small", device="cpu", compute_type="int8")
     except Exception as e:
         print("Sin juez de tomas:", e)
-    tmp = Path(salida_wav).parent
+    return modelo, juez
+
+
+def sintetizar(modelo, juez, texto, tmp, tomas=2, semilla=0):
+    """Genera por bloques de 2-3 frases con tono de narrador. De cada bloque hace 2 tomas y se queda
+    con la que Whisper entiende mejor (evita palabras comidas, repeticiones o sonidos raros).
+    Devuelve el audio crudo (tensor 1 x N)."""
+    import difflib, torch, torchaudio as ta
+    tmp = Path(tmp)
     partes = []
     for i, frase in enumerate(dividir_bloques(texto)):
-        hablada = numeros_a_palabras(frase)
+        hablada = texto_hablado(frase)
+        if hablada != numeros_a_palabras(frase):
+            print("  pronunciacion:", hablada)
         mejor, mejor_p = None, -1
         for k in range((tomas + 1) if juez else 1):
             if k == tomas and mejor_p >= 0.8:      # 3a toma solo si las 2 primeras salieron mal
                 break
-            torch.manual_seed(1000 * i + k)
+            torch.manual_seed(semilla + 1000 * i + k)
             # cfg_weight bajo = ritmo mas natural y menos "leido"; exaggeration da energia de narrador
             wav = modelo.generate(hablada, language_id="es", exaggeration=0.6, cfg_weight=0.35,
                                   temperature=0.8).cpu()
@@ -229,10 +268,10 @@ def generar_voz(texto, salida_wav, tomas=2):
             if not juez:
                 mejor = wav
                 break
-            f = tmp / f"toma_{i}_{k}.wav"
+            f = tmp / f"toma_{semilla}_{i}_{k}.wav"
             ta.save(str(f), wav, modelo.sr)
             segs, _ = juez.transcribe(str(f), language="es")
-            oido = numeros_a_palabras(" ".join(s.text for s in segs))
+            oido = texto_hablado(" ".join(s.text for s in segs))
             p = difflib.SequenceMatcher(None, normalizar_frase(hablada).split(), normalizar_frase(oido).split()).ratio()
             if p > mejor_p:
                 mejor, mejor_p = wav, p
@@ -240,20 +279,29 @@ def generar_voz(texto, salida_wav, tomas=2):
                 break
         print(f"Bloque {i + 1}: parecido {mejor_p:.2f}")
         partes += [mejor, torch.zeros(1, int(modelo.sr * pausa_despues(frase)))]
+    return torch.cat(partes, dim=1)
+
+
+def generar_voz(texto, salida_wav, tomas=2):
+    import torchaudio as ta
+    modelo, juez = preparar_voz(Path(salida_wav).parent)
     crudo = Path(salida_wav).with_suffix(".crudo.wav")
-    ta.save(str(crudo), torch.cat(partes, dim=1), modelo.sr)
+    ta.save(str(crudo), sintetizar(modelo, juez, texto, Path(salida_wav).parent, tomas), modelo.sr)
     normalizar_y_ajustar(crudo, salida_wav)
 
 
-def normalizar_y_ajustar(entrada, salida):
+def normalizar_y_ajustar(entrada, salida, largo=False):
     """PCM 16 bits y volumen estandar. Solo acelera si se pasa de 45 s, y como mucho un 6%:
-    acelerar mas deja la voz atropellada y artificial."""
+    acelerar mas deja la voz atropellada y artificial. En videos largos (largo=True) no se toca la duracion."""
     tmp = Path(salida).with_suffix(".norm.wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(entrada), "-ac", "1",
                     "-af", "highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=6500:t=q:w=1.5:g=-2,loudnorm=I=-16:TP=-1.5",
                     "-ar", "24000", "-c:a", "pcm_s16le", str(tmp)], check=True)
     d = duracion_wav(tmp)
     factor = 1.0
+    if largo:
+        tmp.replace(salida)
+        return
     if d > DUR_MAX - 0.5:
         factor = min(1.06, d / (DUR_MAX - 0.8))
         print(f"Voz de {d:.1f} s: se acelera x{factor:.2f}")

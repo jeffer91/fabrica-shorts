@@ -1,0 +1,40 @@
+name: Subir video para publicar
+
+# Sube publicar/<nombre>.mp4 a Supabase (bucket publico "shorts") y deja el enlace en publicar/<nombre>.json
+on:
+  push:
+    paths: ["publicar/**.mp4"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subir
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://omqmynobelpqzbzipxjz.supabase.co' }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY || vars.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcW15bm9iZWxwcXpiemlweGp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNDQwODUsImV4cCI6MjEwOTcyMDA4NX0.-70SSFVWYJ1mnZlVbSbQu2lmSupJC9_6EBT4VK4ynx8' }}
+        run: |
+          for f in publicar/*.mp4; do
+            [ -e "$f" ] || continue
+            base=$(basename "$f" .mp4)
+            [ -e "publicar/$base.json" ] && continue
+            nombre="$base-$(date +%H%M%S)"
+            curl -sf -X POST "$SUPABASE_URL/storage/v1/object/shorts/$nombre.mp4" \
+              -H "Authorization: Bearer $SUPABASE_KEY" -H "apikey: $SUPABASE_KEY" \
+              -H "Content-Type: video/mp4" --data-binary "@$f"
+            printf '{"url":"%s"}\n' "$SUPABASE_URL/storage/v1/object/public/shorts/$nombre.mp4" > "publicar/$base.json"
+            git rm -q --cached "$f"
+          done
+      - name: Guardar enlaces
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git add publicar/*.json
+          git commit -m "Video subido" || echo "nada nuevo"
+          git pull --rebase -q && git push

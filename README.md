@@ -39,3 +39,16 @@ Convierte un guion en un short vertical (1080x1920) con tu voz clonada, tu avata
 ## Secretos del repositorio (Settings → Secrets → Actions)
 - `SUPABASE_URL` y `SUPABASE_KEY`: para alojar los videos.
 - `PEXELS_API_KEY`: opcional, gratis en pexels.com/api.
+
+## Pronunciación
+`pronunciacion.json` dice cómo debe sonar cada palabra (México → Méjico, Giroud → Yirú, Qatar → Catar...).
+Solo cambia el audio: los subtítulos muestran la palabra bien escrita. Si la voz lee mal una palabra, agrégala ahí.
+
+## Programa de voz (videos largos y narraciones)
+Sube `voces/<id>.json` con `{"id": "...", "lineas": ["escena 1", "escena 2", ...]}`.
+El workflow **Generar voz** crea tu voz clonada y deja `salidas/voz/<id>/completo.mp3` y `tiempos.json`
+(inicio y duración de cada línea, para cuadrar las escenas). No tiene límite de 45 s.
+
+## Subir un video para Metricool
+Sube `publicar/<nombre>.mp4`: el workflow **Subir video para publicar** lo aloja en Supabase y deja el enlace
+público en `publicar/<nombre>.json`, listo para programarlo en Metricool.
