@@ -1,6 +1,6 @@
 {
  "asentir": {
-  "version": 1,
+  "version": 2,
   "gesto": "asentir",
   "fps": 25.0,
   "cuadros": 300,
@@ -36,7 +36,7 @@
   }
  },
  "emocion": {
-  "version": 1,
+  "version": 2,
   "gesto": "emocion",
   "fps": 25.0,
   "cuadros": 302,
@@ -72,7 +72,7 @@
   }
  },
  "neutral": {
-  "version": 1,
+  "version": 2,
   "gesto": "neutral",
   "fps": 25.0,
   "cuadros": 300,
@@ -103,7 +103,7 @@
   }
  },
  "pregunta": {
-  "version": 1,
+  "version": 2,
   "gesto": "pregunta",
   "fps": 25.0,
   "cuadros": 301,
@@ -139,7 +139,7 @@
   }
  },
  "senalar": {
-  "version": 1,
+  "version": 2,
   "gesto": "senalar",
   "fps": 25.0,
   "cuadros": 301,
@@ -170,7 +170,7 @@
   }
  },
  "serio": {
-  "version": 1,
+  "version": 2,
   "gesto": "serio",
   "fps": 25.0,
   "cuadros": 301,
@@ -211,7 +211,7 @@
   }
  },
  "sonrisa": {
-  "version": 1,
+  "version": 2,
   "gesto": "sonrisa",
   "fps": 25.0,
   "cuadros": 301,
@@ -252,7 +252,7 @@
   }
  },
  "sorpresa": {
-  "version": 1,
+  "version": 2,
   "gesto": "sorpresa",
   "fps": 25.0,
   "cuadros": 301,
