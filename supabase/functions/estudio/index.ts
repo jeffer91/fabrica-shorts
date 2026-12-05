@@ -5,6 +5,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 // Protegido por un enlace secreto (parametro k).
 // v2: gestos/ (8 clips sin hablar) y voz/ con 4 tomas; subida directa a Storage con URL firmada.
 // v3: varias tomas por gesto (gestos/<gesto>__<n>.<ext>, hasta 5), borrar una toma, y habla/ (video + audio hablando).
+// v4: calificaciones de tus videos (calificaciones/<video>.json) para que la fabrica aprenda.
 const SECRETO = "0YtogzqxG1IbA8KKuOsmMh1f";
 const BUCKET = "estudio";
 const GESTOS = ["neutral", "asentir", "sorpresa", "sonrisa", "serio", "senalar", "pregunta", "emocion"];
@@ -47,10 +48,39 @@ Deno.serve(async (req) => {
     }
     if (req.method === "GET" && accion === "lista") {
       // lo que la fabrica baja en cada video (habla/ no: son videos grandes que se usan aparte)
-      const todo = [...(await listar("voz")), ...(await listar("gestos")), ...(await listar("assets"))];
+      const todo = [...(await listar("voz")), ...(await listar("gestos")), ...(await listar("assets")), ...(await listar("calificaciones"))];
       const m = await db.storage.from(BUCKET).download("marca.json");
       if (m.data) todo.push("marca.json");
       return json({ archivos: todo });
+    }
+    if (req.method === "GET" && accion === "videos") {
+      // tus ultimos videos (bucket publico shorts) y cuales ya calificaste
+      const { data } = await db.storage.from("shorts").list("", { limit: 40, sortBy: { column: "created_at", order: "desc" } });
+      const base_url = Deno.env.get("SUPABASE_URL") + "/storage/v1/object/public/shorts/";
+      const videos = (data ?? []).filter((f) => f.name.endsWith(".mp4"))
+        .map((f) => ({ nombre: f.name, url: base_url + encodeURIComponent(f.name), fecha: f.created_at }));
+      const calificados = (await listar("calificaciones")).map((r) => base(r));
+      return json({ videos, calificados });
+    }
+    if (req.method === "GET" && accion === "calificacion") {
+      const v = (url.searchParams.get("video") ?? "").replace(/\.mp4$/, "");
+      if (!/^[\w.-]{1,120}$/.test(v)) return json({ error: "Video no valido" }, 400);
+      const { data } = await db.storage.from(BUCKET).download(`calificaciones/${v}.json`);
+      return json({ datos: data ? JSON.parse(await data.text()) : null });
+    }
+    if (req.method === "POST" && accion === "calificar") {
+      const form = await req.formData();
+      const v = String(form.get("video") || "").replace(/\.mp4$/, "");
+      const texto = String(form.get("datos") || "");
+      if (!/^[\w.-]{1,120}$/.test(v)) return json({ error: "Video no valido" }, 400);
+      if (texto.length > 20000) return json({ error: "Calificacion muy larga" }, 400);
+      const datos = JSON.parse(texto);
+      datos.video = v + ".mp4";
+      datos.fecha = new Date().toISOString();
+      const { error } = await db.storage.from(BUCKET).upload(`calificaciones/${v}.json`,
+        new Blob([JSON.stringify(datos)], { type: "application/json" }), { upsert: true });
+      if (error) return json({ error: error.message }, 500);
+      return json({ ok: true });
     }
     if (req.method === "GET" && accion === "lista_habla") {
       return json({ archivos: await listar("habla") });

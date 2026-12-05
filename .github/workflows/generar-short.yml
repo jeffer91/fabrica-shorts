@@ -89,6 +89,10 @@ jobs:
             curl -sf --retry 4 --retry-all-errors --retry-delay 3 "$FN?k=$K&accion=bajar&ruta=$r" -o "$r" && echo "Traido del estudio: $r" || echo "FALLO al traer $r"
           done
 
+      - name: Aprender de tus calificaciones
+        continue-on-error: true
+        run: python scripts/aprender.py
+
       - name: Elegir guiones pendientes
         run: |
           : > lista.txt
@@ -115,6 +119,7 @@ jobs:
             id=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$g")
             python scripts/generar.py "$g" build
             cp "build/$id-imagenes.jpg" salidas/ 2>/dev/null || true
+            cp "build/$id-meta.json" salidas/ 2>/dev/null || true
             url=""
             nombre="$id-$(date +%H%M%S)"
             if [ -n "$SUPABASE_URL" ]; then
@@ -134,7 +139,8 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
-          git add salidas
+          python scripts/aprender.py > /dev/null 2>&1 || true
+          git add salidas aprendizaje pronunciacion.json
           git commit -m "Videos generados" || echo "nada nuevo"
           git stash -u -q || true
           git pull --rebase -q && git push

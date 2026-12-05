@@ -81,12 +81,25 @@
   .tomag{display:flex;align-items:center;gap:6px;background:#0b1026;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 10px;font-size:.85rem}
   .tomag button{padding:4px 8px;border-radius:8px;font-size:.8rem;background:#2a3366}
   .prompter{background:#0b1026;border-left:4px solid var(--ac);border-radius:10px;padding:14px;font-size:1.15rem;line-height:1.65;max-height:34vh;overflow:auto}
+  .grupo{margin-top:12px}
+  .grupo .q{font-weight:600;margin-bottom:6px}
+  .opcs{display:flex;flex-wrap:wrap;gap:6px}
+  .opcs label{cursor:pointer}
+  .opcs input{display:none}
+  .opcs span{display:inline-block;padding:8px 12px;border-radius:10px;background:#0b1026;border:2px solid var(--line);font-size:.92rem}
+  .opcs input:checked+span{border-color:var(--ac);background:#2a3366}
+  select,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b1026;color:var(--txt)}
+  textarea{min-height:70px}
+  .aprendido li{margin:4px 0}
+  .btop{position:absolute;right:16px;top:18px;padding:8px 12px;font-size:.9rem}
+  main{position:relative}
   #log{position:fixed;left:12px;right:12px;bottom:76px;max-width:656px;margin:auto;padding:12px 14px;border-radius:12px;background:#111;border:1px solid var(--line);display:none;z-index:9}
 </style>
 </head>
 <body>
 <main>
   <h1>🎬 Estudio · 11 Records</h1>
+  <button class="sec btop" onclick="irA(PASOS.findIndex(p => p.tipo === 'calificar'))">⭐ Calificar</button>
   <p class="sub">Graba tus gestos y tu voz paso a paso. Lo que guardes queda guardado.</p>
 
   <section class="card" id="sinEnlace" hidden>
@@ -232,6 +245,19 @@
     <p class="tip" id="txtListo">Cuando el avance diga <b>12 de 12</b>, avísale a Claude para generar un video de prueba con tus gestos y tu voz nueva.</p>
     <p class="tip">Si algo no te gusta, toca su cuadrito arriba y vuelve a grabar solo ese gesto o esa toma.</p>
   </section>
+  <!-- PASO: calificar videos -->
+  <section class="card paso" id="p_calificar" hidden>
+    <h2>⭐ Califica tus videos <span class="estado" id="eCal">…</span></h2>
+    <p class="tip">Cada calificación le enseña a la fábrica cómo te gusta: si la voz va rápida o lenta, si sonó plana, qué gesto no iba, qué palabra se dijo mal. Lo aprende y lo usa en los próximos videos.</p>
+    <select id="selVideo" onchange="elegirVideo(this.value)"></select>
+    <video id="verCal" class="revisar" controls playsinline style="max-height:62vh;background:#000"></video>
+    <div id="formCal"></div>
+    <div class="fila"><button class="verde" id="bCal" onclick="guardarCal()">💾 Guardar calificación</button></div>
+    <div class="card" style="margin:16px 0 0;background:#0b1026">
+      <h2>🧠 Lo que la fábrica ha aprendido</h2>
+      <div id="aprendido" class="tip">Se actualiza cada vez que la fábrica hace un video.</div>
+    </div>
+  </section>
 </main>
 
 <nav class="nav">
@@ -371,6 +397,7 @@ const PASOS = [
   ...HABLA.map((h, i) => ({ tipo: "habla", id: h.id, e: "🎬", n: "Habla " + (i + 1) + " de 3 · " + h.n })),
   { tipo: "canal", e: "🏷️", n: "Tu canal" },
   { tipo: "listo", e: "🏁", n: "¡Listo!" },
+  { tipo: "calificar", e: "⭐", n: "Califica tus videos" },
 ];
 
 let tomasG = {}, maxTomas = 5;
@@ -432,7 +459,7 @@ function pasoHecho(p) {
 }
 function pintarPuntos() {
   $("puntos").innerHTML = PASOS.map((p, i) => {
-    const sep = (p.tipo === "vozintro" || p.tipo === "hablaintro" || p.tipo === "canal") ? '<span class="sep"></span>' : "";
+    const sep = (p.tipo === "vozintro" || p.tipo === "hablaintro" || p.tipo === "canal" || p.tipo === "calificar") ? '<span class="sep"></span>' : "";
     return sep + `<button class="punto${pasoHecho(p) ? " hecho" : ""}${i === paso ? " aqui" : ""}" title="${p.n}" onclick="irA(${i})">${p.e}</button>`;
   }).join("");
 }
@@ -447,6 +474,7 @@ function irA(i) {
   if (p.tipo === "gesto") elegirGesto(p.id);
   if (p.tipo === "voz") TOMAS.forEach(t => $("t_" + t.id).hidden = t.id !== p.id);
   if (p.tipo === "habla") elegirHabla(p.id);
+  if (p.tipo === "calificar") cargarVideos();
   if (p.tipo === "gesto" && camStream) Rostro.vigilar($("vista"), $("chipBoca"), "gesto");
   if (recH && recH.state === "recording" && p.tipo !== "habla") pararH();
   $("bAnt").disabled = i === 0;
@@ -707,6 +735,77 @@ async function guardarH() {
     irA(siguientePendiente(paso));
   } catch (e) { aviso("Error: " + e.message, 8000); }
   b.disabled = false;
+}
+
+// ---------- CALIFICAR ----------
+const PREGUNTAS = [
+  { id: "general", q: "¿Te gustó el video?", o: [["si", "👍 Sí"], ["no", "👎 No"]] },
+  { id: "suena_a_mi", q: "¿La voz suena a ti?", o: [["si", "Sí"], ["mas_o_menos", "Más o menos"], ["no", "No"]] },
+  { id: "velocidad", q: "Velocidad de la voz", o: [["lenta", "🐢 Muy lenta"], ["bien", "Bien"], ["rapida", "🐇 Muy rápida"]] },
+  { id: "expresion", q: "Expresión de la voz", o: [["plana", "😐 Plana / robótica"], ["bien", "Bien"], ["exagerada", "🎭 Exagerada"]] },
+  { id: "pausas", q: "Pausas al hablar", o: [["cortas", "Muy cortas"], ["bien", "Bien"], ["largas", "Muy largas"]] },
+  { id: "boca", q: "¿La boca coincide con la voz?", o: [["si", "Sí"], ["a_veces", "A veces no"], ["no", "No"]] },
+  { id: "gestos", q: "¿Los gestos van con lo que se dice?", o: [["si", "Sí"], ["no", "Alguno no va"]] },
+  { id: "imagenes", q: "¿Las imágenes son correctas?", o: [["si", "Sí"], ["no", "Alguna está mal"]] },
+];
+let videosCal = [], calificados = new Set(), videoSel = null;
+function pintarFormCal(d) {
+  d = d || {};
+  $("formCal").innerHTML = PREGUNTAS.map(p => `<div class="grupo"><div class="q">${p.q}</div><div class="opcs">${p.o.map(([v, t]) =>
+    `<label><input type="radio" name="c_${p.id}" value="${v}" ${d[p.id] === v ? "checked" : ""} onchange="${p.id === "gestos" ? "verGestosMalos()" : ""}"><span>${t}</span></label>`).join("")}</div></div>`).join("") +
+    `<div class="grupo" id="gMalos" ${d.gestos === "no" ? "" : "hidden"}><div class="q">¿Cuál gesto no iba?</div><div class="opcs">${GESTOS.map(g =>
+      `<label><input type="checkbox" name="c_malos" value="${g.id}" ${(d.gestos_malos || []).includes(g.id) ? "checked" : ""}><span>${g.e} ${g.n}</span></label>`).join("")}</div></div>
+    <div class="grupo"><div class="q">Palabras mal dichas <span class="tip">(una por línea: <b>palabra = cómo debe sonar</b>, ej. <i>Qadsiah = Kadsía</i>)</span></div>
+      <textarea id="cPron" placeholder="Nassr = Nasr">${(d.pronunciacion || []).map(x => x.palabra + " = " + x.suena).join("\n")}</textarea></div>
+    <div class="grupo"><div class="q">Comentario (opcional)</div><textarea id="cCom" placeholder="Lo que quieras que mejore">${d.comentario || ""}</textarea></div>`;
+}
+function verGestosMalos() { const r = document.querySelector('input[name="c_gestos"]:checked'); $("gMalos").hidden = !r || r.value !== "no"; }
+async function cargarVideos() {
+  pintarAprendido();
+  if (sinClave()) return;
+  try {
+    const r = await api("videos");
+    videosCal = r.videos || []; calificados = new Set(r.calificados || []);
+    $("eCal").textContent = calificados.size + " calificados";
+    if (!videosCal.length) { $("selVideo").innerHTML = "<option>Aún no hay videos</option>"; pintarFormCal(); return; }
+    $("selVideo").innerHTML = videosCal.map(v => `<option value="${v.nombre}">${calificados.has(v.nombre.replace(/\.mp4$/, "")) ? "✓ " : "• "}${v.nombre.replace(/\.mp4$/, "")}</option>`).join("");
+    const pend = videosCal.find(v => !calificados.has(v.nombre.replace(/\.mp4$/, ""))) || videosCal[0];
+    $("selVideo").value = pend.nombre; elegirVideo(pend.nombre);
+  } catch (e) { aviso("Error: " + e.message, 7000); }
+}
+async function elegirVideo(nombre) {
+  videoSel = videosCal.find(v => v.nombre === nombre); if (!videoSel) return;
+  $("verCal").src = videoSel.url;
+  pintarFormCal();
+  try { const r = await api("calificacion&video=" + encodeURIComponent(nombre)); if (r.datos) pintarFormCal(r.datos); } catch (e) {}
+}
+async function guardarCal() {
+  if (sinClave() || !videoSel) return;
+  const d = {};
+  PREGUNTAS.forEach(p => { const r = document.querySelector(`input[name="c_${p.id}"]:checked`); if (r) d[p.id] = r.value; });
+  d.gestos_malos = [...document.querySelectorAll('input[name="c_malos"]:checked')].map(x => x.value);
+  d.pronunciacion = $("cPron").value.split("\n").map(l => l.split("=")).filter(x => x.length === 2 && x[0].trim() && x[1].trim())
+    .map(([a, b]) => ({ palabra: a.trim(), suena: b.trim() }));
+  d.comentario = $("cCom").value.trim();
+  if (!Object.keys(d).some(k => PREGUNTAS.some(p => p.id === k)) && !d.pronunciacion.length && !d.comentario) return aviso("Marca al menos una respuesta");
+  const b = $("bCal"); b.disabled = true;
+  try {
+    const f = new FormData(); f.append("video", videoSel.nombre); f.append("datos", JSON.stringify(d));
+    await api("calificar", f);
+    calificados.add(videoSel.nombre.replace(/\.mp4$/, ""));
+    aviso("Calificación guardada ✓ La fábrica la aprende en el próximo video", 5000);
+    const sel = $("selVideo").value; await cargarVideos(); 
+  } catch (e) { aviso("Error: " + e.message, 7000); }
+  b.disabled = false;
+}
+async function pintarAprendido() {
+  try {
+    const r = await fetch("https://raw.githubusercontent.com/jeffer91/fabrica-shorts/main/aprendizaje/resumen.json?t=" + Date.now());
+    if (!r.ok) return;
+    const j = await r.json();
+    $("aprendido").innerHTML = (j.lineas && j.lineas.length ? "<ul class='aprendido'>" + j.lineas.map(l => "<li>" + l.replace(/</g, "&lt;") + "</li>").join("") + "</ul>" : "Todavía nada: califica tus videos.")
+      + (j.fecha ? `<p class="tip">Actualizado: ${j.fecha}</p>` : "");
+  } catch (e) {}
 }
 
 // ---------- 4. MARCA ----------

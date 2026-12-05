@@ -251,12 +251,104 @@ def texto_hablado(frase):
 
 EXAG = {"narracion": 0.6, "emocion": 0.72, "pregunta": 0.6, "cierre": 0.62}
 
+# ---------- Aprendizaje: lo que la fabrica va aprendiendo de tu voz y de tus calificaciones ----------
+APRENDIZAJE = RAIZ / "aprendizaje"
+AJUSTES_BASE = {
+    "velocidad": 1.0,      # de tus calificaciones: <1 mas lento, >1 mas rapido
+    "exag": 0.0,           # de tus calificaciones: + mas expresivo, - mas calmado
+    "pausas": 1.0,         # de tus calificaciones: >1 pausas mas largas
+    "exag_auto": 0.0,      # se ajusta solo, comparando la voz generada con tu perfil
+    "pesos_gestos": {},    # gestos que marcaste que no iban bajan de peso
+    "aplicadas": [],       # calificaciones ya aprendidas
+}
+AJ = dict(AJUSTES_BASE)
+PERFIL_VOZ = None
+VOZ_META, GESTOS_META = {}, []
+
+
+def cargar_ajustes():
+    a = dict(AJUSTES_BASE)
+    f = APRENDIZAJE / "ajustes.json"
+    if f.exists():
+        try:
+            a.update(json.loads(f.read_text(encoding="utf-8")))
+        except ValueError:
+            pass
+    return a
+
+
+def guardar_ajustes(a):
+    APRENDIZAJE.mkdir(exist_ok=True)
+    (APRENDIZAJE / "ajustes.json").write_text(json.dumps(a, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def exag_de(tono):
+    return max(0.3, min(1.0, EXAG.get(tono, 0.6) + AJ.get("exag", 0) + AJ.get("exag_auto", 0)))
+
+
+def factor_pausas():
+    """Tus pausas: si haces pausas mas largas que la voz por defecto, las de la fabrica tambien."""
+    f = AJ.get("pausas", 1.0)
+    if PERFIL_VOZ and PERFIL_VOZ.get("pausa_mediana"):
+        f *= max(0.75, min(1.5, PERFIL_VOZ["pausa_mediana"] / 0.30))
+    return max(0.6, min(1.8, f))
+
+
+def ajustar_a_perfil(crudo, texto):
+    """Mide la voz generada y la compara con tu perfil. Devuelve el factor de velocidad para que hable a
+    tu ritmo, y aprende para la proxima: si salio mas plana que tu, sube la expresion (y al reves)."""
+    global VOZ_META
+    if not PERFIL_VOZ:
+        return AJ.get("velocidad", 1.0)
+    try:
+        import voz_perfil
+        m = voz_perfil.medir(crudo, voz_perfil.contar_palabras(texto))
+    except Exception as e:
+        print("No se pudo medir la voz generada:", repr(e)[:200])
+        return AJ.get("velocidad", 1.0)
+    if not m:
+        return AJ.get("velocidad", 1.0)
+    vel = 1.0
+    if m.get("palabras_seg") and PERFIL_VOZ.get("palabras_seg"):
+        vel = max(0.92, min(1.10, PERFIL_VOZ["palabras_seg"] / m["palabras_seg"]))
+    tempo = max(0.88, min(1.15, vel * AJ.get("velocidad", 1.0)))
+    objetivo = PERFIL_VOZ.get("rango_st_narracion") or PERFIL_VOZ.get("rango_st")
+    antes = AJ.get("exag_auto", 0.0)
+    if m.get("rango_st") and objetivo:
+        r = m["rango_st"] / objetivo
+        if r < 0.85:
+            AJ["exag_auto"] = round(min(0.2, antes + 0.03), 3)
+        elif r > 1.25:
+            AJ["exag_auto"] = round(max(-0.15, antes - 0.03), 3)
+    print(f"Tu voz vs la generada: {PERFIL_VOZ.get('palabras_seg')} vs {m.get('palabras_seg')} palabras/s, "
+          f"tono {objetivo} vs {m.get('rango_st')} semitonos -> velocidad x{tempo:.2f}, expresion {antes:+.2f} -> {AJ['exag_auto']:+.2f}")
+    VOZ_META = {"generada": m, "perfil": {k: PERFIL_VOZ.get(k) for k in ("palabras_seg", "pausa_mediana", "rango_st", "f0_hz")},
+                "tempo": round(tempo, 3), "exag_auto": AJ["exag_auto"], "pausas": round(factor_pausas(), 3),
+                "velocidad_usuario": AJ.get("velocidad", 1.0), "exag_usuario": AJ.get("exag", 0.0)}
+    guardar_ajustes(AJ)
+    try:
+        with open(APRENDIZAJE / "historial.jsonl", "a", encoding="utf-8") as h:
+            h.write(json.dumps({"fecha": time.strftime("%Y-%m-%d %H:%M"), **VOZ_META}, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+    return tempo
+
 
 def preparar_voz(carpeta_tmp):
     """Carga el modelo, tus tomas de voz (una por tono) y el juez de tomas una sola vez."""
+    global AJ, PERFIL_VOZ
+    AJ = cargar_ajustes()
     modelo = cargar_modelo_voz()
     modelo.conds_tomas = {}
     tomas = audios_voz()
+    try:
+        import voz_perfil
+        PERFIL_VOZ = voz_perfil.perfil(tomas)
+        for linea in voz_perfil.describir(PERFIL_VOZ):
+            print("Tu voz:", linea)
+    except Exception as e:
+        print("Perfil de voz no disponible:", repr(e)[:200])
+    print(f"Ajustes aprendidos: velocidad x{AJ['velocidad']}, expresion {AJ['exag']:+} (auto {AJ['exag_auto']:+}), pausas x{factor_pausas():.2f}")
     for nombre in TOMAS_VOZ:
         if nombre not in tomas:
             continue
@@ -265,7 +357,7 @@ def preparar_voz(carpeta_tmp):
             if nombre != "narracion" and duracion_wav(ref) < 5:
                 print(f"  toma '{nombre}' muy corta, se usa la de narracion")
                 continue
-            modelo.prepare_conditionals(str(ref), exaggeration=EXAG[nombre])
+            modelo.prepare_conditionals(str(ref), exaggeration=exag_de(nombre))
             modelo.conds_tomas[nombre] = modelo.conds
         except Exception as e:
             print(f"  no se pudo usar la toma '{nombre}':", repr(e)[:200])
@@ -362,7 +454,7 @@ def sintetizar(modelo, juez, texto, tmp, tomas=2, semilla=0):
                 break
             torch.manual_seed(semilla + 1000 * i + k)
             # cfg_weight bajo = ritmo mas natural y menos "leido"; exaggeration da energia segun el tono
-            wav = modelo.generate(hablada, language_id="es", exaggeration=EXAG.get(tono, 0.6), cfg_weight=0.35,
+            wav = modelo.generate(hablada, language_id="es", exaggeration=exag_de(tono), cfg_weight=0.35,
                                   temperature=0.8).cpu()
             wav = suavizar_bordes(recortar_silencio(wav, modelo.sr), modelo.sr)
             if not juez:
@@ -384,7 +476,7 @@ def sintetizar(modelo, juez, texto, tmp, tomas=2, semilla=0):
                 break
         print(f"Bloque {i + 1} [{tono}]: parecido {mejor_p:.2f}" + (f" | no se entendio: {', '.join(mejor_faltan)}" if mejor_faltan else ""))
         DUDOSAS.extend(w for w in mejor_faltan if w not in DUDOSAS)
-        partes += [mejor, torch.zeros(1, int(modelo.sr * pausa_despues(frase)))]
+        partes += [mejor, torch.zeros(1, int(modelo.sr * pausa_despues(frase) * factor_pausas()))]
     return torch.cat(partes, dim=1)
 
 
@@ -393,10 +485,10 @@ def generar_voz(texto, salida_wav, tomas=2):
     modelo, juez = preparar_voz(Path(salida_wav).parent)
     crudo = Path(salida_wav).with_suffix(".crudo.wav")
     ta.save(str(crudo), sintetizar(modelo, juez, texto, Path(salida_wav).parent, tomas), modelo.sr)
-    normalizar_y_ajustar(crudo, salida_wav)
+    normalizar_y_ajustar(crudo, salida_wav, tempo=ajustar_a_perfil(crudo, texto))
 
 
-def normalizar_y_ajustar(entrada, salida, largo=False):
+def normalizar_y_ajustar(entrada, salida, largo=False, tempo=1.0):
     """PCM 16 bits y volumen estandar. Solo acelera si se pasa de 45 s, y como mucho un 6%:
     acelerar mas deja la voz atropellada y artificial. En videos largos (largo=True) no se toca la duracion."""
     tmp = Path(salida).with_suffix(".norm.wav")
@@ -404,13 +496,16 @@ def normalizar_y_ajustar(entrada, salida, largo=False):
                     "-af", "highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=6500:t=q:w=1.5:g=-2,loudnorm=I=-16:TP=-1.5",
                     "-ar", "24000", "-c:a", "pcm_s16le", str(tmp)], check=True)
     d = duracion_wav(tmp)
-    factor = 1.0
+    factor = tempo                 # tu ritmo (perfil de voz + tus calificaciones)
     if largo:
         tmp.replace(salida)
         return
-    if d > DUR_MAX - 0.5:
-        factor = min(1.06, d / (DUR_MAX - 0.8))
+    if d / factor > DUR_MAX - 0.5:
+        factor = min(max(tempo, 1.0) * 1.06, d / (DUR_MAX - 0.8))
         print(f"Voz de {d:.1f} s: se acelera x{factor:.2f}")
+    factor = max(0.85, min(1.15, factor))
+    if abs(factor - 1) > 0.005:
+        print(f"Velocidad final de la voz: x{factor:.2f}")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-af", f"atempo={factor}",
                     "-c:a", "pcm_s16le", str(salida)], check=True)
     d2 = duracion_wav(salida)
@@ -1029,7 +1124,13 @@ def avatar_con_gestos(wav_path, voz16, tmp, w2l, palabras, dur):
     extra = sum(len(v) for v in tomas.values()) - len(tomas)
     if extra:
         print(f"Tomas extra en uso: {extra}")
-    tramos = elegir_gestos(palabras, dur, tomas)
+    pesos = cargar_ajustes().get("pesos_gestos", {})
+    evitar = [g for g in tomas if pesos.get(g, 1.0) < 0.55]
+    elegibles = {g: v for g, v in tomas.items() if g not in evitar} or tomas
+    if evitar:
+        print("Gestos que marcaste que no van (se evitan):", ", ".join(evitar))
+    tramos = elegir_gestos(palabras, dur, elegibles)
+    GESTOS_META[:] = [[g, round(a, 2), round(b, 2)] for g, a, b in tramos]
     print("Gestos del video:", " | ".join(f"{g} {a:.1f}-{b:.1f}" for g, a, b in tramos))
     base = (tmp / "base_gestos.mp4").resolve()
     cajas_base = armar_base_gestos(tramos, clips, cajas, base, rangos, tomas)
@@ -1373,6 +1474,10 @@ def main():
         guardar_dudosas(guion["id"])
     mp4 = carpeta_salida / f"{guion['id']}.mp4"
     render(guion, wav, mp4, tmp)
+    # lo que se uso en este video, para aprender de tu calificacion
+    meta = {"id": guion["id"], "fecha": time.strftime("%Y-%m-%d %H:%M"), "voz": VOZ_META, "gestos": GESTOS_META,
+            "ajustes": {k: v for k, v in AJ.items() if k != "aplicadas"}}
+    (carpeta_salida / f"{guion['id']}-meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     print("LISTO", mp4)
 
 

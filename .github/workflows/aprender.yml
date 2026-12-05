@@ -1,0 +1,57 @@
+name: Aprender (tu voz y tus calificaciones)
+# Mide tu voz (velocidad, pausas, tono) y aprende de las calificaciones del estudio.
+# Deja aprendizaje/perfil_voz.json, ajustes.json, resumen.json y actualiza pronunciacion.json.
+# Tambien corre solo en cada video; este es para actualizarlo al momento.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aprender
+  cancel-in-progress: false
+
+jobs:
+  aprender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq
+          pip install -q numpy librosa
+
+      - name: Traer tu voz y tus calificaciones del estudio
+        env:
+          FN: https://omqmynobelpqzbzipxjz.supabase.co/functions/v1/estudio
+          K: 0YtogzqxG1IbA8KKuOsmMh1f
+        run: |
+          lista=$(curl -sf --retry 4 --retry-all-errors "$FN?k=$K&accion=lista" | jq -r '.archivos[]' | grep -E '^(voz|calificaciones)/') || exit 0
+          if echo "$lista" | grep -q '^voz/'; then find voz -type f ! -name .gitkeep -delete; fi
+          for r in $lista; do
+            mkdir -p "$(dirname "$r")"
+            curl -sf --retry 4 --retry-all-errors --retry-delay 3 "$FN?k=$K&accion=bajar&ruta=$r" -o "$r" && echo "Traido: $r"
+          done
+
+      - name: Medir tu voz
+        run: python scripts/voz_perfil.py
+
+      - name: Aprender
+        run: python scripts/aprender.py
+
+      - name: Guardar
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git add aprendizaje pronunciacion.json
+          git commit -m "Aprendizaje actualizado" || echo "nada nuevo"
+          git pull --rebase -q && git push
