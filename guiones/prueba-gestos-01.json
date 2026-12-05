@@ -1,0 +1,59 @@
+{
+  "id": "prueba-gestos-01",
+  "titular": "¡Cabezazo de Cristiano! Ya suma 988 goles",
+  "gancho": "¡Cristiano Ronaldo tiene cuarenta y un años, y sigue ganando partidos de cabeza!",
+  "desarrollo": "Mira lo que pasó este viernes en Arabia Saudita. El Al Nassr recibió al Al Qadsiah, tercero de la tabla. Partido cerrado, sin goles, hasta el segundo tiempo. Entonces llegó un pase de João Félix, y Cristiano se elevó para el uno a cero. ¿Y sabes qué? Ese fue su gol número novecientos ochenta y ocho. Le faltan solo doce para llegar a mil. ¡Y su equipo sigue persiguiendo al Al Hilal, el líder!",
+  "cierre": "¿Llegará Cristiano a los mil goles esta temporada? Comenta, y sígueme en 11 Records.",
+  "imagenes": [
+    {
+      "buscar": "Cristiano Ronaldo Al Nassr",
+      "debe": [
+        "Cristiano",
+        "Ronaldo"
+      ],
+      "wiki": "Cristiano Ronaldo"
+    },
+    {
+      "buscar": "Al-Awwal Park stadium Riyadh",
+      "debe": [
+        "Awwal"
+      ]
+    },
+    {
+      "buscar": "",
+      "wiki": "Al-Qadsiah FC"
+    },
+    {
+      "buscar": "Cristiano Ronaldo Al-Nassr 2024",
+      "debe": [
+        "Cristiano",
+        "Ronaldo",
+        "Nassr"
+      ]
+    },
+    {
+      "buscar": "João Félix Al Nassr",
+      "debe": [
+        "Joao",
+        "Felix"
+      ],
+      "wiki": "João Félix"
+    },
+    {
+      "buscar": "Cristiano Ronaldo 2023",
+      "debe": [
+        "Cristiano",
+        "Ronaldo"
+      ]
+    },
+    {
+      "buscar": "Cristiano Ronaldo Portugal national team",
+      "debe": [
+        "Cristiano",
+        "Ronaldo",
+        "Portugal"
+      ]
+    }
+  ],
+  "fuente": "https://es-us.noticias.yahoo.com/deportes/v%C3%ADdeo-cabezazo-cristiano-ronaldo-nassr-193436243.html"
+}
