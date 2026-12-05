@@ -164,9 +164,13 @@ def describir(p):
     return out
 
 
+def audios_voz():
+    """Tus tomas del estudio en voz/ (igual que generar.audios_voz, sin cargar sus librerias)."""
+    ext = {".wav", ".mp3", ".m4a", ".ogg", ".opus", ".aac", ".flac", ".webm", ".mp4", ".3gp", ".amr"}
+    return {a.stem: a for a in sorted((RAIZ / "voz").glob("*")) if a.suffix.lower() in ext and a.stem in TEXTOS}
+
+
 if __name__ == "__main__":
-    sys.path.insert(0, str(RAIZ / "scripts"))
-    from generar import audios_voz
     p = perfil(audios_voz(), forzar="--forzar" in sys.argv)
     print(json.dumps({k: v for k, v in (p or {}).items() if k != "tomas"}, ensure_ascii=False, indent=1))
     for linea in describir(p):
