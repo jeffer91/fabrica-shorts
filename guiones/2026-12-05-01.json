@@ -6,10 +6,11 @@
   "cierre": "¿Llegará Cristiano a los mil goles esta temporada? Comenta, y sígueme en 11 Records.",
   "imagenes": [
     {
-      "buscar": "Cristiano Ronaldo Al Nassr",
+      "buscar": "Cristiano Ronaldo in Al Nassr 2023",
       "debe": [
         "Cristiano",
-        "Ronaldo"
+        "Ronaldo",
+        "Nassr"
       ],
       "wiki": "Cristiano Ronaldo"
     },
@@ -21,14 +22,11 @@
       "wiki": "Al-Awwal Park"
     },
     {
-      "buscar": "Al-Qadsiah FC football club",
-      "debe": [
-        "Qadsiah"
-      ],
+      "buscar": "",
       "wiki": "Al-Qadsiah FC"
     },
     {
-      "buscar": "Cristiano Ronaldo Al-Nassr 2024",
+      "buscar": "Cristiano Ronaldo with Al Nassr September 2023",
       "debe": [
         "Cristiano",
         "Ronaldo",
@@ -44,24 +42,28 @@
       "wiki": "João Félix"
     },
     {
-      "buscar": "Cristiano Ronaldo 2018 World Cup",
+      "buscar": "Cristiano Ronaldo Al Nassr 2023",
       "debe": [
         "Cristiano",
         "Ronaldo",
-        "2018"
+        "2023"
       ]
     },
     {
-      "buscar": "Cristiano Ronaldo Euro 2024 Portugal",
+      "buscar": "Kingdom Arena Riyadh stadium",
+      "debe": [
+        "Kingdom",
+        "Arena"
+      ],
+      "wiki": "Kingdom Arena"
+    },
+    {
+      "buscar": "Cristiano Ronaldo Portugal",
       "debe": [
         "Cristiano",
         "Ronaldo",
-        "2024"
+        "Portugal"
       ]
-    },
-    {
-      "buscar": "",
-      "wiki": "Al Hilal SFC"
     }
   ],
   "fuente": "https://es-us.noticias.yahoo.com/deportes/v%C3%ADdeo-cabezazo-cristiano-ronaldo-nassr-193436243.html"
