@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "huella": "d7955e844498",
+ "palabras_seg": 3.395,
+ "pausa_mediana": 0.312,
+ "pausas_min": 20.091,
+ "rango_st": 2.873,
+ "rango_st_narracion": 3.17,
+ "f0_hz": 180.159,
+ "dinamica_db": 6.723,
+ "tomas": {
+  "cierre": {
+   "duracion_s": 7.4,
+   "hablado_s": 6.7,
+   "pausa_mediana": 0.26,
+   "pausas_min": 24.3,
+   "rango_st": 2.48,
+   "f0_hz": 180.7,
+   "dinamica_db": 6.74,
+   "palabras": 24,
+   "palabras_seg": 3.58
+  },
+  "emocion": {
+   "duracion_s": 10.28,
+   "hablado_s": 9.5,
+   "pausa_mediana": 0.39,
+   "pausas_min": 11.7,
+   "rango_st": 2.49,
+   "f0_hz": 181.7,
+   "dinamica_db": 7.29,
+   "palabras": 26,
+   "palabras_seg": 2.74
+  },
+  "narracion": {
+   "duracion_s": 22.64,
+   "hablado_s": 19.88,
+   "pausa_mediana": 0.285,
+   "pausas_min": 21.2,
+   "rango_st": 3.17,
+   "f0_hz": 173.5,
+   "dinamica_db": 6.4,
+   "palabras": 70,
+   "palabras_seg": 3.52
+  },
+  "pregunta": {
+   "duracion_s": 7.05,
+   "hablado_s": 5.45,
+   "pausa_mediana": 0.34,
+   "pausas_min": 25.5,
+   "rango_st": 2.94,
+   "f0_hz": 201.1,
+   "dinamica_db": 6.89,
+   "palabras": 21,
+   "palabras_seg": 3.85
+  }
+ }
+}
