@@ -6,11 +6,10 @@
   "cierre": "¿Llegará Cristiano a los mil goles esta temporada? Comenta, y sígueme en 11 Records.",
   "imagenes": [
     {
-      "buscar": "Cristiano Ronaldo in Al Nassr 2023",
+      "buscar": "Cristiano Ronaldo Al Nassr",
       "debe": [
         "Cristiano",
-        "Ronaldo",
-        "Nassr"
+        "Ronaldo"
       ],
       "wiki": "Cristiano Ronaldo"
     },
@@ -18,15 +17,14 @@
       "buscar": "Al-Awwal Park stadium Riyadh",
       "debe": [
         "Awwal"
-      ],
-      "wiki": "Al-Awwal Park"
+      ]
     },
     {
       "buscar": "",
       "wiki": "Al-Qadsiah FC"
     },
     {
-      "buscar": "Cristiano Ronaldo with Al Nassr September 2023",
+      "buscar": "Cristiano Ronaldo Al-Nassr 2024",
       "debe": [
         "Cristiano",
         "Ronaldo",
@@ -42,23 +40,14 @@
       "wiki": "João Félix"
     },
     {
-      "buscar": "Cristiano Ronaldo Al Nassr 2023",
+      "buscar": "Cristiano Ronaldo 2023",
       "debe": [
         "Cristiano",
-        "Ronaldo",
-        "2023"
+        "Ronaldo"
       ]
     },
     {
-      "buscar": "Kingdom Arena Riyadh stadium",
-      "debe": [
-        "Kingdom",
-        "Arena"
-      ],
-      "wiki": "Kingdom Arena"
-    },
-    {
-      "buscar": "Cristiano Ronaldo Portugal",
+      "buscar": "Cristiano Ronaldo Portugal national team",
       "debe": [
         "Cristiano",
         "Ronaldo",
