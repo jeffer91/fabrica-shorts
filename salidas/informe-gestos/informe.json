@@ -1,1 +1,290 @@
-{}
+{
+ "asentir": {
+  "version": 1,
+  "gesto": "asentir",
+  "fps": 25.0,
+  "cuadros": 300,
+  "total_s": 12.0,
+  "util_s": 5.8,
+  "hablando_s": 4.28,
+  "sin_cara_s": 0.0,
+  "estado": "bien",
+  "consejo": "Listo para usar.",
+  "tramos": [
+   [
+    163,
+    245,
+    0.38
+   ],
+   [
+    0,
+    63,
+    0.358
+   ]
+  ],
+  "respaldo": false,
+  "facciones": {
+   "sonrisa": 0.178,
+   "cejas_arriba": 0.754,
+   "ceno": 0.054,
+   "ojos_abiertos": 0.017,
+   "cejas_asim": 0.219
+  },
+  "mov_cabeza": {
+   "asentir": 2.73,
+   "ladear": 4.43
+  }
+ },
+ "emocion": {
+  "version": 1,
+  "gesto": "emocion",
+  "fps": 25.0,
+  "cuadros": 302,
+  "total_s": 12.08,
+  "util_s": 1.72,
+  "hablando_s": 7.76,
+  "sin_cara_s": 0.0,
+  "estado": "regrabar",
+  "consejo": "Casi todo el clip tiene la boca moviéndose. Regrábalo con la boca cerrada y relajada.",
+  "tramos": [
+   [
+    227,
+    251,
+    1.01
+   ],
+   [
+    193,
+    212,
+    0.818
+   ]
+  ],
+  "respaldo": false,
+  "facciones": {
+   "sonrisa": 0.606,
+   "cejas_arriba": 0.479,
+   "ceno": 0.082,
+   "ojos_abiertos": 0.003,
+   "cejas_asim": 0.145
+  },
+  "mov_cabeza": {
+   "asentir": 5.68,
+   "ladear": 2.61
+  }
+ },
+ "neutral": {
+  "version": 1,
+  "gesto": "neutral",
+  "fps": 25.0,
+  "cuadros": 300,
+  "total_s": 12.0,
+  "util_s": 12.0,
+  "hablando_s": 0.0,
+  "sin_cara_s": 0.0,
+  "estado": "bien",
+  "consejo": "Listo para usar.",
+  "tramos": [
+   [
+    0,
+    300,
+    0.535
+   ]
+  ],
+  "respaldo": false,
+  "facciones": {
+   "sonrisa": 0.012,
+   "cejas_arriba": 0.06,
+   "ceno": 0.29,
+   "ojos_abiertos": 0.006,
+   "cejas_asim": 0.027
+  },
+  "mov_cabeza": {
+   "asentir": 2.17,
+   "ladear": 2.68
+  }
+ },
+ "pregunta": {
+  "version": 1,
+  "gesto": "pregunta",
+  "fps": 25.0,
+  "cuadros": 301,
+  "total_s": 12.04,
+  "util_s": 7.16,
+  "hablando_s": 1.84,
+  "sin_cara_s": 0.0,
+  "estado": "bien",
+  "consejo": "Listo para usar.",
+  "tramos": [
+   [
+    144,
+    233,
+    0.859
+   ],
+   [
+    41,
+    131,
+    0.755
+   ]
+  ],
+  "respaldo": false,
+  "facciones": {
+   "sonrisa": 0.056,
+   "cejas_arriba": 1.024,
+   "ceno": 0.005,
+   "ojos_abiertos": 0.007,
+   "cejas_asim": 0.324
+  },
+  "mov_cabeza": {
+   "asentir": 2.16,
+   "ladear": 4.75
+  }
+ },
+ "senalar": {
+  "version": 1,
+  "gesto": "senalar",
+  "fps": 25.0,
+  "cuadros": 301,
+  "total_s": 12.04,
+  "util_s": 12.04,
+  "hablando_s": 0.0,
+  "sin_cara_s": 0.0,
+  "estado": "bien",
+  "consejo": "Listo para usar.",
+  "tramos": [
+   [
+    0,
+    301,
+    0.497
+   ]
+  ],
+  "respaldo": false,
+  "facciones": {
+   "sonrisa": 0.315,
+   "cejas_arriba": 0.014,
+   "ceno": 0.247,
+   "ojos_abiertos": 0.002,
+   "cejas_asim": 0.008
+  },
+  "mov_cabeza": {
+   "asentir": 0.67,
+   "ladear": 0.5
+  }
+ },
+ "serio": {
+  "version": 1,
+  "gesto": "serio",
+  "fps": 25.0,
+  "cuadros": 301,
+  "total_s": 12.04,
+  "util_s": 6.12,
+  "hablando_s": 3.4,
+  "sin_cara_s": 0.0,
+  "estado": "bien",
+  "consejo": "Listo para usar.",
+  "tramos": [
+   [
+    107,
+    165,
+    0.692
+   ],
+   [
+    0,
+    60,
+    0.635
+   ],
+   [
+    266,
+    301,
+    0.372
+   ]
+  ],
+  "respaldo": false,
+  "facciones": {
+   "sonrisa": 0.024,
+   "cejas_arriba": 0.126,
+   "ceno": 0.334,
+   "ojos_abiertos": 0.004,
+   "cejas_asim": 0.034
+  },
+  "mov_cabeza": {
+   "asentir": 1.62,
+   "ladear": 1.67
+  }
+ },
+ "sonrisa": {
+  "version": 1,
+  "gesto": "sonrisa",
+  "fps": 25.0,
+  "cuadros": 301,
+  "total_s": 12.04,
+  "util_s": 8.96,
+  "hablando_s": 1.36,
+  "sin_cara_s": 0.0,
+  "estado": "bien",
+  "consejo": "Listo para usar.",
+  "tramos": [
+   [
+    177,
+    215,
+    0.968
+   ],
+   [
+    8,
+    163,
+    0.9
+   ],
+   [
+    270,
+    301,
+    0.605
+   ]
+  ],
+  "respaldo": false,
+  "facciones": {
+   "sonrisa": 0.685,
+   "cejas_arriba": 0.579,
+   "ceno": 0.095,
+   "ojos_abiertos": 0.007,
+   "cejas_asim": 0.178
+  },
+  "mov_cabeza": {
+   "asentir": 2.32,
+   "ladear": 2.38
+  }
+ },
+ "sorpresa": {
+  "version": 1,
+  "gesto": "sorpresa",
+  "fps": 25.0,
+  "cuadros": 301,
+  "total_s": 12.04,
+  "util_s": 5.76,
+  "hablando_s": 3.32,
+  "sin_cara_s": 0.0,
+  "estado": "bien",
+  "consejo": "Listo para usar.",
+  "tramos": [
+   [
+    0,
+    109,
+    0.992
+   ],
+   [
+    221,
+    256,
+    0.778
+   ]
+  ],
+  "respaldo": false,
+  "facciones": {
+   "sonrisa": 0.001,
+   "cejas_arriba": 1.231,
+   "ceno": 0.011,
+   "ojos_abiertos": 0.046,
+   "cejas_asim": 0.182
+  },
+  "mov_cabeza": {
+   "asentir": 1.53,
+   "ladear": 2.95
+  }
+ }
+}
