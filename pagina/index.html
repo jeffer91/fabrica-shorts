@@ -7,11 +7,12 @@
 <style>
   :root{--bg:#0b1026;--card:#151b3a;--line:#2a3366;--txt:#eef1ff;--mut:#9aa3d0;--ac:#facc15;--ok:#22c55e;--bad:#ef4444;--btn:#dc2626}
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#0b1026,#2a0d3f 60%,#0e3a5c);color:var(--txt);min-height:100vh}
-  main{max-width:680px;margin:0 auto;padding:20px 16px 90px}
-  h1{font-size:1.5rem;margin:8px 0 4px}
-  .sub{color:var(--mut);margin:0 0 14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+  main{max-width:680px;margin:0 auto;padding:16px 16px 130px}
+  h1{font-size:1.4rem;margin:6px 0 2px}
+  .sub{color:var(--mut);margin:0 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
   .card h2{margin:0 0 10px;font-size:1.15rem;display:flex;gap:10px;align-items:center}
   .num{background:var(--btn);border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center;font-size:.9rem;flex:none}
   .estado{margin-left:auto;font-size:.8rem;padding:3px 10px;border-radius:99px;background:#2a3366;color:var(--mut);white-space:nowrap}
@@ -26,11 +27,24 @@
   .tip b{color:var(--txt)}
   ul.reglas{margin:6px 0 0;padding-left:20px;line-height:1.6}
   ul.reglas li b{color:var(--ac)}
-  .progreso{height:12px;background:#0b1026;border-radius:99px;overflow:hidden;margin-top:8px}
+  .progreso{height:10px;background:#0b1026;border-radius:99px;overflow:hidden;margin-top:8px}
   .progreso i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
 
+  /* pasos */
+  .avance{padding:14px 16px}
+  .avance .linea{display:flex;align-items:center;gap:10px;font-weight:600}
+  .puntos{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .punto{width:34px;height:34px;padding:0;border-radius:10px;background:#0b1026;border:2px solid var(--line);font-size:1rem;line-height:1;display:grid;place-items:center}
+  .punto.hecho{background:#14532d;border-color:#22c55e}
+  .punto.aqui{border-color:var(--ac);box-shadow:0 0 0 2px #facc1555}
+  .sep{width:2px;align-self:stretch;background:var(--line);margin:0 2px;border-radius:2px}
+  .nav{position:fixed;left:0;right:0;bottom:0;background:#0b1026ee;border-top:1px solid var(--line);backdrop-filter:blur(6px);z-index:8}
+  .nav .in{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+  .nav .cual{flex:1;text-align:center;color:var(--mut);font-size:.88rem}
+  .nav button{min-width:120px}
+
   /* camara */
-  .cam{position:relative;width:100%;aspect-ratio:3/4;max-height:70vh;margin:0 auto;background:#000;border-radius:16px;overflow:hidden}
+  .cam{position:relative;width:100%;aspect-ratio:3/4;max-height:62vh;margin:0 auto;background:#000;border-radius:16px;overflow:hidden}
   .cam video{width:100%;height:100%;object-fit:cover}
   .cam video.espejo{transform:scaleX(-1)}
   .cam .guia{position:absolute;inset:0;pointer-events:none}
@@ -42,46 +56,37 @@
   .lat{animation:lat 1s infinite}
   @keyframes lat{50%{opacity:.4}}
 
-  .gestos{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:12px}
-  .g{background:#0b1026;border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;text-align:left;color:var(--txt);font:inherit}
-  .g .e{font-size:1.6rem}
-  .g .n{font-weight:700;display:block;margin-top:2px}
-  .g .s{font-size:.78rem;color:var(--mut)}
-  .g.activo{border-color:var(--ac)}
-  .g.hecho .s{color:#86efac}
-
-  .toma{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
-  .toma:first-of-type{border-top:0;padding-top:0;margin-top:0}
-  .toma h3{margin:0 0 6px;font-size:1.02rem;display:flex;gap:8px;align-items:center}
   .guion{background:#0b1026;border-left:4px solid var(--ac);border-radius:10px;padding:14px;font-size:1.18rem;line-height:1.6}
   .reloj{font-variant-numeric:tabular-nums;font-size:1.4rem;font-weight:700;margin-top:8px}
   .barra{height:8px;background:#0b1026;border-radius:99px;overflow:hidden;margin-top:6px}
   .barra i{display:block;height:100%;width:0;background:var(--ac)}
   audio,video.revisar{width:100%;margin-top:10px;border-radius:12px}
-  #log{position:fixed;left:12px;right:12px;bottom:12px;max-width:656px;margin:auto;padding:12px 14px;border-radius:12px;background:#111;border:1px solid var(--line);display:none;z-index:9}
-  details summary{cursor:pointer;color:var(--ac);font-weight:600;margin-top:10px}
+  #log{position:fixed;left:12px;right:12px;bottom:76px;max-width:656px;margin:auto;padding:12px 14px;border-radius:12px;background:#111;border:1px solid var(--line);display:none;z-index:9}
 </style>
 </head>
 <body>
 <main>
   <h1>🎬 Estudio · 11 Records</h1>
-  <p class="sub">Graba aquí tus gestos y tu voz. Todo se guarda solo y la fábrica lo usa en los próximos videos.</p>
+  <p class="sub">Graba tus gestos y tu voz paso a paso. Lo que guardes queda guardado.</p>
 
   <section class="card" id="sinEnlace" hidden>
     <h2>🔒 Abre el estudio desde tu enlace personal</h2>
-    <p class="tip">Este estudio solo funciona con el enlace privado que te dio Claude. Ábrelo una vez desde ese enlace y este equipo lo recordará.</p>
+    <p class="tip">Este estudio solo guarda con tu enlace privado (el que termina en <b>#k=…</b>). Ábrelo una vez desde ese enlace y este navegador lo recordará. También puedes pegar aquí el enlace o la clave:</p>
+    <input type="text" id="claveIn" placeholder="Pega tu enlace personal o la clave">
+    <div class="fila"><button onclick="usarClave()">🔓 Usar esta clave</button></div>
   </section>
 
-  <section class="card">
-    <h2>Tu avance <span class="estado" id="eTotal">0 de 12</span></h2>
+  <section class="card avance">
+    <div class="linea">Tu avance <span class="estado" id="eTotal">0 de 12</span></div>
     <div class="progreso"><i id="barTotal"></i></div>
-    <p class="tip" id="txtTotal">Graba los 8 gestos y las 4 tomas de voz. Puedes hacerlo en partes: lo que guardes queda guardado.</p>
+    <p class="tip" id="txtTotal">Graba los 8 gestos y las 4 tomas de voz.</p>
+    <div class="puntos" id="puntos"></div>
   </section>
 
-  <!-- 1. GESTOS -->
-  <section class="card" id="c1">
+  <!-- PASO: reglas de gestos -->
+  <section class="card paso" id="p_intro">
     <h2><span class="num">1</span> Tus gestos <span class="estado" id="e1">0 de 8</span></h2>
-    <p class="tip">Son 8 clips cortos de <b>12 segundos</b>. <b>No hables</b> en ellos: la fábrica le pone la boca a tu cara según lo que diga la voz. Si hablas en el clip, la boca y la voz no coinciden.</p>
+    <p class="tip">Son 8 clips cortos de <b>12 segundos</b>, uno por página. <b>No hables</b> en ellos: la fábrica le pone la boca a tu cara según lo que diga la voz.</p>
     <ul class="reglas tip">
       <li><b>Boca cerrada y relajada</b> todo el clip (puedes sonreír sin abrirla).</li>
       <li><b>Celular fijo</b> (apoyado o en trípode) y en el mismo sitio para los 8 clips.</li>
@@ -90,14 +95,19 @@
       <li>Cara <b>dentro del círculo</b>, mirando a la cámara. <b>Manos nunca delante de la boca.</b></li>
       <li>Haz el gesto <b>suave y natural</b>, repítelo 2 o 3 veces en los 12 segundos.</li>
     </ul>
+    <p class="tip">Pulsa <b>Siguiente</b> para empezar con el primer gesto.</p>
+  </section>
 
+  <!-- PASO: un gesto (se reutiliza para los 8) -->
+  <section class="card paso" id="p_gesto" hidden>
+    <h2><span class="num" id="numG">1</span> <span id="tituloG">Gesto</span> <span class="estado" id="eG">Pendiente</span></h2>
     <div class="cam" id="cam">
       <video id="vista" class="espejo" playsinline muted autoplay></video>
       <svg class="guia" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
         <circle cx="150" cy="190" r="118" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="8 6"/>
         <ellipse cx="150" cy="175" rx="62" ry="80" fill="none" stroke="#ffffff88" stroke-width="1.5" stroke-dasharray="4 5"/>
       </svg>
-      <div class="cartel" id="cartel"><b>Elige un gesto abajo</b>Luego pulsa Grabar</div>
+      <div class="cartel" id="cartel"><b>Gesto</b></div>
       <div class="cuenta" id="cuenta">3</div>
       <div class="rec lat" id="rec">● GRABANDO 12</div>
       <div class="apagada" id="apagada"><div>📷<br>Pulsa <b>Encender cámara</b>.<br>Usa la cámara frontal.</div></div>
@@ -115,24 +125,27 @@
         <button class="sec" onclick="repetirGesto()">↺ Repetir</button>
       </div>
     </div>
-
-    <div class="gestos" id="listaG"></div>
   </section>
 
-  <!-- 2. VOZ -->
-  <section class="card" id="c2">
+  <!-- PASO: reglas de voz -->
+  <section class="card paso" id="p_vozintro" hidden>
     <h2><span class="num">2</span> Tu voz <span class="estado" id="e2">0 de 4</span></h2>
-    <p class="tip">Son 4 tomas cortas, una por cada tono. La fábrica usa la toma que corresponde a cada frase: noticia, emoción, pregunta o cierre.</p>
+    <p class="tip">Son 4 tomas cortas, una por página y una por cada tono. La fábrica usa la toma que corresponde a cada frase: noticia, emoción, pregunta o cierre.</p>
     <ul class="reglas tip">
       <li>Lugar <b>callado</b>: sin música, tele, ventilador ni eco.</li>
       <li>Celular a <b>un palmo</b> de la boca. Siempre el mismo celular.</li>
       <li>Lee <b>con tu tono de noticias</b>, claro y sin prisa. Si te equivocas, repite la toma.</li>
     </ul>
+    <p class="tip">Pulsa <b>Siguiente</b> para la primera toma.</p>
+  </section>
+
+  <!-- PASO: una toma de voz (cada toma es su propia página) -->
+  <section class="card paso" id="p_voz" hidden>
     <div id="tomas"></div>
   </section>
 
-  <!-- 3. Marca -->
-  <section class="card" id="c3">
+  <!-- PASO: marca -->
+  <section class="card paso" id="p_canal" hidden>
     <h2><span class="num">3</span> Tu canal <span class="estado" id="e3">Pendiente</span></h2>
     <p class="tip">Nombre que sale en cada video.</p>
     <input type="text" id="canal" placeholder="Ej. 11 Records">
@@ -143,11 +156,21 @@
     <div class="fila"><button onclick="subirMarca()">✅ Guardar canal</button></div>
   </section>
 
-  <section class="card">
-    <h2><span class="num">4</span> ¡Listo!</h2>
-    <p class="tip">Cuando el avance diga <b>12 de 12</b>, avísale a Claude para generar un video de prueba con tus gestos y tu voz nueva. Si algo no te gusta, vuelve a grabar solo ese gesto o esa toma.</p>
+  <!-- PASO: listo -->
+  <section class="card paso" id="p_listo" hidden>
+    <h2><span class="num">4</span> ¡Listo! <span class="estado" id="e4">0 de 12</span></h2>
+    <p class="tip" id="txtListo">Cuando el avance diga <b>12 de 12</b>, avísale a Claude para generar un video de prueba con tus gestos y tu voz nueva.</p>
+    <p class="tip">Si algo no te gusta, toca su cuadrito arriba y vuelve a grabar solo ese gesto o esa toma.</p>
   </section>
 </main>
+
+<nav class="nav">
+  <div class="in">
+    <button class="sec" id="bAnt" onclick="irA(paso - 1)">← Anterior</button>
+    <span class="cual" id="cual">Paso 1</span>
+    <button id="bSig" onclick="irA(paso + 1)">Siguiente →</button>
+  </div>
+</nav>
 <div id="log"></div>
 
 <script>
@@ -164,17 +187,33 @@ const GESTOS = [
   { id: "emocion",  e: "🔥", n: "Emoción",  s: "Golazo o récord",        c: "Emoción contenida: sonrisa grande, puño cerrado a la altura del pecho, cabeza que asiente." },
 ];
 const TOMAS = [
-  { id: "narracion", n: "📰 Noticia (tu tono normal)", min: 25, max: 35,
+  { id: "narracion", e: "📰", n: "Noticia (tu tono normal)", min: 25, max: 35,
     t: "Hola, bienvenidos a once récords. Hoy les traigo la noticia más comentada del fútbol mundial. El Real Madrid ganó tres a uno en el Santiago Bernabéu, con doblete de Mbappé y un gol de Vinícius. Mientras tanto, en México, el América sigue líder del torneo, y en Inglaterra Haaland volvió a marcar con el Manchester City. Son datos verificados, sin rodeos, y te los cuento en menos de un minuto." },
-  { id: "emocion", n: "🔥 Emoción y sorpresa", min: 10, max: 18,
+  { id: "emocion", e: "🔥", n: "Emoción y sorpresa", min: 10, max: 18,
     t: "¡Increíble! ¡Nadie lo esperaba! Un golazo de media cancha en el último minuto, y el estadio entero se vino abajo. ¡Esto es historia pura del fútbol!" },
-  { id: "pregunta", n: "🤔 Pregunta e intriga", min: 7, max: 14,
+  { id: "pregunta", e: "🤔", n: "Pregunta e intriga", min: 7, max: 14,
     t: "¿Y ahora qué va a pasar? ¿Será el mejor fichaje de la temporada? ¿Tú qué opinas? Te leo en los comentarios." },
-  { id: "cierre", n: "👋 Cierre", min: 7, max: 14,
+  { id: "cierre", e: "👋", n: "Cierre", min: 7, max: 14,
     t: "Y eso es todo por hoy. Si te gustó, sígueme para más noticias de fútbol todos los días. ¡Nos vemos mañana en once récords!" },
 ];
 
-let clave = "", hechos = { gesto: new Set(), voz: new Set() }, gestoSel = null, camStream = null, clipG = null, clipGExt = "webm";
+// Páginas del estudio, en orden
+const PASOS = [
+  { tipo: "intro", e: "📋", n: "Reglas de los gestos" },
+  ...GESTOS.map((g, i) => ({ tipo: "gesto", id: g.id, e: g.e, n: "Gesto " + (i + 1) + " de 8 · " + g.n })),
+  { tipo: "vozintro", e: "🎙️", n: "Reglas de la voz" },
+  ...TOMAS.map((t, i) => ({ tipo: "voz", id: t.id, e: t.e, n: "Voz " + (i + 1) + " de 4 · " + t.n })),
+  { tipo: "canal", e: "🏷️", n: "Tu canal" },
+  { tipo: "listo", e: "🏁", n: "¡Listo!" },
+];
+
+let clave = "", hechos = { gesto: new Set(), voz: new Set() }, marcaOk = false, gestoSel = null, camStream = null, clipG = null, clipGExt = "webm", paso = 0, habiaPaso = false;
+
+function leerClave(txt) {
+  txt = (txt || "").trim();
+  const m = txt.match(/[#?&]k=([^&#\s]+)/);
+  return m ? decodeURIComponent(m[1]) : txt;
+}
 const h = new URLSearchParams(location.hash.slice(1)).get("k");
 try { if (h) localStorage.setItem("fabrica_k", h); clave = h || localStorage.getItem("fabrica_k") || ""; } catch (e) { clave = h || ""; }
 if (h) history.replaceState(null, "", location.pathname);
@@ -182,8 +221,19 @@ if (h) history.replaceState(null, "", location.pathname);
 const $ = id => document.getElementById(id);
 const espera = ms => new Promise(r => setTimeout(r, ms));
 function aviso(t, ms = 3500) { const l = $("log"); l.textContent = t; l.style.display = "block"; clearTimeout(l._t); if (ms) l._t = setTimeout(() => l.style.display = "none", ms); }
-function sinClave() { if (!clave) { aviso("Abre el estudio desde tu enlace personal", 6000); return true; } return false; }
+function sinClave() {
+  if (!clave) { aviso("Abre el estudio desde tu enlace personal (o pega la clave arriba)", 7000); $("sinEnlace").hidden = false; window.scrollTo({ top: 0, behavior: "smooth" }); return true; }
+  return false;
+}
 function extDe(mime, def) { return /mp4/.test(mime) ? (def === "audio" ? "m4a" : "mp4") : /ogg/.test(mime) ? "ogg" : /quicktime/.test(mime) ? "mov" : "webm"; }
+
+function usarClave() {
+  const k = leerClave($("claveIn").value);
+  if (!k) return aviso("Pega tu enlace personal o la clave");
+  clave = k; try { localStorage.setItem("fabrica_k", k); } catch (e) {}
+  $("claveIn").value = "";
+  cargarEstado();
+}
 
 async function api(accion, form) {
   const r = await fetch(FN + "?k=" + encodeURIComponent(clave) + "&accion=" + accion, form ? { method: "POST", body: form } : {});
@@ -200,35 +250,76 @@ async function subirFirmado(tipo, nombre, blob, ext) {
   if (!r.ok) { const t = await r.text().catch(() => ""); throw new Error("No se pudo subir (" + r.status + ") " + t.slice(0, 120)); }
 }
 
+// ---------- páginas ----------
+function pasoHecho(p) {
+  if (p.tipo === "gesto") return hechos.gesto.has(p.id);
+  if (p.tipo === "voz") return hechos.voz.has(p.id);
+  if (p.tipo === "canal") return marcaOk;
+  if (p.tipo === "intro") return hechos.gesto.size > 0;
+  if (p.tipo === "vozintro") return hechos.voz.size > 0;
+  if (p.tipo === "listo") return hechos.gesto.size + hechos.voz.size === 12;
+  return false;
+}
+function pintarPuntos() {
+  $("puntos").innerHTML = PASOS.map((p, i) => {
+    const sep = (p.tipo === "vozintro" || p.tipo === "canal") ? '<span class="sep"></span>' : "";
+    return sep + `<button class="punto${pasoHecho(p) ? " hecho" : ""}${i === paso ? " aqui" : ""}" title="${p.n}" onclick="irA(${i})">${p.e}</button>`;
+  }).join("");
+}
+function irA(i) {
+  if (i < 0 || i >= PASOS.length) return;
+  if (recV && recV.state === "recording") pararToma();
+  paso = i;
+  try { localStorage.setItem("fabrica_paso", String(i)); } catch (e) {}
+  const p = PASOS[i];
+  document.querySelectorAll(".paso").forEach(s => s.hidden = true);
+  $("p_" + p.tipo).hidden = false;
+  if (p.tipo === "gesto") elegirGesto(p.id);
+  if (p.tipo === "voz") TOMAS.forEach(t => $("t_" + t.id).hidden = t.id !== p.id);
+  $("bAnt").disabled = i === 0;
+  $("bSig").disabled = i === PASOS.length - 1;
+  $("bSig").textContent = (p.tipo === "gesto" || p.tipo === "voz") && !pasoHecho(p) ? "Saltar →" : "Siguiente →";
+  $("cual").textContent = "Paso " + (i + 1) + " de " + PASOS.length;
+  pintarPuntos();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function siguientePendiente(desde) {
+  for (let i = desde + 1; i < PASOS.length; i++) {
+    const p = PASOS[i];
+    if ((p.tipo === "gesto" || p.tipo === "voz" || p.tipo === "canal") && !pasoHecho(p)) return i;
+  }
+  return PASOS.length - 1;
+}
+
 function pintarAvance() {
   const g = hechos.gesto.size, v = hechos.voz.size, tot = g + v;
   $("e1").textContent = g + " de 8"; $("e1").classList.toggle("ok", g === 8);
   $("e2").textContent = v + " de 4"; $("e2").classList.toggle("ok", v === 4);
   $("eTotal").textContent = tot + " de 12"; $("eTotal").classList.toggle("ok", tot === 12);
+  $("e4").textContent = tot + " de 12"; $("e4").classList.toggle("ok", tot === 12);
   $("barTotal").style.width = (tot / 12 * 100) + "%";
   $("txtTotal").innerHTML = tot === 12 ? "<b>¡Todo listo! ✓</b> Avísale a Claude para hacer el video de prueba."
-    : "Faltan " + (8 - g) + " gestos y " + (4 - v) + " tomas de voz. Lo que guardes queda guardado.";
-  document.querySelectorAll(".g").forEach(b => {
-    const ok = hechos.gesto.has(b.dataset.id);
-    b.classList.toggle("hecho", ok);
-    b.querySelector(".s").textContent = ok ? "Guardado ✓ (toca para repetir)" : GESTOS.find(x => x.id === b.dataset.id).s;
-  });
+    : "Faltan " + (8 - g) + " gestos y " + (4 - v) + " tomas de voz. Toca un cuadrito para ir directo.";
+  $("txtListo").innerHTML = tot === 12 ? "<b>¡Todo listo! ✓</b> Avísale a Claude para generar el video de prueba con tus gestos y tu voz nueva."
+    : "Te faltan " + (8 - g) + " gestos y " + (4 - v) + " tomas de voz. Los cuadritos verdes de arriba ya están guardados.";
+  if (gestoSel) { const ok = hechos.gesto.has(gestoSel.id); $("eG").textContent = ok ? "Guardado ✓" : "Pendiente"; $("eG").classList.toggle("ok", ok); }
   TOMAS.forEach(t => { const e = $("et_" + t.id); const ok = hechos.voz.has(t.id); e.textContent = ok ? "Guardada ✓" : "Pendiente"; e.classList.toggle("ok", ok); });
+  $("e3").textContent = marcaOk ? "Listo ✓" : "Pendiente"; $("e3").classList.toggle("ok", marcaOk);
+  pintarPuntos();
+  if (PASOS[paso]) $("bSig").textContent = (PASOS[paso].tipo === "gesto" || PASOS[paso].tipo === "voz") && !pasoHecho(PASOS[paso]) ? "Saltar →" : "Siguiente →";
 }
 
 // ---------- 1. GESTOS ----------
-function pintarGestos() {
-  $("listaG").innerHTML = GESTOS.map(g =>
-    `<button class="g" data-id="${g.id}" onclick="elegirGesto('${g.id}')"><span class="e">${g.e}</span><span class="n">${g.n}</span><span class="s">${g.s}</span></button>`).join("");
-}
-function elegirGesto(id, mover = true) {
-  gestoSel = GESTOS.find(g => g.id === id);
-  document.querySelectorAll(".g").forEach(b => b.classList.toggle("activo", b.dataset.id === id));
+function elegirGesto(id) {
+  const i = GESTOS.findIndex(g => g.id === id);
+  gestoSel = GESTOS[i];
+  $("numG").textContent = i + 1;
+  $("tituloG").textContent = gestoSel.e + " " + gestoSel.n + " · " + gestoSel.s;
   $("cartel").innerHTML = `<b>${gestoSel.e} ${gestoSel.n}</b>${gestoSel.c}`;
   $("bGrabG").disabled = !camStream;
   $("revG").hidden = true; clipG = null;
-  if (mover) $("cam").scrollIntoView({ behavior: "smooth", block: "start" });
-  if (mover && !camStream) aviso("Ahora pulsa Encender cámara");
+  const ok = hechos.gesto.has(id); $("eG").textContent = ok ? "Guardado ✓ (puedes repetirlo)" : "Pendiente"; $("eG").classList.toggle("ok", ok);
+  if (!camStream) aviso("Pulsa Encender cámara");
 }
 async function encenderCam() {
   try {
@@ -236,7 +327,6 @@ async function encenderCam() {
     $("vista").srcObject = camStream; $("apagada").style.display = "none";
     $("bCam").textContent = "📷 Cámara encendida"; $("bCam").disabled = true;
     $("bGrabG").disabled = !gestoSel;
-    if (!gestoSel) aviso("Elige un gesto en la lista de abajo");
   } catch (e) { aviso("No se pudo usar la cámara: " + e.message, 7000); }
 }
 async function grabarGesto() {
@@ -258,8 +348,7 @@ async function grabarGesto() {
   $("bGrabG").disabled = false;
 }
 function archivoGesto(inp) {
-  const f = inp.files[0]; inp.value = ""; if (!f) return;
-  if (!gestoSel) return aviso("Primero elige qué gesto es en la lista de abajo", 6000);
+  const f = inp.files[0]; inp.value = ""; if (!f || !gestoSel) return;
   mostrarClip(f, (f.name.split(".").pop() || "mp4").toLowerCase());
 }
 function mostrarClip(blob, ext) {
@@ -278,8 +367,7 @@ async function guardarGesto() {
     hechos.gesto.add(gestoSel.id); pintarAvance();
     aviso("«" + gestoSel.n + "» guardado ✓");
     $("revG").hidden = true; clipG = null;
-    const sig = GESTOS.find(g => !hechos.gesto.has(g.id));
-    if (sig) elegirGesto(sig.id); else { $("cartel").innerHTML = "<b>¡Los 8 gestos listos! ✓</b>Ahora graba tu voz abajo"; $("c2").scrollIntoView({ behavior: "smooth" }); }
+    irA(siguientePendiente(paso));
   } catch (e) { aviso("Error: " + e.message, 8000); }
   b.disabled = false;
 }
@@ -288,10 +376,10 @@ async function guardarGesto() {
 const tomaBlob = {}, tomaExt = {};
 let recV = null, recVid = null, t0V = 0, intV = null;
 function pintarTomas() {
-  $("tomas").innerHTML = TOMAS.map(t => `
-    <div class="toma" id="t_${t.id}">
-      <h3>${t.n} <span class="estado" id="et_${t.id}">Pendiente</span></h3>
-      <p class="tip">Meta: <b>${t.min} a ${t.max} segundos</b>.</p>
+  $("tomas").innerHTML = TOMAS.map((t, i) => `
+    <div class="toma" id="t_${t.id}" hidden>
+      <h2><span class="num">${i + 1}</span> ${t.e} ${t.n} <span class="estado" id="et_${t.id}">Pendiente</span></h2>
+      <p class="tip">Toma ${i + 1} de 4 · Meta: <b>${t.min} a ${t.max} segundos</b>.</p>
       <div class="guion">${t.t}</div>
       <div class="reloj" id="rl_${t.id}">0:00</div>
       <div class="barra"><i id="br_${t.id}"></i></div>
@@ -343,6 +431,7 @@ async function guardarToma(id) {
   try {
     await subirFirmado("voz", id, tomaBlob[id], tomaExt[id]);
     hechos.voz.add(id); pintarAvance(); b.hidden = true; aviso("Toma guardada ✓");
+    irA(siguientePendiente(paso));
   } catch (e) { aviso("Error: " + e.message, 8000); }
   b.disabled = false;
 }
@@ -355,33 +444,42 @@ async function subirMarca() {
     const f = new FormData(); f.append("tipo", "marca");
     f.append("datos", JSON.stringify({ nombre_canal: nombre, color_barra: $("cBarra").value, color_resaltado: $("cRes").value }));
     await api("subir", f);
-    $("e3").textContent = "Listo ✓"; $("e3").classList.add("ok"); aviso("Canal guardado ✓");
+    marcaOk = true; pintarAvance(); aviso("Canal guardado ✓");
+    irA(siguientePendiente(paso));
   } catch (e) { aviso("Error: " + e.message, 7000); }
 }
 
 // ---------- inicio ----------
-async function iniciar() {
-  pintarGestos(); pintarTomas(); pintarAvance();
+async function cargarEstado() {
   $("sinEnlace").hidden = !!clave;
   if (!clave) return;
   try {
     const e = await api("estado");
     const nombre = r => r.split("/").pop().replace(/\.[^.]+$/, "");
-    (e.gestos || []).forEach(r => hechos.gesto.add(nombre(r)));
+    (e.gestos || []).map(nombre).filter(n => GESTOS.some(g => g.id === n)).forEach(n => hechos.gesto.add(n));
     (e.voz || []).map(nombre).filter(n => TOMAS.some(t => t.id === n)).forEach(n => hechos.voz.add(n));
-    pintarAvance();
     if (e.marca) {
       $("canal").value = e.marca.nombre_canal || "";
       if (e.marca.color_barra) $("cBarra").value = e.marca.color_barra;
       if (e.marca.color_resaltado) $("cRes").value = e.marca.color_resaltado;
-      if (e.marca.nombre_canal) { $("e3").textContent = "Listo ✓"; $("e3").classList.add("ok"); }
+      marcaOk = !!e.marca.nombre_canal;
     }
-    const sig = GESTOS.find(g => !hechos.gesto.has(g.id));
-    if (sig) elegirGesto(sig.id, false);
+    $("sinEnlace").hidden = true;
+    pintarAvance();
+    // sin página recordada: ir a lo primero que falte
+    if (!habiaPaso && (hechos.gesto.size || hechos.voz.size)) irA(siguientePendiente(0));
+    else irA(paso);
   } catch (err) {
     aviso(err.message, 6000);
     if (/no valido/i.test(err.message)) { clave = ""; try { localStorage.removeItem("fabrica_k"); } catch (x) {} $("sinEnlace").hidden = false; }
   }
+}
+function iniciar() {
+  pintarTomas();
+  let guardado = 0; try { const v = localStorage.getItem("fabrica_paso"); habiaPaso = v !== null; guardado = parseInt(v || "0", 10) || 0; } catch (e) {}
+  irA(Math.min(Math.max(guardado, 0), PASOS.length - 1));
+  pintarAvance();
+  cargarEstado();
 }
 iniciar();
 </script>
