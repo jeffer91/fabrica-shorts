@@ -5,14 +5,64 @@
   "desarrollo": "Mira lo que pasó este viernes en Arabia Saudita. El Al Nassr recibió al Al Qadsiah, tercero de la tabla. Partido cerrado, sin goles, hasta el segundo tiempo. Entonces llegó un pase de João Félix, y Cristiano se elevó para el uno a cero. ¿Y sabes qué? Ese fue su gol número novecientos ochenta y ocho. Le faltan solo doce para llegar a mil. ¡Y su equipo sigue persiguiendo al Al Hilal, el líder!",
   "cierre": "¿Llegará Cristiano a los mil goles esta temporada? Comenta, y sígueme en 11 Records.",
   "imagenes": [
-    {"buscar": "Cristiano Ronaldo Al Nassr", "debe": ["Cristiano", "Ronaldo"], "wiki": "Cristiano Ronaldo"},
-    {"buscar": "Al-Awwal Park stadium Riyadh", "debe": ["Awwal"], "wiki": "Al-Awwal Park"},
-    {"buscar": "Al-Qadsiah FC football club", "debe": ["Qadsiah"], "wiki": "Al-Qadsiah FC"},
-    {"buscar": "Cristiano Ronaldo Al Nassr match 2025", "debe": ["Cristiano", "Ronaldo"]},
-    {"buscar": "João Félix Al Nassr", "debe": ["Joao", "Felix"], "wiki": "João Félix"},
-    {"buscar": "Cristiano Ronaldo header goal", "debe": ["Cristiano", "Ronaldo"]},
-    {"buscar": "Cristiano Ronaldo Portugal 2024", "debe": ["Cristiano", "Ronaldo"]},
-    {"buscar": "Al Hilal SFC team", "debe": ["Hilal"], "wiki": "Al Hilal SFC"}
+    {
+      "buscar": "Cristiano Ronaldo Al Nassr",
+      "debe": [
+        "Cristiano",
+        "Ronaldo"
+      ],
+      "wiki": "Cristiano Ronaldo"
+    },
+    {
+      "buscar": "Al-Awwal Park stadium Riyadh",
+      "debe": [
+        "Awwal"
+      ],
+      "wiki": "Al-Awwal Park"
+    },
+    {
+      "buscar": "Al-Qadsiah FC football club",
+      "debe": [
+        "Qadsiah"
+      ],
+      "wiki": "Al-Qadsiah FC"
+    },
+    {
+      "buscar": "Cristiano Ronaldo Al-Nassr 2024",
+      "debe": [
+        "Cristiano",
+        "Ronaldo",
+        "Nassr"
+      ]
+    },
+    {
+      "buscar": "João Félix Al Nassr",
+      "debe": [
+        "Joao",
+        "Felix"
+      ],
+      "wiki": "João Félix"
+    },
+    {
+      "buscar": "Cristiano Ronaldo 2018 World Cup",
+      "debe": [
+        "Cristiano",
+        "Ronaldo",
+        "2018"
+      ]
+    },
+    {
+      "buscar": "Cristiano Ronaldo Euro 2024 Portugal",
+      "debe": [
+        "Cristiano",
+        "Ronaldo",
+        "2024"
+      ]
+    },
+    {
+      "buscar": "",
+      "wiki": "Al Hilal SFC"
+    }
   ],
   "fuente": "https://es-us.noticias.yahoo.com/deportes/v%C3%ADdeo-cabezazo-cristiano-ronaldo-nassr-193436243.html"
 }
