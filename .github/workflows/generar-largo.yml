@@ -47,7 +47,8 @@ jobs:
           pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 
       - name: Cache de Wav2Lip
-        uses: actions/cache@v4
+        id: cachew2l
+        uses: actions/cache/restore@v4
         with:
           path: |
             wav2lip
@@ -139,3 +140,12 @@ jobs:
           git commit -m "Video largo generado" || echo "nada nuevo"
           git stash -u -q || true
           git pull --rebase -q && git push
+
+      - name: Guardar cache de Wav2Lip y analisis (aunque algo falle)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            wav2lip
+            wav2lip_cache
+          key: wav2lip-v2-${{ github.run_id }}

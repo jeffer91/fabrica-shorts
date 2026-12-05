@@ -842,14 +842,19 @@ def normalizar_clip(clip, cache):
     return dst, huella
 
 
-def cajas_de_clip(norm, huella, w2l, cache, tmp):
-    """Detecta la cara en cada cuadro del clip una sola vez (lo mas lento) y lo guarda en la cache."""
+def cajas_de_clip(norm, huella, w2l, cache, tmp, cajas_mp=None):
+    """Caja de la cara en cada cuadro del clip, guardada en la cache. Usa las de MediaPipe (segundos)
+    si el analisis las trae; si no, la deteccion de Wav2Lip (muy lenta en CPU)."""
     npy = cache / f"caras-{huella}.npy"
     n = contar_cuadros(norm)
     if npy.exists():
         cajas = np.load(npy)
         if len(cajas) >= n:
             return cajas[:n]
+    if cajas_mp and len(cajas_mp) >= n:
+        cajas = np.array(cajas_mp[:n], dtype=int)
+        np.save(npy, cajas)
+        return cajas
     silencio = tmp / f"sil-{huella}.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono",
                     "-t", f"{n / W2L_FPS + 1.0:.2f}", str(silencio)], check=True)
@@ -877,7 +882,7 @@ def contar_cuadros(video):
         return 0
 
 
-ANALISIS_VERSION = 1
+ANALISIS_VERSION = 2
 
 
 def analizar_clips(normas, cache, hoja=None):
@@ -974,16 +979,11 @@ def avatar_con_gestos(wav_path, voz16, tmp, w2l, palabras, dur):
     t0 = time.time()
     for g, clip in clips_orig.items():
         try:
-            norm, huella = normalizar_clip(clip, cache)
-            cajas[g] = cajas_de_clip(norm, huella, w2l, cache, tmp)
-            clips[g] = norm
-            normas[g] = (norm, huella)
+            normas[g] = normalizar_clip(clip, cache)
         except Exception as e:
-            print(f"Gesto '{g}' descartado:", repr(e)[:300])
-    if not clips:
-        return None
-    print(f"Gestos listos ({time.time() - t0:.0f} s):", ", ".join(clips))
-    rangos = {}
+            print(f"Gesto '{g}' ilegible:", repr(e)[:300])
+    # primero el analisis (boca, facciones y caja de la cara con MediaPipe), luego las cajas para Wav2Lip
+    rangos, analisis = {}, {}
     try:
         analisis = analizar_clips(normas, cache)
         rangos = {g: inf.get("tramos", []) for g, inf in analisis.items() if inf.get("tramos")}
@@ -991,6 +991,15 @@ def avatar_con_gestos(wav_path, voz16, tmp, w2l, palabras, dur):
             print(f"  {g}: {inf.get('estado')} - util {inf.get('util_s')} de {inf.get('total_s')} s")
     except Exception as e:
         print("Analisis de gestos no se pudo usar:", repr(e)[:300])
+    for g, (norm, huella) in normas.items():
+        try:
+            cajas[g] = cajas_de_clip(norm, huella, w2l, cache, tmp, (analisis.get(g) or {}).get("cajas"))
+            clips[g] = norm
+        except Exception as e:
+            print(f"Gesto '{g}' descartado:", repr(e)[:300])
+    if not clips:
+        return None
+    print(f"Gestos listos ({time.time() - t0:.0f} s):", ", ".join(clips))
     tramos = elegir_gestos(palabras, dur, clips)
     print("Gestos del video:", " | ".join(f"{g} {a:.1f}-{b:.1f}" for g, a, b in tramos))
     base = (tmp / "base_gestos.mp4").resolve()
@@ -1314,7 +1323,7 @@ def informe_gestos(carpeta):
     inf = analizar_clips(normas, cache, hoja=carpeta / "informe.jpg")
     if not inf:
         raise SystemExit("El analisis no devolvio resultados")
-    resumen = {g: {k: v for k, v in i.items() if k != "serie"} for g, i in inf.items()}
+    resumen = {g: {k: v for k, v in i.items() if k not in ("serie", "cajas")} for g, i in inf.items()}
     (carpeta / "informe.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
     print("Informe:", carpeta / "informe.json")
 

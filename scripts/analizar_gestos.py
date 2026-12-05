@@ -19,7 +19,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-VERSION = 1
+VERSION = 2
 FPS_ANALISIS = 25                 # se analiza el clip ya normalizado (25 fps, cuadrado)
 MIN_TRAMO = 1.2                   # segundos minimos de un tramo util
 MARGEN = 3                        # cuadros que se quitan alrededor de cada momento hablando
@@ -69,6 +69,10 @@ def medir(clip, landmarker):
         bs = {c.category_name: c.score for c in res.face_blendshapes[0]} if res.face_blendshapes else {}
         pitch, yaw, roll = angulos(res.facial_transformation_matrixes[0]) if res.facial_transformation_matrixes else (0, 0, 0)
         cx = float(np.mean([l.x for l in lm])); cy = float(np.mean([l.y for l in lm]))
+        hh, ww = fr.shape[:2]
+        xs = [l.x * ww for l in lm]; ys = [l.y * hh for l in lm]
+        alto_px = max(ys) - min(ys)       # como la deteccion de Wav2Lip: algo mas de frente y 15 px bajo el menton
+        caja = [max(0, int(min(xs))), max(0, int(min(ys) - 0.1 * alto_px)), min(ww, int(max(xs))), min(hh, int(max(ys)) + 15)]
         filas.append({
             "boca": float(np.linalg.norm(p(LABIO_SUP) - p(LABIO_INF)) / alto),          # apertura de labios
             "ancho_boca": float(np.linalg.norm(p(COMISURA_I) - p(COMISURA_D)) / alto),
@@ -79,7 +83,7 @@ def medir(clip, landmarker):
             "ojos_abiertos": 0.5 * (bs.get("eyeWideLeft", 0.0) + bs.get("eyeWideRight", 0.0)),
             "sonrisa": 0.5 * (bs.get("mouthSmileLeft", 0.0) + bs.get("mouthSmileRight", 0.0)),
             "parpadeo": 0.5 * (bs.get("eyeBlinkLeft", 0.0) + bs.get("eyeBlinkRight", 0.0)),
-            "pitch": pitch, "yaw": yaw, "roll": roll, "cx": cx, "cy": cy, "alto": float(alto),
+            "pitch": pitch, "yaw": yaw, "roll": roll, "cx": cx, "cy": cy, "alto": float(alto), "caja": caja,
         })
     cap.release()
     n = len(filas)
@@ -91,6 +95,14 @@ def medir(clip, landmarker):
             for c in claves:
                 m[c][i] = f[c]
     m["cara"] = np.array([f is not None for f in filas])
+    # caja de la cara por cuadro (x1, y1, x2, y2) para Wav2Lip; donde no hay cara, la del cuadro mas cercano
+    cajas = [f["caja"] if f else None for f in filas]
+    con = [i for i, c in enumerate(cajas) if c]
+    if con:
+        for i in range(n):
+            if cajas[i] is None:
+                cajas[i] = cajas[min(con, key=lambda j: abs(j - i))]
+    m["cajas"] = cajas if con else []
     return m, fps
 
 
@@ -196,6 +208,7 @@ def analizar(clip, gesto, landmarker):
         "estado": estado, "consejo": consejo,
         "tramos": lista, "respaldo": respaldo,
         "facciones": expr,
+        "cajas": m["cajas"],
         "mov_cabeza": {"asentir": round(float(np.nanstd(m["pitch"])), 2), "ladear": round(float(np.nanstd(m["roll"])), 2)},
         "serie": {  # para la hoja del informe (1 valor cada 2 cuadros)
             "boca": [round(float(x), 4) for x in (boca - base)[::2]],
