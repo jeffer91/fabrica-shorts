@@ -52,3 +52,11 @@ El workflow **Generar voz** crea tu voz clonada y deja `salidas/voz/<id>/complet
 ## Subir un video para Metricool
 Sube `publicar/<nombre>.mp4`: el workflow **Subir video para publicar** lo aloja en Supabase y deja el enlace
 público en `publicar/<nombre>.json`, listo para programarlo en Metricool.
+
+## Estudio (pagina/) y aprendizaje
+- El estudio (GitHub Pages) mira tu boca en vivo con MediaPipe: avisa si hablas en un gesto y mide los segundos útiles antes de guardar.
+- Cada gesto admite hasta 5 tomas (`gestos/<gesto>.mp4` y `gestos/<gesto>__<n>.mp4`). La fábrica analiza todas
+  (`scripts/analizar_gestos.py`), deja de lado las que hay que regrabar y alterna los mejores tramos.
+- "Habla a cámara" guarda en `habla/` 3 videos con tu voz y tu cara hablando: material para la fase de entrenamiento.
+- La función de Supabase del estudio está en `supabase/functions/estudio/index.ts` (copia de la desplegada).
+- Workflow **Analizar gestos**: deja `salidas/informe-gestos/informe.json` e `informe.jpg`.

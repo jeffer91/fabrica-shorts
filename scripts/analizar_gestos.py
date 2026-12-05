@@ -139,11 +139,12 @@ def puntaje_gesto(g, m, a, b):
     return round(max(0.0, min(1.5, v)) * (0.5 + 0.5 * frente), 3)
 
 
-def analizar(clip, gesto, landmarker):
+def analizar(clip, nombre, landmarker):
+    gesto = nombre.split("__")[0]          # "neutral__1733..." es una toma extra de "neutral"
     m, fps = medir(clip, landmarker)
     n = len(m["cara"])
     if n == 0:
-        return {"version": VERSION, "gesto": gesto, "total_s": 0, "util_s": 0, "tramos": [], "estado": "ilegible",
+        return {"version": VERSION, "gesto": nombre, "total_s": 0, "util_s": 0, "tramos": [], "estado": "ilegible",
                 "consejo": "No se pudo leer el video. Vuelve a grabar este gesto."}
     cara = m["cara"]
     boca = np.nan_to_num(m["boca"], nan=1.0)
@@ -201,7 +202,7 @@ def analizar(clip, gesto, landmarker):
         consejo += " Giras mucho la cabeza: mira más a la cámara."
     expr = {c: round(float(np.nanmean(m[c])), 3) for c in ("sonrisa", "cejas_arriba", "ceno", "ojos_abiertos", "cejas_asim")}
     return {
-        "version": VERSION, "gesto": gesto, "fps": fps, "cuadros": n,
+        "version": VERSION, "gesto": nombre, "fps": fps, "cuadros": n,
         "total_s": round(total_s, 2), "util_s": round(util_s, 2),
         "hablando_s": round(float(hablando.mean()) * total_s, 2),
         "sin_cara_s": round(float((~cara).mean()) * total_s, 2),

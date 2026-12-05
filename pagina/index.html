@@ -69,6 +69,18 @@
   .barra{height:8px;background:#0b1026;border-radius:99px;overflow:hidden;margin-top:6px}
   .barra i{display:block;height:100%;width:0;background:var(--ac)}
   audio,video.revisar{width:100%;margin-top:10px;border-radius:12px}
+  .chip{position:absolute;left:10px;bottom:12px;padding:7px 12px;border-radius:99px;font-weight:700;font-size:.92rem;background:#000b;color:#fff;max-width:calc(100% - 140px)}
+  .chip.ok{background:#15803de6}
+  .chip.mal{background:#dc2626ee}
+  .chip.aviso{background:#a16207ee}
+  .medidor{margin-top:10px;background:#0b1026;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .medidor .tl{display:flex;height:16px;border-radius:6px;overflow:hidden;margin-top:6px;background:#2a3366}
+  .medidor .tl i{flex:1;display:block}
+  .medidor b.ok{color:#86efac}.medidor b.med{color:#fde047}.medidor b.mal{color:#fca5a5}
+  .tomas-g{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tomag{display:flex;align-items:center;gap:6px;background:#0b1026;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 10px;font-size:.85rem}
+  .tomag button{padding:4px 8px;border-radius:8px;font-size:.8rem;background:#2a3366}
+  .prompter{background:#0b1026;border-left:4px solid var(--ac);border-radius:10px;padding:14px;font-size:1.15rem;line-height:1.65;max-height:34vh;overflow:auto}
   #log{position:fixed;left:12px;right:12px;bottom:76px;max-width:656px;margin:auto;padding:12px 14px;border-radius:12px;background:#111;border:1px solid var(--line);display:none;z-index:9}
 </style>
 </head>
@@ -104,6 +116,7 @@
       <li>Cara <b>dentro del óvalo</b>, ojos en la línea de <b>👀</b> y pecho hasta la línea verde. <b>Manos nunca delante de la boca.</b></li>
       <li>Haz el gesto <b>suave y natural</b>, repítelo 2 o 3 veces en los 12 segundos.</li>
     </ul>
+    <p class="tip">🤖 El estudio <b>mira tu boca en vivo</b>: si hablas sale un aviso rojo, y al terminar te dice cuántos segundos sirven. Puedes guardar <b>varias tomas</b> de cada gesto: la fábrica usa las mejores y las va alternando.</p>
     <p class="tip">Pulsa <b>Siguiente</b> para empezar con el primer gesto.</p>
   </section>
 
@@ -122,6 +135,7 @@
       </div>
       <div class="cuenta" id="cuenta">3</div>
       <div class="rec lat" id="rec">● GRABANDO 12</div>
+      <div class="chip" id="chipBoca" hidden>⏳ Cargando detector…</div>
       <div class="apagada" id="apagada"><div>📷<br>Pulsa <b>Encender cámara</b>.<br>Usa la cámara frontal.</div></div>
     </div>
     <div class="fila">
@@ -131,12 +145,15 @@
     </div>
     <div id="revG" hidden>
       <video id="verG" class="revisar" controls playsinline></video>
+      <div class="medidor" id="medG" hidden></div>
       <p class="tip">¿Se ve bien? Cara dentro del óvalo, se ve el pecho, boca cerrada, sin manos en la cara.</p>
       <div class="fila">
-        <button class="verde" id="bGuardarG" onclick="guardarGesto()">✅ Guardar este gesto</button>
+        <button class="verde" id="bGuardarG" onclick="guardarGesto('reemplazar')">✅ Guardar este gesto</button>
+        <button class="sec" id="bExtraG" onclick="guardarGesto('agregar')" hidden>➕ Guardar como toma extra</button>
         <button class="sec" onclick="repetirGesto()">↺ Repetir</button>
       </div>
     </div>
+    <div id="tomasG"></div>
   </section>
 
   <!-- PASO: reglas de voz -->
@@ -156,9 +173,50 @@
     <div id="tomas"></div>
   </section>
 
+  <!-- PASO: reglas de habla a camara -->
+  <section class="card paso" id="p_hablaintro" hidden>
+    <h2><span class="num">3</span> Habla a cámara <span class="estado" id="eH">0 de 3</span></h2>
+    <p class="tip">Aquí <b>sí hablas</b>: lees un texto mirando a la cámara, con video y sonido juntos. Con esto la fábrica empieza a juntar material para aprender <b>cómo se mueve tu boca y tu cara cuando hablas</b>, y tu voz con su ritmo natural.</p>
+    <ul class="reglas tip">
+      <li>Mismo lugar, misma luz y misma posición que en los gestos (ojos en la línea 👀).</li>
+      <li>Lugar <b>callado</b>, celular a la misma distancia de siempre.</li>
+      <li>Lee <b>como si se lo contaras a un amigo</b>: con tus gestos, tus pausas y tu tono. No hace falta que salga perfecto.</li>
+      <li>Si te trabas, sigue: es natural. Si te equivocas mucho, vuelve a grabar.</li>
+    </ul>
+    <p class="tip">Son 3 textos de casi un minuto. Es opcional, pero es lo que más ayuda para la fase de aprendizaje.</p>
+  </section>
+
+  <section class="card paso" id="p_habla" hidden>
+    <h2><span class="num" id="numH">1</span> <span id="tituloH">Habla a cámara</span> <span class="estado" id="estH">Pendiente</span></h2>
+    <div class="prompter" id="textoH"></div>
+    <div class="cam" id="camH" style="margin-top:10px">
+      <video id="vistaH" class="espejo" playsinline muted autoplay></video>
+      <div class="guia">
+        <div class="ovalo"></div>
+        <div class="linea ojos"><span>👀 ojos aquí</span></div>
+        <div class="linea pecho"><span>👕 pecho hasta aquí</span></div>
+      </div>
+      <div class="rec lat" id="recH">● 0:00</div>
+      <div class="chip" id="chipH" hidden></div>
+      <div class="apagada" id="apagadaH"><div>🎥🎙️<br>Pulsa <b>Encender cámara y micrófono</b>.</div></div>
+    </div>
+    <div class="fila">
+      <button class="sec" id="bCamH" onclick="encenderCamH()">🎥 Encender cámara y micrófono</button>
+      <button id="bGrabH" onclick="grabarH()" disabled>⏺ Grabar</button>
+      <button class="sec" id="bParH" onclick="pararH()" disabled>⏹ Parar</button>
+    </div>
+    <div id="revH" hidden>
+      <video id="verH" class="revisar" controls playsinline></video>
+      <div class="fila">
+        <button class="verde" id="bGuardarH" onclick="guardarH()">✅ Guardar</button>
+        <button class="sec" onclick="$('revH').hidden = true">↺ Repetir</button>
+      </div>
+    </div>
+  </section>
+
   <!-- PASO: marca -->
   <section class="card paso" id="p_canal" hidden>
-    <h2><span class="num">3</span> Tu canal <span class="estado" id="e3">Pendiente</span></h2>
+    <h2><span class="num">4</span> Tu canal <span class="estado" id="e3">Pendiente</span></h2>
     <p class="tip">Nombre que sale en cada video.</p>
     <input type="text" id="canal" placeholder="Ej. 11 Records">
     <div class="fila">
@@ -170,7 +228,7 @@
 
   <!-- PASO: listo -->
   <section class="card paso" id="p_listo" hidden>
-    <h2><span class="num">4</span> ¡Listo! <span class="estado" id="e4">0 de 12</span></h2>
+    <h2><span class="num">5</span> ¡Listo! <span class="estado" id="e4">0 de 12</span></h2>
     <p class="tip" id="txtListo">Cuando el avance diga <b>12 de 12</b>, avísale a Claude para generar un video de prueba con tus gestos y tu voz nueva.</p>
     <p class="tip">Si algo no te gusta, toca su cuadrito arriba y vuelve a grabar solo ese gesto o esa toma.</p>
   </section>
@@ -185,8 +243,95 @@
 </nav>
 <div id="log"></div>
 
+<script type="module">
+// Detector de cara en el navegador (MediaPipe): mira la boca en vivo y mide los segundos útiles de cada toma.
+import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+const R = window.Rostro;
+try {
+  const fs = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  R.lmk = await FaceLandmarker.createFromOptions(fs, {
+    baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task" },
+    runningMode: "VIDEO", numFaces: 1, outputFaceBlendshapes: true, outputFacialTransformationMatrixes: true,
+  });
+  R.listo = true;
+} catch (e) { R.error = String(e); console.warn("Detector no disponible:", e); }
+R.alListo();
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", () => { const v = document.getElementById("vista"); v.addEventListener("loadedmetadata", () => ajustarCuadro()); });
+// ---------- detector en vivo ----------
+// Mismas reglas que la fábrica (scripts/analizar_gestos.py): boca abierta o moviéndose = hablando.
+window.Rostro = {
+  listo: false, error: null, lmk: null, video: null, chip: null, modo: "gesto",
+  bocas: [], prev: null, vel: 0, ult: 0, grabando: false, muestras: [], t0: 0,
+  alListo() { if (this.video) this.vigilar(this.video, this.chip, this.modo); },
+  vigilar(video, chip, modo) {
+    this.video = video; this.chip = chip; this.modo = modo || "gesto";
+    if (chip) { chip.hidden = false; if (!this.listo) { chip.className = "chip"; chip.textContent = this.error ? "Detector no disponible: igual puedes grabar" : "⏳ Cargando detector…"; } }
+    if (!this.lmk || this._bucle) return;
+    this._bucle = true;
+    const paso = () => {
+      const v = this.video;
+      if (v && v.readyState >= 2 && v.videoWidth) {
+        const ahora = performance.now();
+        if (ahora - this.ult > 80) { this.ult = ahora; try { this.medir(v, ahora); } catch (e) {} }
+      }
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  },
+  medir(v, ahora) {
+    const r = this.lmk.detectForVideo(v, ahora);
+    let m = { t: ahora, cara: false, hablando: false, util: false };
+    if (r.faceLandmarks && r.faceLandmarks.length) {
+      const lm = r.faceLandmarks[0], d = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
+      const boca = d(13, 14) / (d(10, 152) || 1e-6);
+      const bs = {}; ((r.faceBlendshapes || [])[0]?.categories || []).forEach(c => bs[c.categoryName] = c.score);
+      const sonrisa = ((bs.mouthSmileLeft || 0) + (bs.mouthSmileRight || 0)) / 2, mand = bs.jawOpen || 0;
+      let yaw = 0; const mt = (r.facialTransformationMatrixes || [])[0];
+      if (mt && mt.data) { const a = mt.data; yaw = Math.atan2(-a[2], Math.hypot(a[0], a[1])) * 180 / Math.PI; }
+      this.bocas.push(boca); if (this.bocas.length > 400) this.bocas.shift();
+      const orden = [...this.bocas].sort((x, y) => x - y), base = orden[Math.floor(orden.length * 0.1)] || boca;
+      if (this.prev) { const dt = Math.max(0.03, (ahora - this.prev.t) / 1000); this.vel = 0.6 * this.vel + 0.4 * Math.abs(boca - this.prev.boca) / dt; }
+      this.prev = { t: ahora, boca };
+      const cx = lm.reduce((s, p) => s + p.x, 0) / lm.length, cy = lm.reduce((s, p) => s + p.y, 0) / lm.length;
+      const abierta = boca - base > 0.022 + 0.03 * sonrisa || mand > 0.14;
+      m = { t: ahora, cara: true, hablando: abierta || this.vel > 0.15, frente: Math.abs(yaw) < 28,
+            dentro: cx > 0.18 && cx < 0.82 && cy > 0.15 && cy < 0.85 };
+      m.util = !m.hablando && m.frente && m.dentro;
+    }
+    if (this.grabando) this.muestras.push(m);
+    this.pintar(m);
+  },
+  pintar(m) {
+    const c = this.chip; if (!c) return;
+    c.hidden = false;
+    if (!m.cara) { c.className = "chip aviso"; c.textContent = "🙈 No veo tu cara"; return; }
+    if (!m.dentro) { c.className = "chip aviso"; c.textContent = "↔️ Ponte dentro del óvalo"; return; }
+    if (!m.frente) { c.className = "chip aviso"; c.textContent = "👀 Mira a la cámara"; return; }
+    if (this.modo === "habla") { c.className = "chip ok"; c.textContent = "✅ Te veo bien: habla natural"; return; }
+    c.className = m.hablando ? "chip mal" : "chip ok";
+    c.textContent = m.hablando ? "🔇 Estás hablando: boca cerrada" : "🤐 Boca tranquila";
+  },
+  empezar() { this.muestras = []; this.grabando = true; },
+  terminar(totalSeg) {
+    this.grabando = false;
+    const ms = this.muestras; if (!this.listo || ms.length < 10) return null;
+    // tramos útiles de al menos 0.6 s (como la fábrica cuando hay pausas cortas)
+    let util = 0, ini = null;
+    for (let i = 0; i <= ms.length; i++) {
+      const ok = i < ms.length && ms[i].util;
+      if (ok && ini === null) ini = i;
+      if (!ok && ini !== null) { const dur = (ms[i - 1].t - ms[ini].t) / 1000; if (dur >= 0.6) util += dur; ini = null; }
+    }
+    const escala = totalSeg / Math.max(0.1, (ms[ms.length - 1].t - ms[0].t) / 1000);
+    util = Math.min(totalSeg, util * escala);
+    const n = 48, serie = [];
+    for (let k = 0; k < n; k++) { const tr = ms.slice(Math.floor(k * ms.length / n), Math.floor((k + 1) * ms.length / n)); serie.push(tr.length ? tr.filter(x => x.util).length / tr.length : 0); }
+    return { util: Math.round(util * 10) / 10, total: totalSeg, serie };
+  },
+};
+
 const FN = "https://omqmynobelpqzbzipxjz.supabase.co/functions/v1/estudio";
 const SEG_GESTO = 12;
 const GESTOS = [
@@ -210,17 +355,26 @@ const TOMAS = [
     t: "Y eso es todo por hoy. Si te gustó, sígueme para más noticias de fútbol todos los días. ¡Nos vemos mañana en once récords!" },
 ];
 
+const HABLA = [
+  { id: "habla1", n: "Noticia", t: "Hola, ¿cómo están? Bienvenidos a once récords. Hoy les cuento algo que pasó este fin de semana y que nadie esperaba. El equipo que iba último en la tabla le ganó al líder, de visitante, con un gol en el último minuto. El estadio se quedó en silencio. El entrenador dijo después que sus jugadores nunca dejaron de creer, y que este triunfo es para la gente que los acompaña siempre. Ojo, porque con este resultado la pelea por el título se pone mucho más interesante. Faltan cinco fechas, y ahora hay tres equipos separados por apenas dos puntos." },
+  { id: "habla2", n: "Historia con emoción", t: "Les quiero contar una historia que me encanta. Un chico que jugaba en la calle, con una pelota hecha de medias, terminó jugando un Mundial. ¿Se imaginan? Sus papás vendían comida en la esquina del barrio, y él ayudaba antes de ir a entrenar. Muchos le dijeron que era muy bajito, que no iba a llegar. Y miren dónde está ahora. ¡Es una locura! Cada vez que hace un gol, se toca el pecho y mira al cielo, por su abuela, que fue la primera en llevarlo a una cancha. Por eso el fútbol es tan grande: porque detrás de cada camiseta hay una vida." },
+  { id: "habla3", n: "Opinión y preguntas", t: "Bueno, ahora quiero saber qué piensan ustedes. ¿Quién es el mejor delantero del mundo en este momento? Para mí la respuesta no es tan fácil. Uno hace muchos goles, pero casi siempre de penal. Otro juega para el equipo, asiste, presiona, pero no aparece tanto en las estadísticas. Y hay un tercero que es joven, rapidísimo, y que todavía puede mejorar muchísimo. Yo tengo mi favorito, pero no se los voy a decir todavía. Déjenme en los comentarios su respuesta, con argumentos, y en el próximo video les digo quién ganó. ¡Nos vemos!" },
+];
+
 // Páginas del estudio, en orden
 const PASOS = [
   { tipo: "intro", e: "📋", n: "Reglas de los gestos" },
   ...GESTOS.map((g, i) => ({ tipo: "gesto", id: g.id, e: g.e, n: "Gesto " + (i + 1) + " de 8 · " + g.n })),
   { tipo: "vozintro", e: "🎙️", n: "Reglas de la voz" },
   ...TOMAS.map((t, i) => ({ tipo: "voz", id: t.id, e: t.e, n: "Voz " + (i + 1) + " de 4 · " + t.n })),
+  { tipo: "hablaintro", e: "🗣️", n: "Reglas de habla a cámara" },
+  ...HABLA.map((h, i) => ({ tipo: "habla", id: h.id, e: "🎬", n: "Habla " + (i + 1) + " de 3 · " + h.n })),
   { tipo: "canal", e: "🏷️", n: "Tu canal" },
   { tipo: "listo", e: "🏁", n: "¡Listo!" },
 ];
 
-let clave = "", hechos = { gesto: new Set(), voz: new Set() }, marcaOk = false, gestoSel = null, camStream = null, clipG = null, clipGExt = "webm", paso = 0, habiaPaso = false;
+let tomasG = {}, maxTomas = 5;
+let clave = "", hechos = { gesto: new Set(), voz: new Set(), habla: new Set() }, marcaOk = false, gestoSel = null, camStream = null, clipG = null, clipGExt = "webm", paso = 0, habiaPaso = false;
 
 function leerClave(txt) {
   txt = (txt || "").trim();
@@ -255,9 +409,10 @@ async function api(accion, form) {
   return j;
 }
 // Sube directo a Storage con una URL firmada (archivos grandes de video sin pasar por la funcion)
-async function subirFirmado(tipo, nombre, blob, ext) {
+async function subirFirmado(tipo, nombre, blob, ext, modo) {
   if (blob.size > 50 * 1024 * 1024) throw new Error("El archivo pesa más de 50 MB. Grábalo aquí mismo o usa un clip más corto.");
   const f = new FormData(); f.append("tipo", tipo); f.append("nombre", nombre); f.append("ext", ext);
+  if (modo) f.append("modo", modo);
   const { url } = await api("firmar", f);
   const r = await fetch(url, { method: "PUT", body: blob, headers: { "Content-Type": blob.type || "application/octet-stream", "x-upsert": "true" } });
   if (!r.ok) { const t = await r.text().catch(() => ""); throw new Error("No se pudo subir (" + r.status + ") " + t.slice(0, 120)); }
@@ -270,12 +425,14 @@ function pasoHecho(p) {
   if (p.tipo === "canal") return marcaOk;
   if (p.tipo === "intro") return hechos.gesto.size > 0;
   if (p.tipo === "vozintro") return hechos.voz.size > 0;
+  if (p.tipo === "habla") return hechos.habla.has(p.id);
+  if (p.tipo === "hablaintro") return hechos.habla.size > 0;
   if (p.tipo === "listo") return hechos.gesto.size + hechos.voz.size === 12;
   return false;
 }
 function pintarPuntos() {
   $("puntos").innerHTML = PASOS.map((p, i) => {
-    const sep = (p.tipo === "vozintro" || p.tipo === "canal") ? '<span class="sep"></span>' : "";
+    const sep = (p.tipo === "vozintro" || p.tipo === "hablaintro" || p.tipo === "canal") ? '<span class="sep"></span>' : "";
     return sep + `<button class="punto${pasoHecho(p) ? " hecho" : ""}${i === paso ? " aqui" : ""}" title="${p.n}" onclick="irA(${i})">${p.e}</button>`;
   }).join("");
 }
@@ -289,9 +446,12 @@ function irA(i) {
   $("p_" + p.tipo).hidden = false;
   if (p.tipo === "gesto") elegirGesto(p.id);
   if (p.tipo === "voz") TOMAS.forEach(t => $("t_" + t.id).hidden = t.id !== p.id);
+  if (p.tipo === "habla") elegirHabla(p.id);
+  if (p.tipo === "gesto" && camStream) Rostro.vigilar($("vista"), $("chipBoca"), "gesto");
+  if (recH && recH.state === "recording" && p.tipo !== "habla") pararH();
   $("bAnt").disabled = i === 0;
   $("bSig").disabled = i === PASOS.length - 1;
-  $("bSig").textContent = (p.tipo === "gesto" || p.tipo === "voz") && !pasoHecho(p) ? "Saltar →" : "Siguiente →";
+  $("bSig").textContent = (p.tipo === "gesto" || p.tipo === "voz" || p.tipo === "habla") && !pasoHecho(p) ? "Saltar →" : "Siguiente →";
   $("cual").textContent = "Paso " + (i + 1) + " de " + PASOS.length;
   pintarPuntos();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -299,7 +459,7 @@ function irA(i) {
 function siguientePendiente(desde) {
   for (let i = desde + 1; i < PASOS.length; i++) {
     const p = PASOS[i];
-    if ((p.tipo === "gesto" || p.tipo === "voz" || p.tipo === "canal") && !pasoHecho(p)) return i;
+    if ((p.tipo === "gesto" || p.tipo === "voz" || p.tipo === "habla" || p.tipo === "canal") && !pasoHecho(p)) return i;
   }
   return PASOS.length - 1;
 }
@@ -311,15 +471,17 @@ function pintarAvance() {
   $("eTotal").textContent = tot + " de 12"; $("eTotal").classList.toggle("ok", tot === 12);
   $("e4").textContent = tot + " de 12"; $("e4").classList.toggle("ok", tot === 12);
   $("barTotal").style.width = (tot / 12 * 100) + "%";
-  $("txtTotal").innerHTML = tot === 12 ? "<b>¡Todo listo! ✓</b> Avísale a Claude para hacer el video de prueba."
-    : "Faltan " + (8 - g) + " gestos y " + (4 - v) + " tomas de voz. Toca un cuadrito para ir directo.";
+  const hh = hechos.habla.size;
+  $("eH").textContent = hh + " de 3"; $("eH").classList.toggle("ok", hh === 3);
+  $("txtTotal").innerHTML = (tot === 12 ? "<b>Gestos y voz completos ✓</b>"
+    : "Faltan " + (8 - g) + " gestos y " + (4 - v) + " tomas de voz.") + " Habla a cámara: <b>" + hh + " de 3</b>. Toca un cuadrito para ir directo.";
   $("txtListo").innerHTML = tot === 12 ? "<b>¡Todo listo! ✓</b> Avísale a Claude para generar el video de prueba con tus gestos y tu voz nueva."
     : "Te faltan " + (8 - g) + " gestos y " + (4 - v) + " tomas de voz. Los cuadritos verdes de arriba ya están guardados.";
   if (gestoSel) { const ok = hechos.gesto.has(gestoSel.id); $("eG").textContent = ok ? "Guardado ✓" : "Pendiente"; $("eG").classList.toggle("ok", ok); }
   TOMAS.forEach(t => { const e = $("et_" + t.id); const ok = hechos.voz.has(t.id); e.textContent = ok ? "Guardada ✓" : "Pendiente"; e.classList.toggle("ok", ok); });
   $("e3").textContent = marcaOk ? "Listo ✓" : "Pendiente"; $("e3").classList.toggle("ok", marcaOk);
   pintarPuntos();
-  if (PASOS[paso]) $("bSig").textContent = (PASOS[paso].tipo === "gesto" || PASOS[paso].tipo === "voz") && !pasoHecho(PASOS[paso]) ? "Saltar →" : "Siguiente →";
+  if (PASOS[paso]) $("bSig").textContent = (PASOS[paso].tipo === "gesto" || PASOS[paso].tipo === "voz" || PASOS[paso].tipo === "habla") && !pasoHecho(PASOS[paso]) ? "Saltar →" : "Siguiente →";
 }
 
 // ---------- 1. GESTOS ----------
@@ -333,6 +495,22 @@ function elegirGesto(id) {
   $("revG").hidden = true; clipG = null;
   const ok = hechos.gesto.has(id); $("eG").textContent = ok ? "Guardado ✓ (puedes repetirlo)" : "Pendiente"; $("eG").classList.toggle("ok", ok);
   if (!camStream) aviso("Pulsa Encender cámara");
+  pintarTomasG();
+}
+function pintarTomasG() {
+  if (!gestoSel) return;
+  const ts = tomasG[gestoSel.id] || [];
+  $("bExtraG").hidden = ts.length === 0 || ts.length >= maxTomas;
+  $("bGuardarG").textContent = ts.length ? "♻️ Guardar y reemplazar todas" : "✅ Guardar «" + gestoSel.n + "»";
+  $("tomasG").innerHTML = ts.length ? `<p class="tip">Tomas guardadas de <b>${gestoSel.n}</b> (${ts.length} de ${maxTomas}). La fábrica usa las mejores:</p>
+    <div class="tomas-g">${ts.map((r, i) => `<span class="tomag">Toma ${i + 1} ✓ <button onclick="borrarToma('${r}')" title="Borrar">🗑</button></span>`).join("")}</div>` : "";
+}
+async function borrarToma(ruta) {
+  if (sinClave()) return;
+  try {
+    const f = new FormData(); f.append("ruta", ruta);
+    await api("borrar", f); aviso("Toma borrada"); await cargarEstado(true);
+  } catch (e) { aviso("Error: " + e.message, 7000); }
 }
 async function encenderCam() {
   try {
@@ -341,6 +519,7 @@ async function encenderCam() {
     ajustarCuadro();
     $("bCam").textContent = "📷 Cámara encendida"; $("bCam").disabled = true;
     $("bGrabG").disabled = !gestoSel;
+    Rostro.vigilar($("vista"), $("chipBoca"), "gesto");
   } catch (e) { aviso("No se pudo usar la cámara: " + e.message, 7000); }
 }
 // El cuadro toma la forma real de la cámara; las bandas oscuras marcan lo que queda fuera del short 9:16
@@ -362,37 +541,49 @@ async function grabarGesto() {
   const rec = new MediaRecorder(camStream, { ...(tipo ? { mimeType: tipo } : {}), videoBitsPerSecond: 3500000 });
   const partes = []; rec.ondataavailable = e => e.data.size && partes.push(e.data);
   const fin = new Promise(r => rec.onstop = r);
-  rec.start(250);
+  rec.start(250); Rostro.empezar();
   const r = $("rec"); r.style.display = "block";
   for (let s = SEG_GESTO; s > 0; s--) { r.textContent = "● GRABANDO " + s; await espera(1000); }
   rec.stop(); await fin; r.style.display = "none";
+  const med = Rostro.terminar(SEG_GESTO);
   const mt = rec.mimeType || tipo || "video/webm";
-  mostrarClip(new Blob(partes, { type: mt }), extDe(mt, "video"));
+  mostrarClip(new Blob(partes, { type: mt }), extDe(mt, "video"), med);
   $("bGrabG").disabled = false;
 }
 function archivoGesto(inp) {
   const f = inp.files[0]; inp.value = ""; if (!f || !gestoSel) return;
   mostrarClip(f, (f.name.split(".").pop() || "mp4").toLowerCase());
 }
-function mostrarClip(blob, ext) {
+function pintarMedidor(med) {
+  const el = $("medG");
+  if (!med) { el.hidden = false; el.innerHTML = '<span class="tip">Este clip lo revisa la fábrica al hacer el video.</span>'; return; }
+  const [cl, txt] = med.util >= 4 ? ["ok", "✅ Bien"] : med.util >= 1.8 ? ["med", "⚠️ Poco: se usa, pero mejor repetir sin hablar"] : ["mal", "❌ Hablaste casi todo: repítelo con la boca cerrada"];
+  el.hidden = false;
+  el.innerHTML = `Segundos útiles (boca tranquila): <b class="${cl}">${med.util} de ${med.total} s</b> · <b class="${cl}">${txt}</b>
+    <div class="tl">${med.serie.map(x => `<i style="background:${x > 0.6 ? "#22c55e" : x > 0.3 ? "#facc15" : "#ef4444"}"></i>`).join("")}</div>
+    <span class="tip">verde = sirve · rojo = hablando o fuera de cuadro</span>`;
+}
+function mostrarClip(blob, ext, med) {
   clipG = blob; clipGExt = ext;
   const v = $("verG"); v.src = URL.createObjectURL(blob); $("revG").hidden = false;
-  $("bGuardarG").textContent = "✅ Guardar «" + gestoSel.n + "»";
+  pintarMedidor(med); pintarTomasG();
   v.scrollIntoView({ behavior: "smooth", block: "center" });
   aviso("Revísalo. Si está bien, toca Guardar");
 }
 function repetirGesto() { $("revG").hidden = true; clipG = null; $("cam").scrollIntoView({ behavior: "smooth", block: "start" }); }
-async function guardarGesto() {
+async function guardarGesto(modo) {
   if (sinClave() || !clipG || !gestoSel) return;
-  const b = $("bGuardarG"); b.disabled = true; aviso("Subiendo «" + gestoSel.n + "»…", 0);
+  const b = $("bGuardarG"), bx = $("bExtraG"); b.disabled = bx.disabled = true;
+  aviso("Subiendo «" + gestoSel.n + "»…", 0);
   try {
-    await subirFirmado("gesto", gestoSel.id, clipG, clipGExt);
-    hechos.gesto.add(gestoSel.id); pintarAvance();
-    aviso("«" + gestoSel.n + "» guardado ✓");
+    await subirFirmado("gesto", gestoSel.id, clipG, clipGExt, modo);
+    hechos.gesto.add(gestoSel.id);
+    aviso("«" + gestoSel.n + "» guardado ✓" + (modo === "agregar" ? " (toma extra)" : ""));
     $("revG").hidden = true; clipG = null;
-    irA(siguientePendiente(paso));
+    await cargarEstado(true);
+    if (modo !== "agregar") irA(siguientePendiente(paso));
   } catch (e) { aviso("Error: " + e.message, 8000); }
-  b.disabled = false;
+  b.disabled = bx.disabled = false;
 }
 
 // ---------- 2. VOZ ----------
@@ -459,7 +650,66 @@ async function guardarToma(id) {
   b.disabled = false;
 }
 
-// ---------- 3. MARCA ----------
+// ---------- 3. HABLA A CÁMARA ----------
+let camH = null, recH = null, hablaSel = null, clipH = null, clipHExt = "webm", intH = null, t0H = 0;
+const MAX_HABLA = 90;
+function elegirHabla(id) {
+  const i = HABLA.findIndex(h => h.id === id); hablaSel = HABLA[i];
+  $("numH").textContent = i + 1; $("tituloH").textContent = "🎬 " + hablaSel.n;
+  $("textoH").textContent = hablaSel.t;
+  const ok = hechos.habla.has(id); $("estH").textContent = ok ? "Guardado ✓ (puedes repetirlo)" : "Pendiente"; $("estH").classList.toggle("ok", ok);
+  $("revH").hidden = true; clipH = null;
+  if (camH) Rostro.vigilar($("vistaH"), $("chipH"), "habla");
+}
+async function encenderCamH() {
+  try {
+    camH = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 }, frameRate: { ideal: 30 } },
+      audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    const v = $("vistaH"); v.srcObject = camH; $("apagadaH").style.display = "none";
+    v.addEventListener("loadedmetadata", () => { const c = $("camH"); c.style.aspectRatio = v.videoWidth + " / " + v.videoHeight; c.style.maxWidth = "calc(50vh * " + (v.videoWidth / v.videoHeight).toFixed(3) + ")"; }, { once: true });
+    $("bCamH").textContent = "🎥 Encendida"; $("bCamH").disabled = true; $("bGrabH").disabled = false;
+    Rostro.vigilar(v, $("chipH"), "habla");
+  } catch (e) { aviso("No se pudo usar la cámara o el micrófono: " + e.message, 7000); }
+}
+function grabarH() {
+  if (!camH) return;
+  const tipo = ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+  recH = new MediaRecorder(camH, { ...(tipo ? { mimeType: tipo } : {}), videoBitsPerSecond: 2500000, audioBitsPerSecond: 128000 });
+  const partes = []; recH.ondataavailable = e => e.data.size && partes.push(e.data);
+  recH.onstop = () => {
+    clearInterval(intH); $("recH").style.display = "none";
+    const mt = recH.mimeType || tipo || "video/webm";
+    clipH = new Blob(partes, { type: mt }); clipHExt = extDe(mt, "video");
+    $("verH").src = URL.createObjectURL(clipH); $("revH").hidden = false;
+    $("bGrabH").disabled = false; $("bParH").disabled = true;
+    $("verH").scrollIntoView({ behavior: "smooth", block: "center" });
+    aviso("Revísalo. Si se ve y se escucha bien, toca Guardar");
+  };
+  recH.start(500); t0H = Date.now();
+  $("bGrabH").disabled = true; $("bParH").disabled = false; $("revH").hidden = true;
+  const r = $("recH"); r.style.display = "block";
+  intH = setInterval(() => {
+    const s = Math.floor((Date.now() - t0H) / 1000);
+    r.textContent = "● " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    if (s >= MAX_HABLA) pararH();
+  }, 250);
+  $("textoH").scrollTop = 0;
+}
+function pararH() { if (recH && recH.state === "recording") recH.stop(); }
+async function guardarH() {
+  if (sinClave() || !clipH || !hablaSel) return;
+  const b = $("bGuardarH"); b.disabled = true; aviso("Subiendo tu video hablando…", 0);
+  try {
+    await subirFirmado("habla", hablaSel.id, clipH, clipHExt);
+    hechos.habla.add(hablaSel.id); pintarAvance(); aviso("Guardado ✓");
+    $("revH").hidden = true; clipH = null;
+    irA(siguientePendiente(paso));
+  } catch (e) { aviso("Error: " + e.message, 8000); }
+  b.disabled = false;
+}
+
+// ---------- 4. MARCA ----------
 async function subirMarca() {
   if (sinClave()) return;
   const nombre = $("canal").value.trim(); if (!nombre) return aviso("Escribe el nombre del canal");
@@ -473,13 +723,18 @@ async function subirMarca() {
 }
 
 // ---------- inicio ----------
-async function cargarEstado() {
+async function cargarEstado(refrescar) {
   $("sinEnlace").hidden = !!clave;
   if (!clave) return;
   try {
     const e = await api("estado");
     const nombre = r => r.split("/").pop().replace(/\.[^.]+$/, "");
-    (e.gestos || []).map(nombre).filter(n => GESTOS.some(g => g.id === n)).forEach(n => hechos.gesto.add(n));
+    maxTomas = e.max_tomas || 5;
+    tomasG = {}; hechos.gesto = new Set(); hechos.habla = new Set();
+    (e.gestos || []).forEach(r => { const g = nombre(r).split("__")[0]; if (GESTOS.some(x => x.id === g)) { (tomasG[g] = tomasG[g] || []).push(r); hechos.gesto.add(g); } });
+    // la toma principal primero
+    Object.values(tomasG).forEach(l => l.sort((a, b) => (nombre(a).includes("__") ? 1 : 0) - (nombre(b).includes("__") ? 1 : 0) || a.localeCompare(b)));
+    (e.habla || []).map(nombre).filter(n => HABLA.some(h => h.id === n)).forEach(n => hechos.habla.add(n));
     (e.voz || []).map(nombre).filter(n => TOMAS.some(t => t.id === n)).forEach(n => hechos.voz.add(n));
     if (e.marca) {
       $("canal").value = e.marca.nombre_canal || "";
@@ -488,7 +743,8 @@ async function cargarEstado() {
       marcaOk = !!e.marca.nombre_canal;
     }
     $("sinEnlace").hidden = true;
-    pintarAvance();
+    pintarAvance(); pintarTomasG();
+    if (refrescar) return;
     // sin página recordada: ir a lo primero que falte
     if (!habiaPaso && (hechos.gesto.size || hechos.voz.size)) irA(siguientePendiente(0));
     else irA(paso);

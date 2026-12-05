@@ -759,11 +759,27 @@ W2L_LADO = 480
 
 
 def clips_gestos():
-    """Tus clips de gestos del estudio (gestos/<nombre>.webm|mp4...), sin hablar."""
+    """Tus clips de gestos del estudio: gestos/<gesto>.mp4 y las tomas extra gestos/<gesto>__<n>.mp4.
+    Devuelve {toma: ruta}; el gesto de cada toma es toma.split("__")[0]."""
     d = RAIZ / "gestos"
     if not d.is_dir():
         return {}
-    return {p.stem: p for p in sorted(d.iterdir()) if p.suffix.lower() in VID_EXT and p.stem in GESTOS}
+    return {p.stem: p for p in sorted(d.iterdir()) if p.suffix.lower() in VID_EXT and p.stem.split("__")[0] in GESTOS}
+
+
+def agrupar_tomas(tomas_ids, analisis):
+    """{gesto: [tomas]} con las mejores primero (mas segundos utiles). Si un gesto tiene alguna toma
+    buena, las que hay que regrabar no se usan."""
+    grupos = {}
+    for t in tomas_ids:
+        grupos.setdefault(t.split("__")[0], []).append(t)
+    for g, ts in grupos.items():
+        ts.sort(key=lambda t: -float((analisis.get(t) or {}).get("util_s", 0) or 0))
+        buenas = [t for t in ts if (analisis.get(t) or {}).get("estado") not in ("regrabar", "ilegible")]
+        if buenas and len(buenas) < len(ts):
+            print(f"  {g}: se dejan de lado {len(ts) - len(buenas)} toma(s) con poca boca tranquila")
+            grupos[g] = buenas
+    return grupos
 
 
 def elegir_gestos(palabras, dur, disponibles):
@@ -925,41 +941,50 @@ def analizar_clips(normas, cache, hoja=None):
     return informe
 
 
-def armar_base_gestos(tramos, clips, cajas, salida, rangos=None):
+def armar_base_gestos(tramos, clips, cajas, salida, rangos=None, tomas=None):
     """Une los gestos en un solo video (25 fps) del largo de la voz. Si hay analisis, cada tramo usa
     solo las partes del clip con la boca tranquila (rangos[gesto] = [[ini, fin], ...] en cuadros),
     alternando entre ellas para no repetir siempre lo mismo; si dura mas, va y vuelve (sin saltos).
     Devuelve las cajas de la cara de cada cuadro, ya suavizadas, para que Wav2Lip no tenga que buscarla otra vez."""
     rangos = rangos or {}
+    tomas = tomas or {g: [g] for g in clips}
     uso = {}
+    lectura = {}
     import cv2
     out = cv2.VideoWriter(str(salida), cv2.VideoWriter_fourcc(*"mp4v"), W2L_FPS, (W2L_LADO, W2L_LADO))
     todas = []
     for g, a, b in tramos:
         n = max(1, round(b * W2L_FPS) - round(a * W2L_FPS))
-        cap = cv2.VideoCapture(str(clips[g]))
-        cuadros = []
-        while True:
-            ok, fr = cap.read()
-            if not ok:
-                break
-            cuadros.append(fr)
-        cap.release()
-        m = min(len(cuadros), len(cajas[g]))
+        # candidatos: (toma, ini, fin, puntaje) de todas las tomas del gesto, el mejor primero;
+        # cada vez que el gesto vuelve a salir se usa el siguiente (otra toma u otro tramo)
+        cands = []
+        for t in tomas.get(g, [g]):
+            rs = [r for r in rangos.get(t, []) if int(r[1]) - int(r[0]) >= 8]
+            cands += [(t, int(r[0]), int(r[1]), float(r[2]) if len(r) > 2 else 0.0) for r in rs] or [(t, 0, None, 0.0)]
+        cands.sort(key=lambda c: -c[3])
+        t, x, y, _ = cands[uso.get(g, 0) % len(cands)]
+        uso[g] = uso.get(g, 0) + 1
+        if t not in lectura:
+            cap = cv2.VideoCapture(str(clips[t]))
+            cuadros = []
+            while True:
+                ok, fr = cap.read()
+                if not ok:
+                    break
+                cuadros.append(fr)
+            cap.release()
+            lectura[t] = cuadros
+        cuadros = lectura[t]
+        m = min(len(cuadros), len(cajas[t]))
         if m == 0:
             continue
-        rs = [(max(0, int(x)), min(m, int(y))) for x, y, *_ in rangos.get(g, []) if min(m, int(y)) - max(0, int(x)) >= 8]
-        if rs:
-            x, y = rs[uso.get(g, 0) % len(rs)]          # el mejor tramo primero; los demas en los siguientes usos
-            uso[g] = uso.get(g, 0) + 1
-            base_idx = list(range(x, y))
-        else:
-            base_idx = list(range(m))
+        x, y = max(0, x), m if y is None else min(m, y)
+        base_idx = list(range(x, y)) if y - x >= 8 else list(range(m))
         ida = base_idx + base_idx[-2:0:-1] if len(base_idx) > 2 else base_idx
         idx = [ida[k % len(ida)] for k in range(n)]
         for k in idx:
             out.write(cuadros[k])
-        c = cajas[g][idx].astype(float)
+        c = cajas[t][idx].astype(float)
         if len(c) >= 5:                                   # suaviza el temblor de la caja de la cara
             ker = np.ones(5) / 5
             c = np.stack([np.convolve(np.pad(c[:, j], 2, mode="edge"), ker, mode="valid") for j in range(4)], axis=1)
@@ -1000,10 +1025,14 @@ def avatar_con_gestos(wav_path, voz16, tmp, w2l, palabras, dur):
     if not clips:
         return None
     print(f"Gestos listos ({time.time() - t0:.0f} s):", ", ".join(clips))
-    tramos = elegir_gestos(palabras, dur, clips)
+    tomas = agrupar_tomas(list(clips), analisis)
+    extra = sum(len(v) for v in tomas.values()) - len(tomas)
+    if extra:
+        print(f"Tomas extra en uso: {extra}")
+    tramos = elegir_gestos(palabras, dur, tomas)
     print("Gestos del video:", " | ".join(f"{g} {a:.1f}-{b:.1f}" for g, a, b in tramos))
     base = (tmp / "base_gestos.mp4").resolve()
-    cajas_base = armar_base_gestos(tramos, clips, cajas, base, rangos)
+    cajas_base = armar_base_gestos(tramos, clips, cajas, base, rangos, tomas)
     if cajas_base is None:
         return None
     npy = (tmp / "caras-base.npy").resolve()
