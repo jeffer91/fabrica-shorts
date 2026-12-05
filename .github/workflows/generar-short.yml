@@ -62,6 +62,18 @@ jobs:
           python -c "import cv2, librosa, scipy, numba; print('cv2', cv2.__version__, 'librosa', librosa.__version__)"
           bash scripts/preparar_wav2lip.sh wav2lip
 
+      - name: Preparar analisis de gestos (MediaPipe, entorno aparte)
+        # si falla, los gestos se usan enteros como antes
+        continue-on-error: true
+        run: |
+          python -m venv "$HOME/mpenv"
+          "$HOME/mpenv/bin/pip" install -q mediapipe pillow
+          curl -sfL --retry 4 -o "$HOME/mpenv/face_landmarker.task" \
+            https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+          "$HOME/mpenv/bin/python" -c "import mediapipe; print('mediapipe', mediapipe.__version__)"
+          echo "MP_PYTHON=$HOME/mpenv/bin/python" >> "$GITHUB_ENV"
+          echo "MP_MODELO=$HOME/mpenv/face_landmarker.task" >> "$GITHUB_ENV"
+
       - name: Traer voz, avatar y marca del estudio
         env:
           FN: https://omqmynobelpqzbzipxjz.supabase.co/functions/v1/estudio

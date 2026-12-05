@@ -1,0 +1,50 @@
+name: Analizar gestos
+# Mira tus clips del estudio cuadro por cuadro (boca, cara, facciones) y deja el informe en
+# salidas/informe-gestos/informe.json y salidas/informe-gestos/informe.jpg. Se corre a mano despues de grabar.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  analizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+          pip install -q numpy pillow
+          python -m venv "$HOME/mpenv"
+          "$HOME/mpenv/bin/pip" install -q mediapipe pillow
+          curl -sfL --retry 4 -o "$HOME/mpenv/face_landmarker.task" \
+            https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+
+      - name: Traer tus gestos del estudio
+        env:
+          FN: https://omqmynobelpqzbzipxjz.supabase.co/functions/v1/estudio
+          K: 0YtogzqxG1IbA8KKuOsmMh1f
+        run: |
+          mkdir -p gestos
+          for r in $(curl -sf --retry 4 --retry-all-errors "$FN?k=$K&accion=lista" | jq -r '.archivos[]' | grep '^gestos/'); do
+            curl -sf --retry 4 --retry-all-errors --retry-delay 3 "$FN?k=$K&accion=bajar&ruta=$r" -o "$r" && echo "Traido: $r"
+          done
+
+      - name: Analizar
+        run: |
+          MP_PYTHON="$HOME/mpenv/bin/python" MP_MODELO="$HOME/mpenv/face_landmarker.task" \
+            python scripts/generar.py --informe-gestos salidas/informe-gestos
+
+      - name: Guardar informe
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git add salidas/informe-gestos
+          git commit -m "Informe de gestos" || echo "nada nuevo"
+          git pull --rebase -q && git push

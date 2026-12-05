@@ -877,10 +877,56 @@ def contar_cuadros(video):
         return 0
 
 
-def armar_base_gestos(tramos, clips, cajas, salida):
-    """Une los gestos en un solo video (25 fps) del largo de la voz. Cada tramo empieza al inicio
-    de su gesto y, si dura mas que el clip, va y vuelve (sin saltos). Devuelve las cajas de la
-    cara de cada cuadro, ya suavizadas, para que Wav2Lip no tenga que buscarla otra vez."""
+ANALISIS_VERSION = 1
+
+
+def analizar_clips(normas, cache, hoja=None):
+    """Mira tus clips cuadro por cuadro (scripts/analizar_gestos.py con MediaPipe, en su propio entorno
+    MP_PYTHON) y devuelve {gesto: informe} con los tramos de boca tranquila. Guarda cada informe en la
+    cache por huella del clip, asi solo se analiza un clip nuevo. Si algo falla devuelve {} y se usa el clip entero."""
+    py, modelo = os.environ.get("MP_PYTHON"), os.environ.get("MP_MODELO")
+    if not py or not modelo or not Path(py).exists() or not Path(modelo).exists():
+        print("Analisis de gestos no disponible (falta MP_PYTHON o MP_MODELO): se usa cada clip entero")
+        return {}
+    informe, faltan = {}, []
+    for g, (norm, huella) in normas.items():
+        j = cache / f"analisis-{huella}-v{ANALISIS_VERSION}.json"
+        if j.exists() and not hoja:
+            try:
+                informe[g] = json.loads(j.read_text(encoding="utf-8"))
+                continue
+            except ValueError:
+                pass
+        faltan.append(g)
+    if faltan:
+        salida = cache / "analisis-tmp.json"
+        cmd = [py, "-I", str(RAIZ / "scripts" / "analizar_gestos.py"), "--modelo", modelo, "--salida", str(salida),
+               "--nombres", ",".join(faltan)] + [str(normas[g][0]) for g in faltan]
+        if hoja:
+            cmd += ["--hoja", str(hoja)]
+        t0 = time.time()
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
+        for linea in r.stderr.splitlines():
+            if "útil" in linea:
+                print("  " + linea)
+        if r.returncode != 0 or not salida.exists():
+            print("Analisis de gestos fallo:", r.stderr[-800:])
+            return informe
+        nuevos = json.loads(salida.read_text(encoding="utf-8"))
+        for g, inf in nuevos.items():
+            informe[g] = inf
+            (cache / f"analisis-{normas[g][1]}-v{ANALISIS_VERSION}.json").write_text(json.dumps(inf, ensure_ascii=False), encoding="utf-8")
+        print(f"Gestos analizados ({time.time() - t0:.0f} s)")
+    return informe
+
+
+def armar_base_gestos(tramos, clips, cajas, salida, rangos=None):
+    """Une los gestos en un solo video (25 fps) del largo de la voz. Si hay analisis, cada tramo usa
+    solo las partes del clip con la boca tranquila (rangos[gesto] = [[ini, fin], ...] en cuadros),
+    alternando entre ellas para no repetir siempre lo mismo; si dura mas, va y vuelve (sin saltos).
+    Devuelve las cajas de la cara de cada cuadro, ya suavizadas, para que Wav2Lip no tenga que buscarla otra vez."""
+    rangos = rangos or {}
+    uso = {}
     import cv2
     out = cv2.VideoWriter(str(salida), cv2.VideoWriter_fourcc(*"mp4v"), W2L_FPS, (W2L_LADO, W2L_LADO))
     todas = []
@@ -897,7 +943,14 @@ def armar_base_gestos(tramos, clips, cajas, salida):
         m = min(len(cuadros), len(cajas[g]))
         if m == 0:
             continue
-        ida = list(range(m)) + list(range(m - 2, 0, -1)) if m > 2 else list(range(m))
+        rs = [(max(0, int(x)), min(m, int(y))) for x, y, *_ in rangos.get(g, []) if min(m, int(y)) - max(0, int(x)) >= 8]
+        if rs:
+            x, y = rs[uso.get(g, 0) % len(rs)]          # el mejor tramo primero; los demas en los siguientes usos
+            uso[g] = uso.get(g, 0) + 1
+            base_idx = list(range(x, y))
+        else:
+            base_idx = list(range(m))
+        ida = base_idx + base_idx[-2:0:-1] if len(base_idx) > 2 else base_idx
         idx = [ida[k % len(ida)] for k in range(n)]
         for k in idx:
             out.write(cuadros[k])
@@ -917,22 +970,31 @@ def avatar_con_gestos(wav_path, voz16, tmp, w2l, palabras, dur):
     cache = RAIZ / "wav2lip_cache"
     cache.mkdir(exist_ok=True)
     tmp = Path(tmp)
-    clips, cajas = {}, {}
+    clips, cajas, normas = {}, {}, {}
     t0 = time.time()
     for g, clip in clips_orig.items():
         try:
             norm, huella = normalizar_clip(clip, cache)
             cajas[g] = cajas_de_clip(norm, huella, w2l, cache, tmp)
             clips[g] = norm
+            normas[g] = (norm, huella)
         except Exception as e:
             print(f"Gesto '{g}' descartado:", repr(e)[:300])
     if not clips:
         return None
     print(f"Gestos listos ({time.time() - t0:.0f} s):", ", ".join(clips))
+    rangos = {}
+    try:
+        analisis = analizar_clips(normas, cache)
+        rangos = {g: inf.get("tramos", []) for g, inf in analisis.items() if inf.get("tramos")}
+        for g, inf in analisis.items():
+            print(f"  {g}: {inf.get('estado')} - util {inf.get('util_s')} de {inf.get('total_s')} s")
+    except Exception as e:
+        print("Analisis de gestos no se pudo usar:", repr(e)[:300])
     tramos = elegir_gestos(palabras, dur, clips)
     print("Gestos del video:", " | ".join(f"{g} {a:.1f}-{b:.1f}" for g, a, b in tramos))
     base = (tmp / "base_gestos.mp4").resolve()
-    cajas_base = armar_base_gestos(tramos, clips, cajas, base)
+    cajas_base = armar_base_gestos(tramos, clips, cajas, base, rangos)
     if cajas_base is None:
         return None
     npy = (tmp / "caras-base.npy").resolve()
@@ -1242,7 +1304,22 @@ def armar_texto(guion):
     return guion
 
 
+def informe_gestos(carpeta):
+    """Modo informe: analiza los clips de gestos/ y deja informe.json + informe.jpg en `carpeta`."""
+    carpeta = Path(carpeta); carpeta.mkdir(parents=True, exist_ok=True)
+    cache = RAIZ / "wav2lip_cache"; cache.mkdir(exist_ok=True)
+    normas = {g: normalizar_clip(c, cache) for g, c in clips_gestos().items()}
+    if not normas:
+        raise SystemExit("No hay clips en gestos/")
+    inf = analizar_clips(normas, cache, hoja=carpeta / "informe.jpg")
+    resumen = {g: {k: v for k, v in i.items() if k != "serie"} for g, i in inf.items()}
+    (carpeta / "informe.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("Informe:", carpeta / "informe.json")
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--informe-gestos":
+        return informe_gestos(sys.argv[2] if len(sys.argv) > 2 else "salidas/informe-gestos")
     guion_path, carpeta_salida = Path(sys.argv[1]), Path(sys.argv[2])
     guion = armar_texto(json.loads(guion_path.read_text(encoding="utf-8")))
     carpeta_salida.mkdir(parents=True, exist_ok=True)
