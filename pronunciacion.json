@@ -1,6 +1,5 @@
 {
   "_nota": "Como debe DECIR la voz cada palabra. Solo cambia el audio: los subtitulos siguen mostrando la palabra original. Clave = palabra tal como se escribe (sin importar mayusculas). Valor = como suena en espanol latino. Agrega aqui cualquier palabra que la voz lea mal.",
-
   "México": "Méjico",
   "Mexico": "Méjico",
   "mexicano": "mejicano",
@@ -12,7 +11,6 @@
   "Xavi": "Chavi",
   "Xabi": "Chabi",
   "Qatar": "Catar",
-
   "Mbappé": "Embapé",
   "Mbappe": "Embapé",
   "Kylian": "Kilián",
@@ -37,7 +35,6 @@
   "Ronaldinho": "Ronaldiño",
   "Vinícius": "Viníssius",
   "Kroos": "Kros",
-
   "Juventus": "Yuventus",
   "Bayern": "Báyern",
   "Liverpool": "Líverpul",
@@ -50,5 +47,15 @@
   "PSG": "pe ese ge",
   "Premier": "Prémier",
   "League": "Lig",
-  "Champions": "Chámpions"
+  "Champions": "Chámpions",
+  "Raphinha": "Rafiña",
+  "Paquetá": "Paquetá",
+  "Weverton": "Uéverton",
+  "Keane": "Kin",
+  "Son Heung-min": "Son Jiung Min",
+  "Jung Woo-young": "Yung U Yong",
+  "Paik Seung-ho": "Paik Sóng Jo",
+  "Stadium": "Estádium",
+  "jogo bonito": "yogo bonito",
+  "Thiago": "Tiago"
 }

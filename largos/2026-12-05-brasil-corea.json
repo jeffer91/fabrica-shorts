@@ -1,0 +1,422 @@
+{
+ "id": "2026-12-05-brasil-corea",
+ "voz": "voces/2026-12-05-brasil-corea.json",
+ "fecha_corta": "5 DIC",
+ "titulo": "4 goles en 36 minutos: el día que Brasil bailó a Corea",
+ "miniatura": {
+  "imagen": {
+   "buscar": "Vinicius Junior Brazil",
+   "debe": [
+    "Vin"
+   ],
+   "wiki": "Vinícius Júnior"
+  },
+  "lineas": [
+   "4-0 AL DESCANSO",
+   "¡Y EL DT"
+  ],
+  "linea_dorada": "BAILÓ!"
+ },
+ "escenas": [
+  {
+   "rotulo": "UN DÍA COMO HOY · 5 DE DICIEMBRE",
+   "imagenes": [
+    {
+     "buscar": "Vinicius Junior Brazil",
+     "debe": [
+      "Vin"
+     ],
+     "wiki": "Vinícius Júnior"
+    },
+    {
+     "buscar": "Neymar Brazil",
+     "debe": [
+      "Neymar"
+     ],
+     "wiki": "Neymar"
+    },
+    {
+     "buscar": "Richarlison Brazil",
+     "debe": [
+      "Richarlison"
+     ],
+     "wiki": "Richarlison"
+    }
+   ]
+  },
+  {
+   "rotulo": "MUNDIAL CATAR 2022 · OCTAVOS DE FINAL",
+   "imagenes": [
+    {
+     "buscar": "Stadium 974",
+     "debe": [
+      "974"
+     ],
+     "wiki": "Stadium 974"
+    },
+    {
+     "buscar": "Neymar Brazil",
+     "debe": [
+      "Neymar"
+     ],
+     "wiki": "Neymar"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "versus",
+    "a": "BRASIL",
+    "b": "COREA DEL SUR",
+    "detalle": "OCTAVOS · STADIUM 974",
+    "en": [
+     0.0,
+     0.45
+    ]
+   }
+  },
+  {
+   "rotulo": "LA COREA DE SON HEUNG-MIN",
+   "imagenes": [
+    {
+     "buscar": "Son Heung-min Korea",
+     "debe": [
+      "Son",
+      "Heung"
+     ],
+     "wiki": "Son Heung-min"
+    }
+   ]
+  },
+  {
+   "rotulo": "MINUTO 7 · VINÍCIUS",
+   "imagenes": [
+    {
+     "buscar": "Raphinha Brazil",
+     "debe": [
+      "Raphinha"
+     ],
+     "wiki": "Raphinha"
+    },
+    {
+     "buscar": "Vinicius Junior Brazil",
+     "debe": [
+      "Vin"
+     ],
+     "wiki": "Vinícius Júnior"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "BRASIL",
+    "visita": "COREA DEL SUR",
+    "gl": 1,
+    "gv": 0,
+    "goles": [
+     {
+      "min": "7'",
+      "jugador": "VINÍCIUS",
+      "lado": "L"
+     }
+    ],
+    "detalle": "OCTAVOS · CATAR 2022",
+    "en": [
+     0.55,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "MINUTO 13 · PENAL DE NEYMAR",
+   "imagenes": [
+    {
+     "buscar": "Neymar Brazil",
+     "debe": [
+      "Neymar"
+     ],
+     "wiki": "Neymar"
+    },
+    {
+     "buscar": "Pele",
+     "debe": [
+      "Pel"
+     ],
+     "wiki": "Pelé"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "tabla",
+    "titulo": "MÁXIMOS GOLEADORES DE BRASIL",
+    "nota": "Al 5 de diciembre de 2022",
+    "filas": [
+     [
+      "PELÉ",
+      77
+     ],
+     [
+      "NEYMAR",
+      76
+     ]
+    ],
+    "en": [
+     0.6,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "MINUTO 29 · RICHARLISON",
+   "imagenes": [
+    {
+     "buscar": "Richarlison Brazil",
+     "debe": [
+      "Richarlison"
+     ],
+     "wiki": "Richarlison"
+    },
+    {
+     "buscar": "Casemiro Brazil",
+     "debe": [
+      "Casemiro"
+     ],
+     "wiki": "Casemiro"
+    },
+    {
+     "buscar": "Thiago Silva Brazil",
+     "debe": [
+      "Thiago",
+      "Silva"
+     ],
+     "wiki": "Thiago Silva"
+    },
+    {
+     "buscar": "Tite Brazil coach",
+     "debe": [
+      "Tite"
+     ],
+     "wiki": "Tite (football manager)"
+    }
+   ]
+  },
+  {
+   "rotulo": "MINUTO 36 · PAQUETÁ",
+   "imagenes": [
+    {
+     "buscar": "Lucas Paqueta",
+     "debe": [
+      "Paquet"
+     ],
+     "wiki": "Lucas Paquetá"
+    },
+    {
+     "buscar": "Vinicius Junior Brazil",
+     "debe": [
+      "Vin"
+     ],
+     "wiki": "Vinícius Júnior"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "BRASIL",
+    "visita": "COREA DEL SUR",
+    "gl": 4,
+    "gv": 0,
+    "goles": [
+     {
+      "min": "7'",
+      "jugador": "VINÍCIUS",
+      "lado": "L"
+     },
+     {
+      "min": "13'",
+      "jugador": "NEYMAR (PEN.)",
+      "lado": "L",
+      "dice": "dos a cero"
+     },
+     {
+      "min": "29'",
+      "jugador": "RICHARLISON",
+      "lado": "L",
+      "dice": "tres a cero"
+     },
+     {
+      "min": "36'",
+      "jugador": "PAQUETÁ",
+      "lado": "L",
+      "dice": "cuatro a cero"
+     }
+    ],
+    "detalle": "AL DESCANSO",
+    "en": [
+     0.0,
+     0.55
+    ]
+   }
+  },
+  {
+   "rotulo": "FINAL: BRASIL 4 - 1 COREA DEL SUR",
+   "imagenes": [
+    {
+     "buscar": "Stadium 974 Doha",
+     "debe": [
+      "974"
+     ],
+     "wiki": "Stadium 974"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "BRASIL",
+    "visita": "COREA DEL SUR",
+    "gl": 4,
+    "gv": 1,
+    "goles": [
+     {
+      "min": "7'",
+      "jugador": "VINÍCIUS",
+      "lado": "L"
+     },
+     {
+      "min": "13'",
+      "jugador": "NEYMAR (PEN.)",
+      "lado": "L"
+     },
+     {
+      "min": "29'",
+      "jugador": "RICHARLISON",
+      "lado": "L"
+     },
+     {
+      "min": "36'",
+      "jugador": "PAQUETÁ",
+      "lado": "L"
+     },
+     {
+      "min": "76'",
+      "jugador": "PAIK SEUNG-HO",
+      "lado": "V",
+      "dice": "gol del honor"
+     }
+    ],
+    "detalle": "A CUARTOS VS CROACIA",
+    "en": [
+     0.25,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "26 DE 26 · PRIMERA VEZ EN LA HISTORIA",
+   "imagenes": [
+    {
+     "buscar": "Weverton goalkeeper",
+     "debe": [
+      "Weverton"
+     ],
+     "wiki": "Weverton"
+    },
+    {
+     "buscar": "Roy Keane",
+     "debe": [
+      "Keane"
+     ],
+     "wiki": "Roy Keane"
+    },
+    {
+     "buscar": "Tite Brazil coach",
+     "debe": [
+      "Tite"
+     ],
+     "wiki": "Tite (football manager)"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "dato",
+    "numero": 26,
+    "texto": "JUGADORES USADOS",
+    "sub": "PRIMERA SELECCIÓN EN UN MUNDIAL",
+    "en": [
+     0.1,
+     0.5
+    ]
+   }
+  },
+  {
+   "rotulo": "Y HOY…",
+   "imagenes": [
+    {
+     "buscar": "Neymar Brazil",
+     "debe": [
+      "Neymar"
+     ],
+     "wiki": "Neymar"
+    },
+    {
+     "buscar": "Erling Haaland Norway",
+     "debe": [
+      "Haaland"
+     ],
+     "wiki": "Erling Haaland"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "tabla",
+    "titulo": "MÁXIMOS GOLEADORES DE BRASIL",
+    "nota": "Neymar se despidió en julio de 2026",
+    "filas": [
+     [
+      "NEYMAR",
+      80,
+      "130 PJ"
+     ],
+     [
+      "PELÉ",
+      77
+     ]
+    ],
+    "en": [
+     0.55,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "¿EL MEJOR GOL DE ESA NOCHE?",
+   "imagenes": [
+    {
+     "buscar": "Vinicius Junior Brazil",
+     "debe": [
+      "Vin"
+     ],
+     "wiki": "Vinícius Júnior"
+    },
+    {
+     "buscar": "Richarlison Brazil",
+     "debe": [
+      "Richarlison"
+     ],
+     "wiki": "Richarlison"
+    },
+    {
+     "buscar": "Lucas Paqueta",
+     "debe": [
+      "Paquet"
+     ],
+     "wiki": "Lucas Paquetá"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "encuesta",
+    "titulo": "¿EL MEJOR GOL?",
+    "opciones": [
+     "VINÍCIUS",
+     "RICHARLISON",
+     "PAQUETÁ"
+    ],
+    "en": [
+     0.2,
+     1.0
+    ]
+   }
+  }
+ ]
+}
