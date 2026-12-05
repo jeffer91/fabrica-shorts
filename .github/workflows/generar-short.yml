@@ -66,6 +66,7 @@ jobs:
         # si falla, los gestos se usan enteros como antes
         continue-on-error: true
         run: |
+          sudo apt-get install -y -qq libegl1 libgles2 || true
           python -m venv "$HOME/mpenv"
           "$HOME/mpenv/bin/pip" install -q mediapipe pillow
           curl -sfL --retry 4 -o "$HOME/mpenv/face_landmarker.task" \

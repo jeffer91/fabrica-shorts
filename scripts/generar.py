@@ -1312,6 +1312,8 @@ def informe_gestos(carpeta):
     if not normas:
         raise SystemExit("No hay clips en gestos/")
     inf = analizar_clips(normas, cache, hoja=carpeta / "informe.jpg")
+    if not inf:
+        raise SystemExit("El analisis no devolvio resultados")
     resumen = {g: {k: v for k, v in i.items() if k != "serie"} for g, i in inf.items()}
     (carpeta / "informe.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
     print("Informe:", carpeta / "informe.json")

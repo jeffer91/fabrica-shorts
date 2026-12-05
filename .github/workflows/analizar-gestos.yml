@@ -19,7 +19,7 @@ jobs:
 
       - name: Instalar
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq libegl1 libgles2
           pip install -q numpy pillow
           python -m venv "$HOME/mpenv"
           "$HOME/mpenv/bin/pip" install -q mediapipe pillow
