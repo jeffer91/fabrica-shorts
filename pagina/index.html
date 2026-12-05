@@ -44,12 +44,20 @@
   .nav button{min-width:120px}
 
   /* camara */
-  .cam{position:relative;width:100%;aspect-ratio:3/4;max-height:62vh;margin:0 auto;background:#000;border-radius:16px;overflow:hidden}
-  .cam video{width:100%;height:100%;object-fit:cover}
+  .cam{position:relative;width:100%;aspect-ratio:3/4;max-width:calc(68vh * 3 / 4);margin:0 auto;background:#000;border-radius:16px;overflow:hidden}
+  .cam video{width:100%;height:100%;object-fit:cover;display:block}
   .cam video.espejo{transform:scaleX(-1)}
-  .cam .guia{position:absolute;inset:0;pointer-events:none}
-  .cam .cartel{position:absolute;left:10px;right:10px;top:10px;background:#000b;border-radius:12px;padding:10px 12px;font-size:1.05rem;line-height:1.35;text-align:center}
-  .cam .cartel b{color:var(--ac);font-size:1.2rem;display:block}
+  .guia{position:absolute;inset:0;pointer-events:none}
+  .guia .banda{position:absolute;top:0;bottom:0;background:#000a;display:grid;place-items:center}
+  .guia .banda span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.75rem;color:#fff9;letter-spacing:.05em}
+  .guia .ovalo{position:absolute;left:50%;top:13%;height:42%;aspect-ratio:3/4;transform:translateX(-50%);border:2px dashed #facc15;border-radius:50%}
+  .guia .linea{position:absolute;left:8%;right:8%;border-top:2px dashed #ffffffaa}
+  .guia .linea span{position:absolute;right:0;top:-1.45em;font-size:.78rem;font-weight:600;background:#000a;color:#fff;padding:1px 7px;border-radius:6px}
+  .guia .ojos{top:33%}
+  .guia .pecho{top:76%;border-color:#22c55eaa}
+  .guia .pecho span{color:#bbf7d0}
+  .cartel{background:#0b1026;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:1.02rem;line-height:1.4;text-align:center}
+  .cartel b{color:var(--ac);font-size:1.15rem;display:block}
   .cam .cuenta{position:absolute;inset:0;display:none;place-items:center;font-size:7rem;font-weight:800;color:#fff;text-shadow:0 4px 20px #000}
   .cam .rec{position:absolute;right:14px;bottom:14px;background:var(--bad);border-radius:99px;padding:6px 12px;font-weight:700;display:none}
   .cam .apagada{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mut);padding:20px}
@@ -92,7 +100,8 @@
       <li><b>Celular fijo</b> (apoyado o en trípode) y en el mismo sitio para los 8 clips.</li>
       <li><b>Misma camisa</b>, misma luz y mismo fondo en todos.</li>
       <li>Luz <b>de frente</b> (una ventana delante de ti). Nada de luz detrás.</li>
-      <li>Cara <b>dentro del círculo</b>, mirando a la cámara. <b>Manos nunca delante de la boca.</b></li>
+      <li>Cámara <b>a la altura de tus ojos</b> y a unos <b>70 cm a 1 m</b>: que se vean tus hombros y el pecho.</li>
+      <li>Cara <b>dentro del óvalo</b>, ojos en la línea de <b>👀</b> y pecho hasta la línea verde. <b>Manos nunca delante de la boca.</b></li>
       <li>Haz el gesto <b>suave y natural</b>, repítelo 2 o 3 veces en los 12 segundos.</li>
     </ul>
     <p class="tip">Pulsa <b>Siguiente</b> para empezar con el primer gesto.</p>
@@ -101,13 +110,16 @@
   <!-- PASO: un gesto (se reutiliza para los 8) -->
   <section class="card paso" id="p_gesto" hidden>
     <h2><span class="num" id="numG">1</span> <span id="tituloG">Gesto</span> <span class="estado" id="eG">Pendiente</span></h2>
+    <div class="cartel" id="cartel"><b>Gesto</b></div>
     <div class="cam" id="cam">
       <video id="vista" class="espejo" playsinline muted autoplay></video>
-      <svg class="guia" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
-        <circle cx="150" cy="190" r="118" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="8 6"/>
-        <ellipse cx="150" cy="175" rx="62" ry="80" fill="none" stroke="#ffffff88" stroke-width="1.5" stroke-dasharray="4 5"/>
-      </svg>
-      <div class="cartel" id="cartel"><b>Gesto</b></div>
+      <div class="guia" id="guia">
+        <div class="banda" id="bandaI"><span>no sale en el short</span></div>
+        <div class="banda" id="bandaD"><span>no sale en el short</span></div>
+        <div class="ovalo"></div>
+        <div class="linea ojos"><span>👀 ojos aquí</span></div>
+        <div class="linea pecho"><span>👕 hombros y pecho hasta aquí</span></div>
+      </div>
       <div class="cuenta" id="cuenta">3</div>
       <div class="rec lat" id="rec">● GRABANDO 12</div>
       <div class="apagada" id="apagada"><div>📷<br>Pulsa <b>Encender cámara</b>.<br>Usa la cámara frontal.</div></div>
@@ -119,7 +131,7 @@
     </div>
     <div id="revG" hidden>
       <video id="verG" class="revisar" controls playsinline></video>
-      <p class="tip">¿Se ve bien? Cara dentro del círculo, boca cerrada, sin manos en la cara.</p>
+      <p class="tip">¿Se ve bien? Cara dentro del óvalo, se ve el pecho, boca cerrada, sin manos en la cara.</p>
       <div class="fila">
         <button class="verde" id="bGuardarG" onclick="guardarGesto()">✅ Guardar este gesto</button>
         <button class="sec" onclick="repetirGesto()">↺ Repetir</button>
@@ -174,6 +186,7 @@
 <div id="log"></div>
 
 <script>
+document.addEventListener("DOMContentLoaded", () => { const v = document.getElementById("vista"); v.addEventListener("loadedmetadata", () => ajustarCuadro()); });
 const FN = "https://omqmynobelpqzbzipxjz.supabase.co/functions/v1/estudio";
 const SEG_GESTO = 12;
 const GESTOS = [
@@ -325,9 +338,19 @@ async function encenderCam() {
   try {
     camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 }, frameRate: { ideal: 30 } }, audio: false });
     $("vista").srcObject = camStream; $("apagada").style.display = "none";
+    ajustarCuadro();
     $("bCam").textContent = "📷 Cámara encendida"; $("bCam").disabled = true;
     $("bGrabG").disabled = !gestoSel;
   } catch (e) { aviso("No se pudo usar la cámara: " + e.message, 7000); }
+}
+// El cuadro toma la forma real de la cámara; las bandas oscuras marcan lo que queda fuera del short 9:16
+function ajustarCuadro() {
+  const st = camStream ? camStream.getVideoTracks()[0].getSettings() : {};
+  const v = $("vista"), w = v.videoWidth || st.width || 3, hh = v.videoHeight || st.height || 4, ar = w / hh;
+  const c = $("cam"); c.style.aspectRatio = w + " / " + hh; c.style.maxWidth = "calc(68vh * " + ar.toFixed(4) + ")";
+  const util = Math.min(1, (9 / 16) / ar), lado = ((1 - util) / 2 * 100).toFixed(2) + "%";
+  $("bandaI").style.left = "0"; $("bandaI").style.width = lado; $("bandaD").style.right = "0"; $("bandaD").style.width = lado;
+  $("bandaI").hidden = $("bandaD").hidden = util > 0.98;
 }
 async function grabarGesto() {
   if (!camStream || !gestoSel) return;
