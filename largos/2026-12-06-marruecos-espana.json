@@ -1,0 +1,356 @@
+{
+ "id": "2026-12-06-marruecos-espana",
+ "voz": "voces/2026-12-06-marruecos-espana.json",
+ "fecha_corta": "6 DIC",
+ "titulo": "España tuvo el 77 % de la pelota… y Marruecos la eliminó",
+ "miniatura": {
+  "imagen": {
+   "buscar": "Yassine Bounou Morocco",
+   "debe": [
+    "Bounou"
+   ],
+   "wiki": "Yassine Bounou"
+  },
+  "lineas": [
+   "0 DE 3",
+   "ESPAÑA FUERA"
+  ],
+  "linea_dorada": "EN PENALES"
+ },
+ "escenas": [
+  {
+   "rotulo": "UN DÍA COMO HOY · 6 DE DICIEMBRE",
+   "imagenes": [
+    {
+     "buscar": "Achraf Hakimi Morocco",
+     "debe": [
+      "Hakimi"
+     ],
+     "wiki": "Achraf Hakimi"
+    },
+    {
+     "buscar": "Yassine Bounou Morocco",
+     "debe": [
+      "Bounou"
+     ],
+     "wiki": "Yassine Bounou"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "dato",
+    "numero": 77,
+    "texto": "% DE POSESIÓN DE ESPAÑA",
+    "sub": "Y NINGÚN PENAL CONVERTIDO",
+    "en": [
+     0.1,
+     0.6
+    ]
+   }
+  },
+  {
+   "rotulo": "MUNDIAL CATAR 2022 · OCTAVOS DE FINAL",
+   "imagenes": [
+    {
+     "buscar": "Education City Stadium",
+     "debe": [
+      "Education"
+     ],
+     "wiki": "Education City Stadium"
+    },
+    {
+     "buscar": "Luis Enrique Spain coach",
+     "debe": [
+      "Luis",
+      "Enrique"
+     ],
+     "wiki": "Luis Enrique"
+    },
+    {
+     "buscar": "Walid Regragui",
+     "debe": [
+      "Regragui"
+     ],
+     "wiki": "Walid Regragui"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "versus",
+    "a": "MARRUECOS",
+    "b": "ESPAÑA",
+    "detalle": "OCTAVOS · CATAR 2022",
+    "en": [
+     0.0,
+     0.4
+    ]
+   }
+  },
+  {
+   "rotulo": "ACHRAF HAKIMI · NACIDO EN MADRID",
+   "imagenes": [
+    {
+     "buscar": "Achraf Hakimi Morocco",
+     "debe": [
+      "Hakimi"
+     ],
+     "wiki": "Achraf Hakimi"
+    }
+   ]
+  },
+  {
+   "rotulo": "MINUTO 25 · BONO AL TRAVESAÑO",
+   "imagenes": [
+    {
+     "buscar": "Gavi Spain",
+     "debe": [
+      "Gavi"
+     ],
+     "wiki": "Gavi"
+    },
+    {
+     "buscar": "Yassine Bounou Morocco",
+     "debe": [
+      "Bounou"
+     ],
+     "wiki": "Yassine Bounou"
+    }
+   ]
+  },
+  {
+   "rotulo": "PRÓRROGA · 0 - 0",
+   "imagenes": [
+    {
+     "buscar": "Unai Simon",
+     "debe": [
+      "Simon"
+     ],
+     "wiki": "Unai Simón"
+    },
+    {
+     "buscar": "Pablo Sarabia",
+     "debe": [
+      "Sarabia"
+     ],
+     "wiki": "Pablo Sarabia"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "MARRUECOS",
+    "visita": "ESPAÑA",
+    "gl": 0,
+    "gv": 0,
+    "goles": [],
+    "detalle": "120 MINUTOS",
+    "en": [
+     0.7,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "LA TANDA DE PENALES",
+   "imagenes": [
+    {
+     "buscar": "Yassine Bounou Morocco",
+     "debe": [
+      "Bounou"
+     ],
+     "wiki": "Yassine Bounou"
+    },
+    {
+     "buscar": "Sergio Busquets",
+     "debe": [
+      "Busquets"
+     ],
+     "wiki": "Sergio Busquets"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "MARRUECOS",
+    "visita": "ESPAÑA",
+    "gl": 2,
+    "gv": 0,
+    "goles": [
+     {
+      "min": "1.º",
+      "jugador": "SABIRI",
+      "lado": "L",
+      "dice": "Sabiri"
+     },
+     {
+      "min": "3.º",
+      "jugador": "ZIYECH",
+      "lado": "L",
+      "dice": "Ziyech"
+     }
+    ],
+    "detalle": "TANDA DE PENALES",
+    "en": [
+     0.05,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "HAKIMI · A LO PANENKA",
+   "imagenes": [
+    {
+     "buscar": "Achraf Hakimi Morocco",
+     "debe": [
+      "Hakimi"
+     ],
+     "wiki": "Achraf Hakimi"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "MARRUECOS",
+    "visita": "ESPAÑA",
+    "gl": 3,
+    "gv": 0,
+    "goles": [
+     {
+      "min": "1.º",
+      "jugador": "SABIRI",
+      "lado": "L"
+     },
+     {
+      "min": "3.º",
+      "jugador": "ZIYECH",
+      "lado": "L"
+     },
+     {
+      "min": "5.º",
+      "jugador": "HAKIMI",
+      "lado": "L",
+      "dice": "tres a cero"
+     }
+    ],
+    "detalle": "PENALES · MARRUECOS A CUARTOS",
+    "en": [
+     0.2,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "MIL PENALES DE TAREA",
+   "imagenes": [
+    {
+     "buscar": "Luis Enrique Spain coach",
+     "debe": [
+      "Luis",
+      "Enrique"
+     ],
+     "wiki": "Luis Enrique"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "dato",
+    "numero": 1,
+    "texto": "TIRO AL ARCO DE ESPAÑA",
+    "sub": "CON 926 PASES ACERTADOS",
+    "en": [
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "RÉCORDS DE ESA NOCHE",
+   "imagenes": [
+    {
+     "buscar": "Walid Regragui",
+     "debe": [
+      "Regragui"
+     ],
+     "wiki": "Walid Regragui"
+    },
+    {
+     "buscar": "Yassine Bounou Morocco",
+     "debe": [
+      "Bounou"
+     ],
+     "wiki": "Yassine Bounou"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "titulo",
+    "texto": "PRIMER PAÍS ÁRABE EN CUARTOS",
+    "sub": "Y LUEGO SEMIFINALISTA",
+    "en": [
+     0.0,
+     0.45
+    ]
+   }
+  },
+  {
+   "rotulo": "Y HOY…",
+   "imagenes": [
+    {
+     "buscar": "Yassine Bounou Morocco",
+     "debe": [
+      "Bounou"
+     ],
+     "wiki": "Yassine Bounou"
+    },
+    {
+     "buscar": "Kylian Mbappé",
+     "debe": [
+      "Mbapp"
+     ],
+     "wiki": "Kylian Mbappé"
+    },
+    {
+     "buscar": "Achraf Hakimi PSG",
+     "debe": [
+      "Hakimi"
+     ],
+     "wiki": "Achraf Hakimi"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "dato",
+    "numero": 4,
+    "texto": "PENALES ATAJADOS EN MUNDIALES",
+    "sub": "BONO · CIFRA RÉCORD",
+    "en": [
+     0.15,
+     0.55
+    ]
+   }
+  },
+  {
+   "rotulo": "¿LA MAYOR SORPRESA DE CATAR 2022?",
+   "imagenes": [
+    {
+     "buscar": "Achraf Hakimi Morocco",
+     "debe": [
+      "Hakimi"
+     ],
+     "wiki": "Achraf Hakimi"
+    },
+    {
+     "buscar": "Yassine Bounou Morocco",
+     "debe": [
+      "Bounou"
+     ],
+     "wiki": "Yassine Bounou"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "encuesta",
+    "titulo": "¿LA MAYOR SORPRESA?",
+    "opciones": [
+     "MARRUECOS A ESPAÑA",
+     "ARABIA A ARGENTINA"
+    ],
+    "en": [
+     0.25,
+     1.0
+    ]
+   }
+  }
+ ]
+}
