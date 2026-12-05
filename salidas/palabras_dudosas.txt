@@ -2,3 +2,4 @@ prueba-voz-avatar: doosan, pilsen, patrik, hrosovsky, viktoria, plzen, christoph
 2026-12-05-01: nassr, qadsiah, joao
 2026-12-05-01: nassr, qadsiah, joao
 2026-12-05-01: nassr, qadsiah, joao
+2026-12-05-01: nassr, qadsiah, joao
