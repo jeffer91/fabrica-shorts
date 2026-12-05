@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-05-02",
+  "titular": "¡Gol de Caicedo! Chelsea golea al Liverpool",
+  "gancho": "¡Moisés Caicedo abrió el camino, y el Chelsea le metió tres goles al Liverpool!",
+  "desarrollo": "Mira lo que pasó este sábado en Londres. El ecuatoriano Caicedo abrió el marcador en el primer tiempo, y el Liverpool nunca encontró respuesta. En el final, Emmanuel Emegha marcó el segundo, y el brasileño Estevão cerró la goleada. ¿Y sabes qué? En el banco del Chelsea está Xabi Alonso, que fue ídolo del Liverpool como jugador. ¡Y le pasó por encima a su exequipo! El Liverpool sigue tercero, pero ya está a cinco puntos del Arsenal.",
+  "cierre": "¿Puede este Chelsea pelear la Premier con Xabi Alonso? Comenta, y sígueme en 11 Records.",
+  "imagenes": [
+    {"buscar": "Moisés Caicedo Chelsea", "debe": ["Caicedo"], "wiki": "Moisés Caicedo"},
+    {"buscar": "Stamford Bridge stadium Chelsea", "debe": ["Stamford", "Bridge"], "wiki": "Stamford Bridge (stadium)"},
+    {"buscar": "Moises Caicedo Ecuador national team", "debe": ["Caicedo", "Ecuador"]},
+    {"buscar": "Liverpool FC Anfield", "debe": ["Anfield"], "wiki": "Anfield"},
+    {"buscar": "Emmanuel Emegha footballer", "debe": ["Emegha"], "wiki": "Emmanuel Emegha"},
+    {"buscar": "Estêvão Palmeiras", "debe": ["Estevao"], "wiki": "Estêvão (footballer, born 2007)"},
+    {"buscar": "Xabi Alonso coach", "debe": ["Xabi", "Alonso"], "wiki": "Xabi Alonso"},
+    {"buscar": "Xabi Alonso Liverpool 2008", "debe": ["Alonso", "Liverpool"]},
+    {"buscar": "Liverpool FC team", "debe": ["Liverpool"], "wiki": "Liverpool F.C."}
+  ],
+  "fuente": "https://www.informador.mx/deportes/chelsea-vs-liverpool-resultado-xabi-alonso-consigue-un-triunfo-clave-en-la-premier-league-20261205-0044.html"
+}
