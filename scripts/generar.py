@@ -10,8 +10,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-SEG_IMAGEN = 5.0                       # una imagen nueva cada 5 s
-DUR_MIN, DUR_MAX = 30.0, 45.0
+SEG_IMAGEN = 5.0                       # referencia: una imagen cada ~5 s
+PORTADA_S = 1.0                        # segundo del video que se usa como portada (videoCoverMilliseconds)
+BUCLE = 1.5                            # al final vuelve la primera imagen para que el video empalme
+DUR_MIN, DUR_MAX = 25.0, 42.0
 RAIZ = Path(__file__).resolve().parent.parent
 FUENTE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FUENTE_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -516,9 +518,9 @@ def normalizar_y_ajustar(entrada, salida, largo=False, tempo=1.0):
                     "-c:a", "pcm_s16le", str(salida)], check=True)
     d2 = duracion_wav(salida)
     if d2 < DUR_MIN:
-        print(f"AVISO: la voz dura {d2:.1f} s (menos de 30 s). El guion necesita mas palabras.")
+        print(f"AVISO: la voz dura {d2:.1f} s (menos de 25 s). El guion necesita mas palabras.")
     if d2 > DUR_MAX:
-        print(f"AVISO: la voz dura {d2:.1f} s (mas de 45 s). El guion necesita menos palabras.")
+        print(f"AVISO: la voz dura {d2:.1f} s (mas de 42 s). El guion necesita menos palabras.")
 
 
 # ---------- 2. Tiempos de cada palabra ----------
@@ -1416,6 +1418,21 @@ AV_TAM = 210                    # avatar de imagenes, en la esquina inferior izq
 AV_VID = 300                    # avatar en video (tu cara real): mas grande para que se vea el gesto
 
 
+NUMEROS = {"uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce",
+           "veinte", "treinta", "cuarenta", "cincuenta", "cien", "ciento", "mil", "millones", "primer", "primero",
+           "segundo", "tercero", "triplete", "doblete", "récord", "record", "histórico", "historico"}
+
+
+def destacada(p, inicio_frase=False):
+    """Nombres propios, cifras y palabras de dato fuerte: van en color en los subtitulos."""
+    limpio = re.sub(r"[^\wáéíóúñü]", "", p, flags=re.I)
+    if not limpio:
+        return False
+    if any(c.isdigit() for c in limpio) or limpio.lower() in NUMEROS:
+        return True
+    return limpio[0].isupper() and len(limpio) > 2 and not inicio_frase
+
+
 def capa_fija(guion, marca):
     """Cabecera (marca + titular) y placa del avatar: no cambian durante el video."""
     capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -1488,6 +1505,9 @@ def render(guion, wav_path, salida_mp4, tmp):
     av_x, av_y = 28, IMG_Y + IMG_H - tam_av + 10      # sobre la esquina inferior izquierda de la imagen
     f_sub, f_cred = F(80), F(22, False)
     grupos = [palabras[i:i + 3] for i in range(0, len(palabras), 3)]
+    # nombres y cifras (una mayuscula al inicio de frase no cuenta como nombre)
+    resaltar = {(p, ini) for k, (p, ini, _) in enumerate(palabras)
+                if destacada(p, inicio_frase=(k == 0 or re.search(r"[.!?¡¿]$", palabras[k - 1][0]) or p[:1] in "¡¿"))}
 
     musica = tmp / "musica.wav"
     musica_fondo(dur, musica)
@@ -1512,6 +1532,9 @@ def render(guion, wav_path, salida_mp4, tmp):
         idx = max(k for k in range(n_img) if inicios_img[k] <= t)
         local = t - inicios_img[idx]
         largo_img = max(1.0, inicios_img[idx + 1] - inicios_img[idx])
+        if n_img > 1 and t >= dur - BUCLE and inicios_img[idx] < dur - BUCLE:
+            # ultimo segundo y medio: vuelve la primera imagen, asi el final empalma con el inicio
+            idx, local, largo_img = 0, t - (dur - BUCLE), BUCLE
         marco = fondos[idx].copy()
 
         # tarjeta de imagen con zoom lento (Ken Burns) y entrada suave
@@ -1521,7 +1544,7 @@ def render(guion, wav_path, salida_mp4, tmp):
         ox, oy = (g.width - cw) // 2, (g.height - ch) // 2
         tarjeta = g.crop((ox, oy, ox + cw, oy + ch)).resize((IMG_W, IMG_H), Image.BILINEAR)
         tarjeta = esquinas_redondas(tarjeta, 34)
-        entrada = min(1.0, local / TRANS) if idx > 0 else 1.0
+        entrada = min(1.0, local / TRANS) if (idx > 0 or t >= dur - BUCLE) else 1.0
         dy = int((1 - entrada) * 60)
         marco.alpha_composite(sombra_img, (IMG_X - 60, IMG_Y - 60 + 18 + dy))
         if entrada < 1:
@@ -1561,17 +1584,24 @@ def render(guion, wav_path, salida_mp4, tmp):
             x = (W - d.textlength(texto, font=fs)) / 2
             for p, ini, fin in grupo:
                 pal = p.upper() + " "
-                color = ac if ini - 0.03 <= t <= fin + 0.05 else "#ffffff"
+                ancho = d.textlength(p.upper(), font=fs)
+                if ini - 0.03 <= t <= fin + 0.05:          # palabra que se dice: caja de color (estilo karaoke)
+                    d.rounded_rectangle((x - 12, sub_y - 4, x + ancho + 12, sub_y + fs.size + 18), 18, fill=ac)
+                    color = "#ffffff"
+                else:                                       # nombres y cifras siempre resaltados
+                    color = ac if (p, ini) in resaltar else "#ffffff"
                 d.text((x, sub_y), pal, font=fs, fill=color, stroke_width=7, stroke_fill="#000000")
                 x += d.textlength(pal, font=fs)
 
         # avatar que habla: tu video con labios sincronizados o, si no hay, las dos imagenes
         v = vol[min(fr, len(vol) - 1)] if len(vol) else 0
-        av = av_video.siguiente() if av_video else None
-        if av is not None:
-            marco.alpha_composite(av, (av_x, av_y))
-        else:
-            marco.alpha_composite(avatar["abierta" if v > 0.18 else "cerrada"], (av_x, av_y - int(v * 10)))
+        av = av_video.siguiente() if av_video else None      # se avanza siempre, para no perder la sincronia
+        if t >= fin_gancho:          # durante el gancho manda la imagen; tu cara entra despues, deslizandose
+            sube = int(max(0.0, 1 - (t - fin_gancho) / 0.35) * (tam_av + 40))
+            if av is not None:
+                marco.alpha_composite(av, (av_x, av_y + sube))
+            else:
+                marco.alpha_composite(avatar["abierta" if v > 0.18 else "cerrada"], (av_x, av_y - int(v * 10) + sube))
 
         ff.stdin.write(marco.convert("RGB").tobytes())
     ff.stdin.close()
@@ -1585,8 +1615,8 @@ def armar_texto(guion):
     if "texto" not in guion:
         guion["texto"] = " ".join(guion[k].strip() for k in ("gancho", "desarrollo", "cierre"))
     n = len(guion["texto"].split())
-    if not 75 <= n <= 115:
-        print(f"AVISO: el guion tiene {n} palabras; para 30-45 s lo ideal es 80-110")
+    if not 65 <= n <= 105:
+        print(f"AVISO: el guion tiene {n} palabras; para 25-40 s lo ideal es 70-100")
     return guion
 
 
@@ -1625,6 +1655,8 @@ def main():
     meta = {"id": guion["id"], "fecha": time.strftime("%Y-%m-%d %H:%M"), "voz": VOZ_META, "gestos": GESTOS_META,
             "ajustes": {k: v for k, v in AJ.items() if k != "aplicadas"}}
     (carpeta_salida / f"{guion['id']}-meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    portada_ms = int(1000 * min(1.2, max(0.5, PORTADA_S)))
+    (carpeta_salida / f"{guion['id']}-portada.txt").write_text(str(portada_ms))
     print("LISTO", mp4)
 
 

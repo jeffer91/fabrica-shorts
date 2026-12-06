@@ -2,11 +2,15 @@
 
 Estas reglas las sigue Claude cada vez que escribe un guion para la fábrica.
 
-## Duración y estructura (30 a 45 s)
-- 80 a 110 palabras en total.
+## Duración y estructura (25 a 40 s)
+- 70 a 100 palabras en total (más corto retiene mejor).
 - **gancho** (1 frase, máx. 18 palabras): dato impactante, pregunta, anécdota, contradicción o "esto te afecta". Nunca saludar.
 - **desarrollo** (55 a 80 palabras): qué pasó, quién, cuándo y por qué importa. Frases cortas.
 - **cierre** (12 a 20 palabras): conclusión + llamado a comentar o seguir a 11 Records.
+  Que la última frase **empalme con el gancho** (el video vuelve a la primera imagen y se repite en bucle):
+  por ejemplo, terminar con una pregunta que el gancho responde, o repetir la palabra clave del gancho.
+- **comentario** (1 pregunta corta): va como primer comentario automático en las redes para provocar
+  respuestas. Ej.: "¿Raphinha o Lamine: quién es el mejor del Barça hoy?".
 - Los subtítulos salen **exactamente** del texto del guion: revisar ortografía y tildes, porque se ven en pantalla.
 - Escribir los números como se dicen si son raros ("ocho Balones de Oro"); los años pueden ir en cifras.
 
