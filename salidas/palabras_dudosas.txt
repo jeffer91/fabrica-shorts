@@ -7,3 +7,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-05-02: emegha, estevao, chabi, liverpul
 2026-12-06-01: rafina, gavi
 2026-12-06-01: rafina, gavi
+2026-12-06-01: rafina, gavi
