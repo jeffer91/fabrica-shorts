@@ -456,7 +456,7 @@ def sintetizar(modelo, juez, texto, tmp, tomas=2, semilla=0):
         if conds_tomas.get(tono) is not None:
             modelo.conds = conds_tomas[tono]
         claves = [normalizar(w) for w in palabras_clave(hablada)]
-        mejor, mejor_p, mejor_faltan = None, -1, []
+        mejor, mejor_p, mejor_faltan, mejor_oidas = None, -1, [], []
         for k in range((tomas + 1) if juez else 1):
             if k == tomas and mejor_p >= 0.8 and not mejor_faltan:   # 3a toma solo si las 2 primeras salieron mal
                 break
@@ -470,8 +470,10 @@ def sintetizar(modelo, juez, texto, tmp, tomas=2, semilla=0):
                 break
             f = tmp / f"toma_{semilla}_{i}_{k}.wav"
             ta.save(str(f), wav, modelo.sr)
-            segs, _ = juez.transcribe(str(f), language="es")
-            oido = texto_hablado(" ".join(s.text for s in segs))
+            segs, _ = juez.transcribe(str(f), language="es", word_timestamps=True)
+            segs = list(segs)
+            oidas_t = [(w.word.strip(), w.start, w.end) for sg in segs for w in (sg.words or []) if w.word.strip()]
+            oido = texto_hablado(" ".join(sg.text for sg in segs))
             p = difflib.SequenceMatcher(None, normalizar_frase(hablada).split(), normalizar_frase(oido).split()).ratio()
             # los nombres propios pesan mas: si uno no se entiende, la toma pierde puntos y se repite
             oidas = {normalizar(w) for w in oido.split()}
@@ -479,11 +481,15 @@ def sintetizar(modelo, juez, texto, tmp, tomas=2, semilla=0):
             if claves:
                 p = 0.6 * p + 0.4 * (1 - len(faltan) / len(claves))
             if p > mejor_p:
-                mejor, mejor_p, mejor_faltan = wav, p, faltan
+                mejor, mejor_p, mejor_faltan, mejor_oidas = wav, p, faltan, oidas_t
             if p > 0.95 and not faltan:
                 break
         print(f"Bloque {i + 1} [{tono}]: parecido {mejor_p:.2f}" + (f" | no se entendio: {', '.join(mejor_faltan)}" if mejor_faltan else ""))
         DUDOSAS.extend(w for w in mejor_faltan if w not in DUDOSAS)
+        # tiempos de cada palabra de este bloque (los oyo el juez en la toma elegida): subtitulos exactos
+        off = sum(x.shape[1] for x in partes) / modelo.sr
+        BLOQUES_VOZ.append({"texto": frase, "ini": off, "fin": off + mejor.shape[1] / modelo.sr,
+                            "oidas": [(w, a + off, b + off) for w, a, b in mejor_oidas]})
         partes += [mejor, torch.zeros(1, int(modelo.sr * pausa_despues(frase) * factor_pausas()))]
     return torch.cat(partes, dim=1)
 
@@ -525,6 +531,8 @@ def normalizar_y_ajustar(entrada, salida, largo=False, tempo=1.0):
         factor = min(max(tempo, 1.0) * 1.06, d / (DUR_MAX - 0.8))
         print(f"Voz de {d:.1f} s: se acelera x{factor:.2f}")
     factor = max(0.85, min(1.15, factor))
+    global VOZ_FACTOR
+    VOZ_FACTOR = factor
     if abs(factor - 1) > 0.005:
         print(f"Velocidad final de la voz: x{factor:.2f}")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-af", f"atempo={factor}",
@@ -587,11 +595,60 @@ def alinear_palabras(guion, oidas):
     return tiempos
 
 
+def partir_oidas(oidas):
+    """Palabras de Whisper normalizadas; "4-1" o "100" pasan a palabras y se reparte su tiempo."""
+    res = []
+    for txt, a, b in oidas:
+        partes = [normalizar(x) for x in numeros_a_palabras(txt.replace("-", " ")).split() if normalizar(x)]
+        paso = (b - a) / max(1, len(partes))
+        res += [(x, a + k * paso, a + (k + 1) * paso) for k, x in enumerate(partes)]
+    return res
+
+
+def rellenar(palabras, tiempos, t_ini, t_fin):
+    """Las palabras sin tiempo se reparten entre sus vecinas segun su largo."""
+    i = 0
+    while i < len(palabras):
+        if tiempos[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(palabras) and tiempos[j] is None:
+            j += 1
+        t0 = tiempos[i - 1][1] if i > 0 else t_ini
+        t1 = tiempos[j][0] if j < len(palabras) else t_fin
+        pesos = [len(palabras[k]) + 2 for k in range(i, j)]
+        total, acc = sum(pesos), t0
+        for k, pz in zip(range(i, j), pesos):
+            d = max(0.0, t1 - t0) * pz / total
+            tiempos[k] = (acc, acc + d)
+            acc += d
+        i = j
+    return tiempos
+
+
+def tiempos_por_bloque(guion, duracion):
+    """Cada bloque de voz se alinea solo con sus palabras, usando lo que oyo el juez en la toma elegida.
+    Asi un error de Whisper nunca corre los subtitulos de todo el video."""
+    f = VOZ_FACTOR or 1.0
+    res, ok = [], 0
+    for b in BLOQUES_VOZ:
+        pal = b["texto"].split()
+        oidas = [(w, a / f, e / f) for w, a, e in partir_oidas(b["oidas"])]
+        t = alinear_palabras(pal, oidas) if oidas else [None] * len(pal)
+        ok += sum(x is not None for x in t)
+        res += rellenar(pal, t, b["ini"] / f, min(duracion, b["fin"] / f))
+    print(f"Subtitulos: {ok}/{len(guion)} palabras sincronizadas con la voz (por bloque)")
+    return [(p, a, e) for p, (a, e) in zip(guion, res)]
+
+
 def tiempos_palabras(wav_path, texto, duracion):
     """Los subtitulos salen SIEMPRE del guion (palabras exactas). Whisper solo se usa para saber
     en que momento se dice cada palabra; las que no reconoce se reparten entre sus vecinas."""
     guion = texto.split()
     tiempos = [None] * len(guion)
+    if BLOQUES_VOZ and sum(len(b["texto"].split()) for b in BLOQUES_VOZ) == len(guion):
+        return tiempos_por_bloque(guion, duracion)
     try:
         import difflib
         from faster_whisper import WhisperModel
@@ -1151,6 +1208,8 @@ VOZ_CFG = float(os.environ.get("VOZ_CFG") or "0.6")             # elegido en la 
 VOZ_TONO = float(os.environ.get("VOZ_TONO") or "-1.0")          # semitonos: voz un poco mas gruesa
 VOZ_RAPIDEZ = float(os.environ.get("VOZ_RAPIDEZ") or "1.08")    # un poco mas rapida que tu ritmo medido
 PRUEBA = os.environ.get("PRUEBA", "")
+BLOQUES_VOZ = []                       # por bloque de voz: texto, inicio, fin y palabras que oyo el juez
+VOZ_FACTOR = 1.0                       # aceleracion final aplicada a la voz (atempo)
 
 
 def analizar_clips(normas, cache, hoja=None):
