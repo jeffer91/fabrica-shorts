@@ -1596,12 +1596,13 @@ def render(guion, wav_path, salida_mp4, tmp):
         # avatar que habla: tu video con labios sincronizados o, si no hay, las dos imagenes
         v = vol[min(fr, len(vol) - 1)] if len(vol) else 0
         av = av_video.siguiente() if av_video else None      # se avanza siempre, para no perder la sincronia
-        if t >= fin_gancho:          # durante el gancho manda la imagen; tu cara entra despues, deslizandose
-            sube = int(max(0.0, 1 - (t - fin_gancho) / 0.35) * (tam_av + 40))
-            if av is not None:
-                marco.alpha_composite(av, (av_x, av_y + sube))
-            else:
-                marco.alpha_composite(avatar["abierta" if v > 0.18 else "cerrada"], (av_x, av_y - int(v * 10) + sube))
+        if t >= fin_gancho:          # durante el gancho manda la imagen; tu cara aparece despues (fundido, sin tapar subtitulos)
+            alfa = min(1.0, (t - fin_gancho) / 0.35)
+            capa_av = av if av is not None else avatar["abierta" if v > 0.18 else "cerrada"]
+            if alfa < 1:
+                capa_av = capa_av.copy()
+                capa_av.putalpha(capa_av.getchannel("A").point(lambda a: int(a * alfa)))
+            marco.alpha_composite(capa_av, (av_x, av_y if av is not None else av_y - int(v * 10)))
 
         ff.stdin.write(marco.convert("RGB").tobytes())
     ff.stdin.close()
