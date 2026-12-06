@@ -13,17 +13,25 @@ on:
         required: false
         default: ""
       voz_modelo:
-        description: "latam o multi"
+        description: "multi (por defecto) o latam"
         required: false
-        default: "latam"
+        default: "multi"
       voz_cfg:
         description: "cfg_weight de la voz (mas alto = copia mas tu acento)"
         required: false
-        default: "0.35"
+        default: "0.6"
       caja:
-        description: "v1 (actual) o v2 (caja centrada en la nariz)"
+        description: "v2 (por defecto, centrada en la nariz) o v1 (antigua)"
         required: false
-        default: "v1"
+        default: "v2"
+      voz_tono:
+        description: "semitonos de la voz (negativo = mas grave)"
+        required: false
+        default: "-1.0"
+      voz_rapidez:
+        description: "multiplicador de velocidad de la voz"
+        required: false
+        default: "1.08"
       siguiente:
         description: "Pruebas que se lanzan al terminar, separadas por ; (nombre,voz_modelo,voz_cfg,caja)"
         required: false
@@ -132,9 +140,11 @@ jobs:
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PRUEBA: ${{ github.event.inputs.prueba }}
-          VOZ_MODELO: ${{ github.event.inputs.voz_modelo || 'latam' }}
-          VOZ_CFG: ${{ github.event.inputs.voz_cfg || '0.35' }}
-          CAJA: ${{ github.event.inputs.caja || 'v1' }}
+          VOZ_MODELO: ${{ github.event.inputs.voz_modelo || 'multi' }}
+          VOZ_CFG: ${{ github.event.inputs.voz_cfg || '0.6' }}
+          CAJA: ${{ github.event.inputs.caja || 'v2' }}
+          VOZ_TONO: ${{ github.event.inputs.voz_tono || '-1.0' }}
+          VOZ_RAPIDEZ: ${{ github.event.inputs.voz_rapidez || '1.08' }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://omqmynobelpqzbzipxjz.supabase.co' }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY || vars.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcW15bm9iZWxwcXpiemlweGp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNDQwODUsImV4cCI6MjEwOTcyMDA4NX0.-70SSFVWYJ1mnZlVbSbQu2lmSupJC9_6EBT4VK4ynx8' }}
         run: |

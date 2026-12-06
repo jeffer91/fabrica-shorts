@@ -156,10 +156,10 @@ def cargar_local_flexible(carpeta, t3_archivo):
 
 
 def cargar_modelo_voz():
-    """Intenta, en orden: modelo afinado para espanol latinoamericano (v3) -> multilingue v3 -> v2."""
+    """Por defecto el multilingue v3 (prueba C). Con VOZ_MODELO=latam intenta primero el afinado latinoamericano."""
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from huggingface_hub import hf_hub_download, snapshot_download
-    if os.environ.get("VOZ_MODELO", "latam") == "multi":
+    if (os.environ.get("VOZ_MODELO") or "multi") == "multi":      # elegido en la prueba C
         print("VOZ_MODELO=multi: se salta el modelo latam")
     else:
       try:
@@ -496,15 +496,28 @@ def generar_voz(texto, salida_wav, tomas=2):
     normalizar_y_ajustar(crudo, salida_wav, tempo=ajustar_a_perfil(crudo, texto))
 
 
+def filtro_voz():
+    """Voz mas grave ("gruesa") sin cambiar su duracion, con mas cuerpo y mas presencia (clara)."""
+    r = 2 ** (VOZ_TONO / 12)       # VOZ_TONO en semitonos (negativo = mas grave)
+    tono = f"aresample=24000,asetrate={24000 * r:.0f},aresample=24000,atempo={1 / r:.4f}," if abs(VOZ_TONO) > 0.05 else ""
+    return ("highpass=f=70," + tono +
+            "lowshelf=f=140:g=3,"                       # cuerpo (voz gruesa)
+            "equalizer=f=320:t=q:w=1:g=-1.5,"           # menos "caja", menos voz apagada
+            "equalizer=f=3000:t=q:w=1:g=3,"             # presencia: se entienden mejor las palabras
+            "equalizer=f=6000:t=q:w=1.5:g=1,"           # brillo suave en las consonantes
+            "acompressor=threshold=-18dB:ratio=3:attack=5:release=80,"
+            "loudnorm=I=-16:TP=-1.5")
+
+
 def normalizar_y_ajustar(entrada, salida, largo=False, tempo=1.0):
     """PCM 16 bits y volumen estandar. Solo acelera si se pasa de 45 s, y como mucho un 6%:
     acelerar mas deja la voz atropellada y artificial. En videos largos (largo=True) no se toca la duracion."""
     tmp = Path(salida).with_suffix(".norm.wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(entrada), "-ac", "1",
-                    "-af", "highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=6500:t=q:w=1.5:g=-2,loudnorm=I=-16:TP=-1.5",
+                    "-af", filtro_voz(),
                     "-ar", "24000", "-c:a", "pcm_s16le", str(tmp)], check=True)
     d = duracion_wav(tmp)
-    factor = tempo                 # tu ritmo (perfil de voz + tus calificaciones)
+    factor = tempo * VOZ_RAPIDEZ   # tu ritmo (perfil de voz + tus calificaciones) y un toque mas agil
     if largo:
         tmp.replace(salida)
         return
@@ -1133,8 +1146,10 @@ def contar_cuadros(video):
 
 ANALISIS_VERSION = 3
 # caja de la cara: "v2" la centra en la punta de la nariz (como la deteccion con la que se entreno Wav2Lip)
-CAJA = os.environ.get("CAJA", "v1")
-VOZ_CFG = float(os.environ.get("VOZ_CFG", "0.35"))
+CAJA = os.environ.get("CAJA") or "v2"
+VOZ_CFG = float(os.environ.get("VOZ_CFG") or "0.6")             # elegido en la prueba C (6 dic 2026)
+VOZ_TONO = float(os.environ.get("VOZ_TONO") or "-1.0")          # semitonos: voz un poco mas gruesa
+VOZ_RAPIDEZ = float(os.environ.get("VOZ_RAPIDEZ") or "1.08")    # un poco mas rapida que tu ritmo medido
 PRUEBA = os.environ.get("PRUEBA", "")
 
 
