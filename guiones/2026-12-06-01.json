@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-06-01",
+  "titular": "¡Raphinha llega a cien goles con el Barça!",
+  "gancho": "¡Salió desde el banco, metió dos goles, y llegó a cien con el Barcelona!",
+  "desarrollo": "Mira lo que hizo Raphinha este sábado en el Camp Nou. El Barça ya le ganaba al Celta, con goles de Gavi y Anthony Gordon. Entonces entró el brasileño, y metió dos goles más. ¿Y sabes qué? Con ese doblete llegó a cien goles con la camiseta azulgrana, desde que llegó en 2022. El Barça de Hansi Flick ganó cuatro a uno, y ya le saca nueve puntos al Real Madrid, ¡aunque el Madrid tiene un partido menos!",
+  "cierre": "¿Quién para a este Barça de Flick? Comenta, y sígueme en 11 Records.",
+  "imagenes": [
+    {"buscar": "Raphinha FC Barcelona", "debe": ["Raphinha"], "wiki": "Raphinha"},
+    {"buscar": "Camp Nou stadium Barcelona", "debe": ["Camp", "Nou"], "wiki": "Camp Nou"},
+    {"buscar": "Gavi FC Barcelona midfielder", "debe": ["Gavi"], "wiki": "Gavi (footballer)"},
+    {"buscar": "Anthony Gordon footballer", "debe": ["Anthony", "Gordon"], "wiki": "Anthony Gordon"},
+    {"buscar": "Raphinha Brazil national team", "debe": ["Raphinha"]},
+    {"buscar": "Raphinha Barcelona goal celebration", "debe": ["Raphinha"], "wiki": "Raphinha"},
+    {"buscar": "Hansi Flick FC Barcelona coach", "debe": ["Flick"], "wiki": "Hansi Flick"},
+    {"buscar": "Santiago Bernabeu stadium Real Madrid", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium"},
+    {"buscar": "FC Barcelona team", "debe": ["Barcelona"], "wiki": "FC Barcelona"}
+  ],
+  "fuente": "https://www.goal.com/es/noticias/notas-del-barcelona-ante-el-celta-de-vigo-raphinha-llega-a-los-100-goles-con-un-doblete-en-el-4-1/blt5385ad3c0205c2e0"
+}
