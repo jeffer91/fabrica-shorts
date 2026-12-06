@@ -1,0 +1,44 @@
+name: Agregar a listas
+
+# Cada 2 horas: agrega los videos publicados del canal a sus listas de reproduccion de YouTube
+# segun listas/reglas.json. Necesita los secretos YT_CLIENT_ID, YT_CLIENT_SECRET y YT_REFRESH_TOKEN.
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: listas
+  cancel-in-progress: false
+
+jobs:
+  listas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar secretos
+        id: s
+        env:
+          ID: ${{ secrets.YT_CLIENT_ID }}
+        run: |
+          if [ -z "$ID" ]; then echo "Faltan los secretos de YouTube (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)"; echo "ok=no" >> "$GITHUB_OUTPUT"; else echo "ok=si" >> "$GITHUB_OUTPUT"; fi
+      - name: Agregar videos a sus listas
+        if: steps.s.outputs.ok == 'si'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q requests
+          python scripts/listas.py
+      - name: Guardar estado
+        if: steps.s.outputs.ok == 'si'
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git add listas
+          git commit -m "Listas de reproduccion actualizadas" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
