@@ -43,11 +43,11 @@
       "wiki": "Raphinha"
     },
     {
-      "buscar": "Raphinha Barcelona 2023",
+      "buscar": "Raphinha FC Barcelona Spotify Camp Nou",
       "debe": [
-        "Raphinha"
-      ],
-      "wiki": "Raphinha"
+        "Raphinha",
+        "Barcelona"
+      ]
     },
     {
       "buscar": "Hansi Flick",
@@ -64,11 +64,11 @@
       "wiki": "Santiago Bernabéu Stadium"
     },
     {
-      "buscar": "FC Barcelona team",
+      "buscar": "Hansi Flick FC Barcelona 2025",
       "debe": [
-        "Barcelona"
+        "Flick"
       ],
-      "wiki": "FC Barcelona"
+      "wiki": "Hansi Flick"
     }
   ],
   "fuente": "https://www.goal.com/es/noticias/notas-del-barcelona-ante-el-celta-de-vigo-raphinha-llega-a-los-100-goles-con-un-doblete-en-el-4-1/blt5385ad3c0205c2e0"
