@@ -24,9 +24,14 @@ on:
         description: "v1 (actual) o v2 (caja centrada en la nariz)"
         required: false
         default: "v1"
+      siguiente:
+        description: "Pruebas que se lanzan al terminar, separadas por ; (nombre,voz_modelo,voz_cfg,caja)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: fabrica
@@ -195,3 +200,17 @@ jobs:
             wav2lip
             wav2lip_cache
           key: wav2lip-v2-${{ github.run_id }}
+
+      - name: Lanzar la siguiente prueba
+        if: always() && github.event.inputs.siguiente != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIG: ${{ github.event.inputs.siguiente }}
+          GUION: ${{ github.event.inputs.guion }}
+        run: |
+          # varias pruebas en cadena separadas por ";": se lanza la primera y ella lanza las demas
+          primera="${SIG%%;*}"; resto=""; [ "$primera" != "$SIG" ] && resto="${SIG#*;}"
+          IFS=, read -r nombre modelo cfg caja <<< "$primera"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/generar-short.yml/dispatches" \
+            -f ref=main -f "inputs[guion]=$GUION" -f "inputs[prueba]=$nombre" -f "inputs[voz_modelo]=$modelo" \
+            -f "inputs[voz_cfg]=$cfg" -f "inputs[caja]=${caja:-v2}" -f "inputs[siguiente]=$resto"
