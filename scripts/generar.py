@@ -15,6 +15,7 @@ DUR_MIN, DUR_MAX = 30.0, 45.0
 RAIZ = Path(__file__).resolve().parent.parent
 FUENTE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FUENTE_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+THUMB = 1280                          # ancho estandar de miniatura de Wikimedia (otros anchos los limita)
 UA = {"User-Agent": "FabricaShorts11Records/1.0 (github.com/jeffer91/fabrica-shorts)"}
 
 AUDIO_EXT = {".wav", ".mp3", ".m4a", ".ogg", ".opus", ".aac", ".flac", ".webm", ".mp4", ".3gp", ".amr"}
@@ -527,6 +528,50 @@ def normalizar(p):
     return "".join(c for c in p if c.isalnum())
 
 
+def alinear_palabras(guion, oidas):
+    """Alineacion forzada aproximada: empareja cada palabra del guion con lo que Whisper oyo, aunque lo
+    escriba distinto ("Raphinha"/"Rafiña", "cien"/"100"). Programacion dinamica que maximiza el parecido."""
+    import difflib
+    g = []
+    for p in guion:
+        formas = {normalizar(p)}
+        for x in texto_hablado(p).split():
+            formas.add(normalizar(x))
+        g.append({f for f in formas if f})
+    o = [w[0] for w in oidas]
+    n, m = len(g), len(o)
+
+    def parecido(i, j):
+        if not g[i] or not o[j]:
+            return 0.0
+        if o[j] in g[i]:
+            return 1.0
+        return max(difflib.SequenceMatcher(None, f, o[j]).ratio() for f in g[i])
+
+    # S[i][j] = mejor puntaje con las primeras i palabras del guion y j oidas
+    S = [[0.0] * (m + 1) for _ in range(n + 1)]
+    B = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            mejor, de = S[i - 1][j], 1
+            if S[i][j - 1] > mejor:
+                mejor, de = S[i][j - 1], 2
+            pz = parecido(i - 1, j - 1)
+            if pz >= 0.6 and S[i - 1][j - 1] + pz > mejor:
+                mejor, de = S[i - 1][j - 1] + pz, 3
+            S[i][j], B[i][j] = mejor, de
+    tiempos = [None] * n
+    i, j = n, m
+    while i > 0 and j > 0:
+        if B[i][j] == 3:
+            tiempos[i - 1] = (oidas[j - 1][1], oidas[j - 1][2]); i -= 1; j -= 1
+        elif B[i][j] == 1:
+            i -= 1
+        else:
+            j -= 1
+    return tiempos
+
+
 def tiempos_palabras(wav_path, texto, duracion):
     """Los subtitulos salen SIEMPRE del guion (palabras exactas). Whisper solo se usa para saber
     en que momento se dice cada palabra; las que no reconoce se reparten entre sus vecinas."""
@@ -537,12 +582,18 @@ def tiempos_palabras(wav_path, texto, duracion):
         from faster_whisper import WhisperModel
         m = WhisperModel("small", device="cpu", compute_type="int8")
         segs, _ = m.transcribe(str(wav_path), language="es", word_timestamps=True, initial_prompt=texto[:200])
-        oidas = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words if w.word.strip()]
-        sm = difflib.SequenceMatcher(None, [normalizar(p) for p in guion], [normalizar(w[0]) for w in oidas], autojunk=False)
-        for bloque in sm.get_matching_blocks():
-            for k in range(bloque.size):
-                _, ini, fin = oidas[bloque.b + k]
-                tiempos[bloque.a + k] = (ini, fin)
+        oidas = []
+        for s in segs:
+            for w in s.words:
+                txt = w.word.strip()
+                if not txt:
+                    continue
+                # Whisper escribe "4-1" o "100": se pasa a palabras y se reparte el tiempo entre ellas
+                partes = [normalizar(x) for x in numeros_a_palabras(txt.replace("-", " ")).split() if normalizar(x)]
+                paso = (w.end - w.start) / max(1, len(partes))
+                for k, x in enumerate(partes):
+                    oidas.append((x, w.start + k * paso, w.start + (k + 1) * paso))
+        tiempos = alinear_palabras(guion, oidas)
         print(f"Subtitulos: {sum(t is not None for t in tiempos)}/{len(guion)} palabras sincronizadas con la voz")
     except Exception as e:
         print("Whisper no disponible, reparto uniforme:", e)
@@ -601,7 +652,7 @@ def buscar_commons(termino, debe, usadas):
     r = api_json("https://commons.wikimedia.org/w/api.php", {
         "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
         "gsrsearch": f"{termino} filetype:bitmap", "gsrlimit": 25, "prop": "imageinfo",
-        "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1400})
+        "iiprop": "url|size|mime|extmetadata", "iiurlwidth": THUMB})
     paginas = sorted(r.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     palabras = [w for w in normalizar_frase(termino).split() if len(w) > 2]
     candidatas = []
@@ -623,11 +674,29 @@ def buscar_commons(termino, debe, usadas):
         puntos = sum(w in tn for w in palabras) * 2 - p.get("index", 0) * 0.05
         if re.search(r"&| vs\.? | and | y ", titulo.lower()):
             puntos -= 3
+        puntos += bono_reciente(titulo, ii.get("extmetadata", {}))
         candidatas.append((puntos, url, credito(ii.get("extmetadata", {})), titulo))
-    if candidatas:
-        _, url, cred, titulo = max(candidatas)
-        return url, cred, titulo
+    candidatas.sort(key=lambda c: -c[0])
+    return [(url, cred, titulo) for _, url, cred, titulo in candidatas]
+
+
+def anio_foto(titulo, meta):
+    """Año de la foto: del nombre del archivo o de los datos de la camara."""
+    for texto in (titulo, limpiar_html(meta.get("DateTimeOriginal", {}).get("value", "")),
+                  meta.get("DateTime", {}).get("value", "")):
+        m = re.findall(r"(?<!\d)(19[89]\d|20[0-3]\d)(?!\d)", texto or "")
+        if m:
+            return int(m[-1])
     return None
+
+
+def bono_reciente(titulo, meta):
+    """Se prefieren fotos recientes: la noticia es de hoy y una foto de hace 10 años confunde."""
+    a = anio_foto(titulo, meta)
+    if a is None:
+        return 0.0
+    edad = int(time.strftime("%Y")) - a
+    return 2.0 if edad <= 2 else 1.0 if edad <= 4 else 0.0 if edad <= 7 else -2.0
 
 
 FUTBOL = ("futbol", "football", "soccer", "estadio", "stadium", "club", "seleccion", "entrenador",
@@ -650,13 +719,13 @@ def foto_principal_wikipedia(nombre, usadas):
                 continue
             c = api_json("https://commons.wikimedia.org/w/api.php", {
                 "action": "query", "format": "json", "titles": "File:" + archivo, "prop": "imageinfo",
-                "iiprop": "url|mime|extmetadata", "iiurlwidth": 1400})
+                "iiprop": "url|mime|extmetadata", "iiurlwidth": THUMB})
             for q in c.get("query", {}).get("pages", {}).values():
                 ii = (q.get("imageinfo") or [{}])[0]
                 url = ii.get("thumburl") or ii.get("url")
                 if url and url not in usadas and ii.get("mime") in ("image/jpeg", "image/png"):
-                    return url, credito(ii.get("extmetadata", {})), "Wikipedia: " + nombre
-    return None
+                    return [(url, credito(ii.get("extmetadata", {})), "Wikipedia: " + nombre)]
+    return []
 
 
 def normalizar_frase(s):
@@ -668,10 +737,10 @@ def normalizar_frase(s):
 def leer_pedido(item):
     """Cada imagen del guion puede ser texto o {"buscar": ..., "debe": [...], "wiki": ...}."""
     if isinstance(item, str):
-        return {"buscar": item, "debe": [], "wiki": None}
+        return {"buscar": item, "debe": [], "wiki": None, "momento": None}
     debe = item.get("debe") or []
     return {"buscar": item.get("buscar", ""), "debe": [debe] if isinstance(debe, str) else debe,
-            "wiki": item.get("wiki")}
+            "wiki": item.get("wiki"), "momento": item.get("momento")}
 
 
 def bajar(url, dst):
@@ -682,42 +751,92 @@ def bajar(url, dst):
             if resp.ok and resp.headers.get("content-type", "").startswith("image/"):
                 dst.write_bytes(resp.content)
                 return Image.open(dst).convert("RGB")
-        except Exception:
-            pass
-        time.sleep(2 + 3 * intento)
+            espera = int(resp.headers.get("retry-after", "0") or 0) if resp.status_code == 429 else 0
+            print(f"  descarga {resp.status_code}, reintento {intento + 1}")
+            time.sleep(max(espera, 3 + 4 * intento))
+            continue
+        except Exception as e:
+            print("  descarga fallo:", repr(e)[:80])
+        time.sleep(3 + 4 * intento)
     return None
 
 
-def imagenes_noticia(guion, n, carpeta):
-    """Devuelve n tuplas (Image, credito, descripcion). Nunca rellena con fotos al azar de otra persona:
-    si una busqueda no encuentra algo seguro, usa la foto de Wikipedia o repite una ya validada."""
+def imagenes_noticia(guion, carpeta):
+    """Devuelve [(Image, credito, descripcion, pedido)] en el orden del guion. Nunca rellena con fotos al azar
+    de otra persona: prueba varias fotos validas de cada pedido y, si ninguna baja, ese pedido se salta
+    (en el video se queda la foto anterior en su lugar, asi nada se desfasa)."""
     pedidos = [leer_pedido(x) for x in (guion.get("imagenes") or guion.get("palabras_clave", [])) if x]
     res, usadas = [], set()
-    for ped in pedidos:
-        if len(res) >= n:
-            break
-        hit = buscar_commons(ped["buscar"], ped["debe"], usadas) if ped["buscar"] else None
-        if not hit and ped["wiki"]:
-            hit = foto_principal_wikipedia(ped["wiki"], usadas)
+    for k, ped in enumerate(pedidos):
+        hit = None
+        for intento in range(2):                 # la busqueda de Commons a veces falla sola: se repite una vez
+            cands = buscar_commons(ped["buscar"], ped["debe"], usadas) if ped["buscar"] else []
+            if ped["wiki"]:
+                cands += [c for c in foto_principal_wikipedia(ped["wiki"], usadas) if c[0] not in {x[0] for x in cands}]
+            for url, cred, titulo in cands[:4]:
+                img = bajar(url, carpeta / f"img{len(res)}.jpg")
+                if img is not None:
+                    hit = (img, cred, titulo, url)
+                    break
+            if hit:
+                break
+            time.sleep(4)
         if not hit:
             print("Sin imagen segura para:", ped["buscar"])
             continue
-        url, cred, titulo = hit
-        img = bajar(url, carpeta / f"img{len(res)}.jpg")
-        if img is None:
-            continue
-        res.append((img, cred, f'{ped["buscar"]} -> {titulo}'))
+        img, cred, titulo, url = hit
+        res.append((img, cred, f'{ped["buscar"]} -> {titulo}', ped))
         usadas.add(url)
         print(f"Imagen {len(res)}: {ped['buscar']} -> {titulo}")
         time.sleep(1)
     if not res:
-        hit = buscar_commons("football stadium crowd", [], usadas)
-        img = bajar(hit[0], carpeta / "img0.jpg") if hit else None
-        res = [(img or Image.new("RGB", (1200, 900), "#065f46"), hit[1] if hit else "", "generica")]
-    base = list(res)
-    while len(res) < n:                 # si faltan, se repiten las ya validadas
-        res.append(base[len(res) % len(base)])
-    return res[:n]
+        cands = buscar_commons("football stadium crowd", [], usadas)
+        img = bajar(cands[0][0], carpeta / "img0.jpg") if cands else None
+        res = [(img or Image.new("RGB", (1200, 900), "#065f46"), cands[0][1] if cands else "", "generica", {})]
+    return res
+
+
+VACIAS = {"stadium", "estadio", "fc", "cf", "team", "coach", "footballer", "football", "soccer", "player",
+          "national", "club", "the", "de", "del", "la", "el", "los", "las", "and", "celebration", "goal",
+          "midfielder", "forward", "defender", "goalkeeper", "manager", "world", "cup", "fifa", "uefa"}
+
+
+def tiempos_imagenes(imgs, palabras, dur):
+    """Momento en que entra cada imagen: cuando se dice el nombre de su pedido ("momento", "debe", "wiki"
+    o "buscar", en ese orden), buscando siempre hacia adelante. Si no se nombra, se reparte entre vecinas."""
+    dichas = [normalizar(p) for p, _, _ in palabras]
+    inicios, desde = [], 0
+    for _, _, _, ped in imgs:
+        t = None
+        for fuente in ("momento", "debe", "wiki", "buscar"):
+            val = (ped or {}).get(fuente)
+            claves = [val] if isinstance(val, str) else (val or [])
+            claves = [normalizar(w) for c in claves for w in str(c).split()]
+            claves = [c for c in claves if len(c) > 2 and c not in VACIAS and not c.isdigit()]
+            pos = next((i for i in range(desde, len(dichas)) if any(c == dichas[i] or
+                        (len(c) > 4 and dichas[i].startswith(c[:5])) for c in claves)), None)
+            if pos is not None:
+                t, desde = palabras[pos][1], pos + 1
+                break
+        inicios.append(t)
+    inicios[0] = 0.0
+    # sin nombre en la narracion: a mitad de camino entre sus vecinas
+    for i in range(1, len(inicios)):
+        if inicios[i] is None:
+            j = next((k for k in range(i + 1, len(inicios)) if inicios[k] is not None), None)
+            fin = inicios[j] if j is not None else dur
+            huecos = (j if j is not None else len(inicios)) - i + 1
+            inicios[i] = inicios[i - 1] + (fin - inicios[i - 1]) / huecos
+    # orden creciente y al menos 1.8 s por imagen (si no alcanza, la imagen se salta)
+    final, ult = [], -9.0
+    for i, t in enumerate(inicios):
+        t = max(t, 0.0)
+        if final and t - ult < 1.8:
+            t = ult + 1.8
+        if t > dur - 1.2:
+            break
+        final.append((i, t)); ult = t
+    return final
 
 
 def hoja_contactos(imgs, salida):
@@ -726,7 +845,7 @@ def hoja_contactos(imgs, salida):
     filas = math.ceil(len(imgs) / cols)
     hoja = Image.new("RGB", (cols * th, filas * (th + 60)), "#111111")
     d = ImageDraw.Draw(hoja)
-    for i, (img, _, desc) in enumerate(imgs):
+    for i, (img, _, desc, *_) in enumerate(imgs):
         x, y = (i % cols) * th, (i // cols) * (th + 60)
         hoja.paste(cubrir(img, th - 10, th - 10), (x + 5, y + 5))
         lineas = envolver(d, f"{i + 1}. {desc}", F(14, False), th - 16)[:3]
@@ -1340,11 +1459,15 @@ def render(guion, wav_path, salida_mp4, tmp):
     if guion.get("gancho"):
         fin_gancho = palabras[min(len(guion["gancho"].split()), len(palabras)) - 1][2]
 
-    n_img = max(1, math.ceil(dur / SEG_IMAGEN))
-    imgs = imagenes_noticia(guion, n_img, tmp)
+    imgs = imagenes_noticia(guion, tmp)
+    plan = tiempos_imagenes(imgs, palabras, dur)          # [(imagen, segundo en que entra)]
+    imgs = [imgs[i] for i, _ in plan]
+    inicios_img = [t for _, t in plan] + [dur]
+    n_img = len(imgs)
+    print("Imagenes en el video:", " | ".join(f"{t:.1f}s {d.split(' -> ')[0]}" for (_, _, d, _), t in zip(imgs, inicios_img)))
     hoja_contactos(imgs, Path(salida_mp4).with_name(Path(salida_mp4).stem + "-imagenes.jpg"))
     tarjetas, fondos, creditos = [], [], []
-    for img, cred, _ in imgs:
+    for img, cred, _, _ in imgs:
         g = cubrir(img, int(IMG_W * 1.1), int(IMG_H * 1.1))       # margen para el zoom
         tarjetas.append(g)
         f = cubrir(img, W // 4, H // 4).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BILINEAR)
@@ -1386,12 +1509,13 @@ def render(guion, wav_path, salida_mp4, tmp):
     TRANS = 0.45
     for fr in range(total):
         t = fr / FPS
-        idx = min(int(t / SEG_IMAGEN), n_img - 1)
-        local = t - idx * SEG_IMAGEN
+        idx = max(k for k in range(n_img) if inicios_img[k] <= t)
+        local = t - inicios_img[idx]
+        largo_img = max(1.0, inicios_img[idx + 1] - inicios_img[idx])
         marco = fondos[idx].copy()
 
         # tarjeta de imagen con zoom lento (Ken Burns) y entrada suave
-        z = 1.0 + 0.08 * (local / SEG_IMAGEN)
+        z = 1.0 + 0.08 * (local / largo_img)
         g = tarjetas[idx]
         cw, ch = int(g.width / 1.1 / z * 1.0), int(g.height / 1.1 / z * 1.0)
         ox, oy = (g.width - cw) // 2, (g.height - ch) // 2

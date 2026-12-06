@@ -88,10 +88,10 @@ def buscar_una(item, usadas):
         if hit:
             return hit
     ped = g.leer_pedido(item)
-    hit = g.buscar_commons(ped["buscar"], ped["debe"], usadas) if ped["buscar"] else None
-    if not hit and ped["wiki"]:
-        hit = g.foto_principal_wikipedia(ped["wiki"], set())
-    return hit
+    hits = g.buscar_commons(ped["buscar"], ped["debe"], usadas) if ped["buscar"] else []
+    if not hits and ped["wiki"]:
+        hits = g.foto_principal_wikipedia(ped["wiki"], set())
+    return hits[0] if hits else None
 
 
 def conseguir_imagenes(pedido, tmp):

@@ -21,7 +21,7 @@ Estas reglas las sigue Claude cada vez que escribe un guion para la fábrica.
 - Si es rumor o fichaje no oficial, decirlo ("según reportes de…").
 - Nada de cifras, citas o resultados inventados. Si falta un dato, quitarlo.
 
-## Imágenes (una cada 5 s → 7 a 9 por video)
+## Imágenes (7 a 9 por video, entran cuando se nombra a cada persona)
 Cada imagen es un objeto, en el orden en que se narra:
 ```json
 {"buscar": "Lionel Messi Inter Miami", "debe": ["Messi"], "wiki": "Lionel Messi"}
@@ -33,9 +33,14 @@ Cada imagen es un objeto, en el orden en que se narra:
 - Si el nombre puede ser de varias personas (ej. "Aleksandar Pavlović" también es basquetbolista), poner en
   "debe" el apellido + el club (["Pavlovic", "Bayern"]) y en "wiki" el título con aclaración, o no poner "wiki".
 - **wiki**: título exacto del artículo de Wikipedia de esa persona/club; se usa si la búsqueda no encuentra una foto segura.
+- **momento** (opcional): la palabra del guion en la que debe entrar esa imagen (ej. `"momento": "Madrid"`).
+  La fábrica pone cada imagen justo cuando se dice su nombre (usa "momento", si no "debe", "wiki" o "buscar").
+  Úsalo cuando el nombre de la foto no se diga tal cual (ej. foto del Bernabéu cuando se dice "Real Madrid").
+- Preferir fotos recientes: poner el año o la temporada en "buscar" cuando importe (ej. "Hansi Flick Barcelona 2025").
 - No pedir trofeos genéricos ("Ballon d'Or trophy") sin "debe": salen fotos de otros jugadores.
 - Para objetos/estadios sin persona: `{"buscar": "Santiago Bernabéu stadium", "debe": ["Bernabeu"]}`.
-- La fábrica nunca rellena con fotos al azar: si una búsqueda falla, repite una imagen ya validada.
+- La fábrica nunca rellena con fotos al azar: si una búsqueda falla, se queda la foto anterior en su lugar
+  (no se desfasa el resto). Por eso conviene que las fotos importantes tengan "wiki".
 
 ## Revisión antes de publicar (obligatoria)
 - La fábrica deja en `salidas/<id>-imagenes.jpg` una hoja con todas las imágenes numeradas.
