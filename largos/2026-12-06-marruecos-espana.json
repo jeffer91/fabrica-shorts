@@ -58,11 +58,8 @@
      "wiki": "Education City Stadium"
     },
     {
-     "buscar": "Luis Enrique Spain coach",
-     "debe": [
-      "Luis",
-      "Enrique"
-     ],
+     "buscar": "",
+     "debe": [],
      "wiki": "Luis Enrique"
     },
     {
@@ -119,10 +116,8 @@
    "rotulo": "PRÓRROGA · 0 - 0",
    "imagenes": [
     {
-     "buscar": "Unai Simon",
-     "debe": [
-      "Simon"
-     ],
+     "buscar": "",
+     "debe": [],
      "wiki": "Unai Simón"
     },
     {
@@ -158,10 +153,8 @@
      "wiki": "Yassine Bounou"
     },
     {
-     "buscar": "Sergio Busquets",
-     "debe": [
-      "Busquets"
-     ],
+     "buscar": "",
+     "debe": [],
      "wiki": "Sergio Busquets"
     }
    ],
@@ -238,11 +231,8 @@
    "rotulo": "MIL PENALES DE TAREA",
    "imagenes": [
     {
-     "buscar": "Luis Enrique Spain coach",
-     "debe": [
-      "Luis",
-      "Enrique"
-     ],
+     "buscar": "",
+     "debe": [],
      "wiki": "Luis Enrique"
     }
    ],
