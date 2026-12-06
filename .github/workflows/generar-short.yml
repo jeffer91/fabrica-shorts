@@ -8,6 +8,22 @@ on:
       guion:
         description: "Ruta del guion (ej. guiones/2026-11-26-01.json)"
         required: true
+      prueba:
+        description: "Nombre de la prueba (vacio = video normal). Una prueba no toca salidas/<id>.json ni el aprendizaje"
+        required: false
+        default: ""
+      voz_modelo:
+        description: "latam o multi"
+        required: false
+        default: "latam"
+      voz_cfg:
+        description: "cfg_weight de la voz (mas alto = copia mas tu acento)"
+        required: false
+        default: "0.35"
+      caja:
+        description: "v1 (actual) o v2 (caja centrada en la nariz)"
+        required: false
+        default: "v1"
 
 permissions:
   contents: write
@@ -110,6 +126,10 @@ jobs:
       - name: Generar videos
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PRUEBA: ${{ github.event.inputs.prueba }}
+          VOZ_MODELO: ${{ github.event.inputs.voz_modelo || 'latam' }}
+          VOZ_CFG: ${{ github.event.inputs.voz_cfg || '0.35' }}
+          CAJA: ${{ github.event.inputs.caja || 'v1' }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://omqmynobelpqzbzipxjz.supabase.co' }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY || vars.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcW15bm9iZWxwcXpiemlweGp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNDQwODUsImV4cCI6MjEwOTcyMDA4NX0.-70SSFVWYJ1mnZlVbSbQu2lmSupJC9_6EBT4VK4ynx8' }}
         run: |
@@ -118,6 +138,17 @@ jobs:
             [ -z "$g" ] && continue
             id=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$g")
             python scripts/generar.py "$g" build
+            if [ -n "$PRUEBA" ]; then
+              mkdir -p salidas/pruebas
+              nombre="pruebas/$id-$PRUEBA-$(date +%H%M%S)"
+              for c in build/caja-*.jpg; do [ -e "$c" ] && cp "$c" "salidas/pruebas/$id-$PRUEBA-$(basename "$c")"; done
+              curl -sf -X POST "$SUPABASE_URL/storage/v1/object/shorts/$nombre.mp4" \
+                -H "Authorization: Bearer $SUPABASE_KEY" -H "apikey: $SUPABASE_KEY" \
+                -H "Content-Type: video/mp4" --data-binary "@build/$id.mp4"
+              printf '{"id":"%s","prueba":"%s","voz_modelo":"%s","voz_cfg":"%s","caja":"%s","url":"%s"}\n' "$id" "$PRUEBA" "$VOZ_MODELO" "$VOZ_CFG" "$CAJA" \
+                "$SUPABASE_URL/storage/v1/object/public/shorts/$nombre.mp4" > "salidas/pruebas/$id-$PRUEBA.json"
+              continue
+            fi
             cp "build/$id-imagenes.jpg" salidas/ 2>/dev/null || true
             cp "build/$id-meta.json" salidas/ 2>/dev/null || true
             url=""
@@ -139,11 +170,16 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
-          python scripts/aprender.py > /dev/null 2>&1 || true
+          if [ -z "${{ github.event.inputs.prueba }}" ]; then python scripts/aprender.py > /dev/null 2>&1 || true; fi
           git add salidas aprendizaje pronunciacion.json
           git commit -m "Videos generados" || echo "nada nuevo"
           git stash -u -q || true
-          git pull --rebase -q && git push
+          # si otro workflow subio cambios mientras tanto (p. ej. Aprender), se reintenta; en un conflicto gana lo de este run
+          for i in 1 2 3; do
+            if git pull --rebase -q -X theirs; then git push && break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
 
       - name: Guardar cache de Wav2Lip y analisis (aunque algo falle)
         if: always()

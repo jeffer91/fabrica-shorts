@@ -156,7 +156,10 @@ def cargar_modelo_voz():
     """Intenta, en orden: modelo afinado para espanol latinoamericano (v3) -> multilingue v3 -> v2."""
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from huggingface_hub import hf_hub_download, snapshot_download
-    try:
+    if os.environ.get("VOZ_MODELO", "latam") == "multi":
+        print("VOZ_MODELO=multi: se salta el modelo latam")
+    else:
+      try:
         base = Path(snapshot_download("ResembleAI/chatterbox", allow_patterns=[
             "ve.pt", "grapheme_mtl_merged_expanded_v1.json", "conds.pt", "Cangjie5_TC.json"]))
         carpeta = Path("modelo_latam"); carpeta.mkdir(exist_ok=True)
@@ -169,7 +172,7 @@ def cargar_modelo_voz():
         m = cargar_local_flexible(carpeta, "t3_es_mx_latam.safetensors")
         print("Modelo de voz: Chatterbox V3 espanol latinoamericano")
         return m
-    except Exception as e:
+      except Exception as e:
         print("No se pudo cargar el modelo latam:", repr(e)[:200])
     for version in ("v3", None):
         try:
@@ -325,6 +328,8 @@ def ajustar_a_perfil(crudo, texto):
     VOZ_META = {"generada": m, "perfil": {k: PERFIL_VOZ.get(k) for k in ("palabras_seg", "pausa_mediana", "rango_st", "f0_hz")},
                 "tempo": round(tempo, 3), "exag_auto": AJ["exag_auto"], "pausas": round(factor_pausas(), 3),
                 "velocidad_usuario": AJ.get("velocidad", 1.0), "exag_usuario": AJ.get("exag", 0.0)}
+    if PRUEBA:
+        return tempo
     guardar_ajustes(AJ)
     try:
         with open(APRENDIZAJE / "historial.jsonl", "a", encoding="utf-8") as h:
@@ -454,7 +459,7 @@ def sintetizar(modelo, juez, texto, tmp, tomas=2, semilla=0):
                 break
             torch.manual_seed(semilla + 1000 * i + k)
             # cfg_weight bajo = ritmo mas natural y menos "leido"; exaggeration da energia segun el tono
-            wav = modelo.generate(hablada, language_id="es", exaggeration=exag_de(tono), cfg_weight=0.35,
+            wav = modelo.generate(hablada, language_id="es", exaggeration=exag_de(tono), cfg_weight=VOZ_CFG,
                                   temperature=0.8).cpu()
             wav = suavizar_bordes(recortar_silencio(wav, modelo.sr), modelo.sr)
             if not juez:
@@ -956,7 +961,7 @@ def normalizar_clip(clip, cache):
 def cajas_de_clip(norm, huella, w2l, cache, tmp, cajas_mp=None):
     """Caja de la cara en cada cuadro del clip, guardada en la cache. Usa las de MediaPipe (segundos)
     si el analisis las trae; si no, la deteccion de Wav2Lip (muy lenta en CPU)."""
-    npy = cache / f"caras-{huella}.npy"
+    npy = cache / (f"caras-{huella}.npy" if CAJA == "v1" else f"caras-{huella}-{CAJA}.npy")
     n = contar_cuadros(norm)
     if npy.exists():
         cajas = np.load(npy)
@@ -983,6 +988,18 @@ def cajas_de_clip(norm, huella, w2l, cache, tmp, cajas_mp=None):
     return cajas[:n]
 
 
+def dibujar_caja(video, cajas, destino):
+    """Prueba: un cuadro del clip con la caja que recibe Wav2Lip y su linea media (de ahi para abajo se redibuja la boca)."""
+    import cv2
+    cap = cv2.VideoCapture(str(video)); ok, fr = cap.read(); cap.release()
+    if not ok or len(cajas) == 0:
+        return
+    x1, y1, x2, y2 = [int(v) for v in cajas[0]]
+    cv2.rectangle(fr, (x1, y1), (x2, y2), (0, 255, 0), 2)
+    cv2.line(fr, (x1, (y1 + y2) // 2), (x2, (y1 + y2) // 2), (0, 0, 255), 2)
+    cv2.imwrite(str(destino), fr)
+
+
 def contar_cuadros(video):
     r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
                         "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", str(video)],
@@ -993,7 +1010,11 @@ def contar_cuadros(video):
         return 0
 
 
-ANALISIS_VERSION = 2
+ANALISIS_VERSION = 3
+# caja de la cara: "v2" la centra en la punta de la nariz (como la deteccion con la que se entreno Wav2Lip)
+CAJA = os.environ.get("CAJA", "v1")
+VOZ_CFG = float(os.environ.get("VOZ_CFG", "0.35"))
+PRUEBA = os.environ.get("PRUEBA", "")
 
 
 def analizar_clips(normas, cache, hoja=None):
@@ -1113,7 +1134,9 @@ def avatar_con_gestos(wav_path, voz16, tmp, w2l, palabras, dur):
         print("Analisis de gestos no se pudo usar:", repr(e)[:300])
     for g, (norm, huella) in normas.items():
         try:
-            cajas[g] = cajas_de_clip(norm, huella, w2l, cache, tmp, (analisis.get(g) or {}).get("cajas"))
+            cajas[g] = cajas_de_clip(norm, huella, w2l, cache, tmp, (analisis.get(g) or {}).get("cajas2" if CAJA == "v2" else "cajas"))
+            if PRUEBA:
+                dibujar_caja(norm, cajas[g], RAIZ / "build" / f"caja-{g}.jpg")
             clips[g] = norm
         except Exception as e:
             print(f"Gesto '{g}' descartado:", repr(e)[:300])

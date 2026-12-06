@@ -28,6 +28,7 @@ MARGEN = 3                        # cuadros que se quitan alrededor de cada mome
 LABIO_SUP, LABIO_INF = 13, 14           # borde interno de los labios (centro)
 COMISURA_I, COMISURA_D = 78, 308
 FRENTE, MENTON = 10, 152
+NARIZ = 1                          # punta de la nariz
 
 
 def suavizar(x, k=5):
@@ -73,6 +74,10 @@ def medir(clip, landmarker):
         xs = [l.x * ww for l in lm]; ys = [l.y * hh for l in lm]
         alto_px = max(ys) - min(ys)       # como la deteccion de Wav2Lip: algo mas de frente y 15 px bajo el menton
         caja = [max(0, int(min(xs))), max(0, int(min(ys) - 0.1 * alto_px)), min(ww, int(max(xs))), min(hh, int(max(ys)) + 15)]
+        # caja2: centrada en la punta de la nariz; Wav2Lip redibuja la mitad de abajo, asi la boca queda en su sitio
+        ny, my = lm[NARIZ].y * hh, lm[MENTON].y * hh
+        d = max(1.0, my - ny)
+        caja2 = [max(0, int(min(xs))), max(0, int(ny - 1.1 * d)), min(ww, int(max(xs))), min(hh, int(ny + 1.1 * d))]
         filas.append({
             "boca": float(np.linalg.norm(p(LABIO_SUP) - p(LABIO_INF)) / alto),          # apertura de labios
             "ancho_boca": float(np.linalg.norm(p(COMISURA_I) - p(COMISURA_D)) / alto),
@@ -83,7 +88,7 @@ def medir(clip, landmarker):
             "ojos_abiertos": 0.5 * (bs.get("eyeWideLeft", 0.0) + bs.get("eyeWideRight", 0.0)),
             "sonrisa": 0.5 * (bs.get("mouthSmileLeft", 0.0) + bs.get("mouthSmileRight", 0.0)),
             "parpadeo": 0.5 * (bs.get("eyeBlinkLeft", 0.0) + bs.get("eyeBlinkRight", 0.0)),
-            "pitch": pitch, "yaw": yaw, "roll": roll, "cx": cx, "cy": cy, "alto": float(alto), "caja": caja,
+            "pitch": pitch, "yaw": yaw, "roll": roll, "cx": cx, "cy": cy, "alto": float(alto), "caja": caja, "caja2": caja2,
         })
     cap.release()
     n = len(filas)
@@ -96,14 +101,18 @@ def medir(clip, landmarker):
                 m[c][i] = f[c]
     m["cara"] = np.array([f is not None for f in filas])
     # caja de la cara por cuadro (x1, y1, x2, y2) para Wav2Lip; donde no hay cara, la del cuadro mas cercano
-    cajas = [f["caja"] if f else None for f in filas]
+    for clave in ("caja", "caja2"):
+        m["cajas" if clave == "caja" else "cajas2"] = rellenar_cajas([f[clave] if f else None for f in filas])
+    return m, fps
+
+
+def rellenar_cajas(cajas):
     con = [i for i, c in enumerate(cajas) if c]
     if con:
-        for i in range(n):
+        for i in range(len(cajas)):
             if cajas[i] is None:
                 cajas[i] = cajas[min(con, key=lambda j: abs(j - i))]
-    m["cajas"] = cajas if con else []
-    return m, fps
+    return cajas if con else []
 
 
 def tramos(mascara, fps, minimo=MIN_TRAMO):
@@ -210,6 +219,7 @@ def analizar(clip, nombre, landmarker):
         "tramos": lista, "respaldo": respaldo,
         "facciones": expr,
         "cajas": m["cajas"],
+        "cajas2": m["cajas2"],
         "mov_cabeza": {"asentir": round(float(np.nanstd(m["pitch"])), 2), "ladear": round(float(np.nanstd(m["roll"])), 2)},
         "serie": {  # para la hoja del informe (1 valor cada 2 cuadros)
             "boca": [round(float(x), 4) for x in (boca - base)[::2]],
