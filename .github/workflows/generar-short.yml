@@ -144,12 +144,12 @@ jobs:
             portada=$(cat "build/$id-portada.txt" 2>/dev/null || echo 1000)
             if [ -n "$PRUEBA" ]; then
               mkdir -p salidas/pruebas
-              nombre="pruebas/$id-$PRUEBA-$(date +%H%M%S)"
+              nombre="prueba-$id-$PRUEBA-$(date +%H%M%S)"   # en la raiz del bucket (la llave publica no sube a carpetas)
               cp "build/$id-video.jpg" "salidas/pruebas/$id-$PRUEBA-video.jpg" 2>/dev/null || true
               for c in build/caja-*.jpg; do [ -e "$c" ] && cp "$c" "salidas/pruebas/$id-$PRUEBA-$(basename "$c")"; done
               curl -sf -X POST "$SUPABASE_URL/storage/v1/object/shorts/$nombre.mp4" \
                 -H "Authorization: Bearer $SUPABASE_KEY" -H "apikey: $SUPABASE_KEY" \
-                -H "Content-Type: video/mp4" --data-binary "@build/$id.mp4"
+                -H "Content-Type: video/mp4" --data-binary "@build/$id.mp4" || echo "AVISO: no se pudo subir la prueba"
               printf '{"id":"%s","prueba":"%s","voz_modelo":"%s","voz_cfg":"%s","caja":"%s","url":"%s"}\n' "$id" "$PRUEBA" "$VOZ_MODELO" "$VOZ_CFG" "$CAJA" \
                 "$SUPABASE_URL/storage/v1/object/public/shorts/$nombre.mp4" > "salidas/pruebas/$id-$PRUEBA.json"
               continue
