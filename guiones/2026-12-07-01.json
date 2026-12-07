@@ -1,0 +1,72 @@
+{
+  "id": "2026-12-07-01",
+  "titular": "¡Madrid, con diez, empata en San Mamés!",
+  "gancho": "¡El Real Madrid se queda a ocho puntos del Barça!",
+  "desarrollo": "Mira lo que pasó en San Mamés. Al minuto treinta y tres, Tchouaméni vio la roja directa tras revisar el VAR. El Madrid tuvo que jugar con diez. Y en el cincuenta y uno, Laporte la metió de cabeza, tras un córner de Berenguer. ¿Y sabes qué? Cinco minutos después, Dean Huijsen apareció en el área y lo empató. Terminó uno a uno. Ni Mbappé, que entró en el segundo tiempo, pudo ganarlo.",
+  "cierre": "El Barça se escapa. ¿Ocho puntos son demasiados para el Madrid? Comenta y sígueme en 11 Records.",
+  "comentario": "¿El Madrid todavía puede alcanzar al Barça?",
+  "imagenes": [
+    {
+      "buscar": "Santiago Bernabéu stadium",
+      "debe": [
+        "Bernabeu"
+      ],
+      "wiki": "Santiago Bernabéu Stadium",
+      "momento": "Madrid"
+    },
+    {
+      "buscar": "San Mamés stadium Bilbao",
+      "debe": [
+        "Mames"
+      ],
+      "wiki": "San Mamés Stadium (2013)",
+      "momento": "Mamés"
+    },
+    {
+      "buscar": "Aurelien Tchouameni Real Madrid 2025",
+      "debe": [
+        "Tchouameni"
+      ],
+      "wiki": "Aurélien Tchouaméni"
+    },
+    {
+      "buscar": "Aymeric Laporte Athletic Bilbao 2025",
+      "debe": [
+        "Laporte"
+      ],
+      "wiki": "Aymeric Laporte"
+    },
+    {
+      "buscar": "Alex Berenguer Athletic Bilbao",
+      "debe": [
+        "Berenguer"
+      ],
+      "wiki": "Álex Berenguer"
+    },
+    {
+      "buscar": "Dean Huijsen Real Madrid 2025",
+      "debe": [
+        "Huijsen"
+      ],
+      "wiki": "Dean Huijsen"
+    },
+    {
+      "buscar": "Kylian Mbappe Real Madrid 2025",
+      "debe": [
+        "Mbapp"
+      ],
+      "wiki": "Kylian Mbappé",
+      "momento": "Mbappé"
+    },
+    {
+      "buscar": "Camp Nou stadium Barcelona",
+      "debe": [
+        "Camp",
+        "Nou"
+      ],
+      "wiki": "Camp Nou",
+      "momento": "Barça"
+    }
+  ],
+  "fuente": "https://africa.espn.com/football/report/_/gameId/401882785"
+}
