@@ -12,7 +12,7 @@
     {"buscar": "Rodolfo Arruabarrena coach", "debe": ["Arruabarrena"], "wiki": "Rodolfo Arruabarrena"},
     {"buscar": "Álvaro Montero goalkeeper Colombia", "debe": ["Montero"], "wiki": "Álvaro Montero"},
     {"buscar": "Enzo Copetti footballer", "debe": ["Copetti"], "wiki": "Enzo Copetti"},
-    {"buscar": "", "wiki": "Boca Juniors", "momento": "Costa"},
+    {"buscar": "La Bombonera Boca Juniors stadium", "debe": ["Bombonera"], "wiki": "La Bombonera", "momento": "Costa"},
     {"buscar": "Vicente Pizarro footballer", "debe": ["Vicente", "Pizarro"], "wiki": "Vicente Pizarro"},
     {"buscar": "Estadio Monumental River Plate", "debe": ["Monumental"], "momento": "River"}
   ],
