@@ -14,3 +14,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-06-01: rafina, gavi, hansi
 2026-12-06-01: rafina, gavi, hansi
 2026-12-06-02: mohammed, gabriel, arteta
+2026-12-07-01: chuameni, var, laporte, dean, jaisen
