@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-07-02",
+  "titular": "¡Di María elimina a Boca! Central va por River",
+  "gancho": "¡Boca iba por su cuarto título del año, y Di María le cerró la puerta!",
+  "desarrollo": "Semifinal del Clausura en el Gigante de Arroyito: Rosario Central contra el Boca de Arruabarrena. Al comienzo, el VAR revisó una falta del arquero Montero sobre Copetti. ¡Penal! Y Di María no perdonó. ¿Y sabes qué? Apenas arrancó el segundo tiempo, Ayrton Costa rechazó mal, y Vicente Pizarro la mandó adentro. Dos a cero, y Boca afuera. Ahora Central jugará la final con River, que le metió seis a Independiente.",
+  "cierre": "¿Di María también le gana la final a River? Comenta, y sígueme en 11 Records.",
+  "comentario": "¿Quién gana la final: River o Rosario Central?",
+  "imagenes": [
+    {"buscar": "La Bombonera Boca Juniors stadium", "debe": ["Bombonera"], "wiki": "La Bombonera", "momento": "Boca"},
+    {"buscar": "Ángel Di María Rosario Central 2025", "debe": ["Di", "Mar"], "wiki": "Ángel Di María"},
+    {"buscar": "Estadio Gigante de Arroyito Rosario Central", "debe": ["Arroyito"], "wiki": "Estadio Gigante de Arroyito", "momento": "Arroyito"},
+    {"buscar": "Rodolfo Arruabarrena coach", "debe": ["Arruabarrena"], "wiki": "Rodolfo Arruabarrena"},
+    {"buscar": "Álvaro Montero goalkeeper Colombia", "debe": ["Montero"], "wiki": "Álvaro Montero"},
+    {"buscar": "Enzo Copetti footballer", "debe": ["Copetti"], "wiki": "Enzo Copetti"},
+    {"buscar": "Ayrton Costa footballer Boca Juniors", "debe": ["Ayrton", "Costa"], "wiki": "Ayrton Costa"},
+    {"buscar": "Vicente Pizarro footballer", "debe": ["Vicente", "Pizarro"], "wiki": "Vicente Pizarro"},
+    {"buscar": "Estadio Monumental River Plate", "debe": ["Monumental"], "momento": "River"}
+  ],
+  "fuente": "https://www.puntal.com.ar/liga-profesional-futbol-lpf/rosario-central-boca-y-jugara-river-la-final-del-torneo-clausura-n269490"
+}
