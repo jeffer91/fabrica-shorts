@@ -7,11 +7,11 @@
   "comentario": "¿Quién gana la final: River o Rosario Central?",
   "imagenes": [
     {"buscar": "La Bombonera Boca Juniors stadium", "debe": ["Bombonera"], "wiki": "La Bombonera", "momento": "Boca"},
-    {"buscar": "Ángel Di María Rosario Central 2025", "debe": ["Di", "Mar"], "wiki": "Ángel Di María"},
+    {"buscar": "Angel Di Maria Rosario Central", "debe": ["Mar"], "wiki": "Ángel Di María"},
     {"buscar": "Estadio Gigante de Arroyito Rosario Central", "debe": ["Arroyito"], "wiki": "Estadio Gigante de Arroyito", "momento": "Arroyito"},
     {"buscar": "Rodolfo Arruabarrena coach", "debe": ["Arruabarrena"], "wiki": "Rodolfo Arruabarrena"},
     {"buscar": "Álvaro Montero goalkeeper Colombia", "debe": ["Montero"], "wiki": "Álvaro Montero"},
-    {"buscar": "Enzo Copetti footballer", "debe": ["Copetti"], "wiki": "Enzo Copetti"},
+    {"buscar": "Enzo Copetti Racing Club", "debe": ["Copetti"], "wiki": "Enzo Copetti"},
     {"buscar": "La Bombonera Boca Juniors stadium", "debe": ["Bombonera"], "wiki": "La Bombonera", "momento": "Costa"},
     {"buscar": "Vicente Pizarro footballer", "debe": ["Vicente", "Pizarro"], "wiki": "Vicente Pizarro"},
     {"buscar": "Estadio Monumental River Plate", "debe": ["Monumental"], "momento": "River"}
