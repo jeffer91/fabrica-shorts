@@ -1,0 +1,79 @@
+{
+ "id": "2026-12-08-03",
+ "fecha": "2026-12-08 23:10",
+ "voz": {
+  "generada": {
+   "duracion_s": 31.28,
+   "hablado_s": 26.14,
+   "pausa_mediana": 0.325,
+   "pausas_min": 30.7,
+   "rango_st": 3.26,
+   "f0_hz": 181.7,
+   "dinamica_db": 6.87,
+   "palabras": 93,
+   "palabras_seg": 3.56
+  },
+  "perfil": {
+   "palabras_seg": 3.395,
+   "pausa_mediana": 0.312,
+   "rango_st": 2.873,
+   "f0_hz": 180.159
+  },
+  "tempo": 0.954,
+  "exag_auto": 0.0,
+  "pausas": 1.04,
+  "velocidad_usuario": 1.0,
+  "exag_usuario": 0.0
+ },
+ "gestos": [
+  [
+   "sorpresa",
+   0.0,
+   3.59
+  ],
+  [
+   "neutral",
+   3.59,
+   8.87
+  ],
+  [
+   "asentir",
+   8.87,
+   11.69
+  ],
+  [
+   "pregunta",
+   11.69,
+   17.39
+  ],
+  [
+   "senalar",
+   17.39,
+   22.36
+  ],
+  [
+   "emocion",
+   22.36,
+   25.04
+  ],
+  [
+   "pregunta",
+   25.04,
+   27.09
+  ],
+  [
+   "sonrisa",
+   27.09,
+   30.7
+  ]
+ ],
+ "ajustes": {
+  "velocidad": 1.0,
+  "exag": 0.0,
+  "pausas": 1.0,
+  "exag_auto": 0.0,
+  "pesos_gestos": {},
+  "estadisticas": {},
+  "motivos": {}
+ }
+}
