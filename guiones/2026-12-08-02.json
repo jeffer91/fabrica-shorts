@@ -31,12 +31,11 @@
       "momento": "Kompany"
     },
     {
-      "buscar": "Hiroki Ito Bayern Munich",
+      "buscar": "Hiroki Ito FC Bayern",
       "debe": [
-        "Hiroki",
-        "Ito"
+        "Hiroki"
       ],
-      "wiki": "Hiroki Itō",
+      "wiki": "Hiroki Itō (footballer, born 1999)",
       "momento": "Ito"
     },
     {
@@ -65,10 +64,12 @@
       "momento": "Díaz"
     },
     {
-      "buscar": "Slavia Praha fans Eden Arena",
+      "buscar": "SK Slavia Praha 20261019",
       "debe": [
-        "Slavia"
+        "Slavia",
+        "20261019"
       ],
+      "wiki": "SK Slavia Prague",
       "momento": "checos"
     }
   ],
