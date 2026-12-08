@@ -50,11 +50,11 @@
       "momento": "Placente"
     },
     {
-      "buscar": "Spain national football team Euro 2012 final",
+      "buscar": "Celebrando la cuarta Eurocopa de la selección española Madrid 2024",
       "debe": [
-        "Spain",
-        "national",
-        "Euro"
+        "Eurocopa",
+        "seleccion",
+        "espanola"
       ],
       "momento": "España"
     },
