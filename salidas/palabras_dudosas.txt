@@ -26,4 +26,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-08-01: policella
 2026-12-08-01: policella
 2026-12-08-01: policella
-2026-12-08-02: kompany, jurasek, luis
+2026-12-08-02: kompany, jurasek, kubiak
