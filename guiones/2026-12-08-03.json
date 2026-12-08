@@ -6,15 +6,73 @@
   "cierre": "¿Este Barça puede ganar la Champions? Comenta y sígueme en 11 Records, porque esta noche...",
   "comentario": "¿Este Barça de Flick gana la Champions?",
   "imagenes": [
-    {"buscar": "Raphinha FC Barcelona", "debe": ["Raphinha"], "wiki": "Raphinha"},
-    {"buscar": "Erling Haaland Manchester City 2025", "debe": ["Haaland"], "wiki": "Erling Haaland"},
-    {"buscar": "Camp Nou stadium Barcelona", "debe": ["Camp", "Nou"], "wiki": "Camp Nou"},
-    {"buscar": "Lamine Yamal FC Barcelona", "debe": ["Lamine", "Yamal"], "wiki": "Lamine Yamal"},
-    {"buscar": "Hansi Flick FC Barcelona 2025", "debe": ["Flick"], "wiki": "Hansi Flick"},
-    {"buscar": "Fermín López FC Barcelona", "debe": ["Fermin"], "wiki": "Fermín López", "momento": "Fermín"},
-    {"buscar": "Joan García FC Barcelona goalkeeper", "debe": ["Joan", "Garcia"], "wiki": "Joan García (footballer, born 2001)", "momento": "Joan"},
-    {"buscar": "Dani Olmo Barcelona", "debe": ["Olmo"], "wiki": "Dani Olmo"},
-    {"buscar": "Raphinha Barcelona 2025", "debe": ["Raphinha"], "wiki": "Raphinha", "momento": "definió"}
+    {
+      "buscar": "Raphinha FC Barcelona",
+      "debe": [
+        "Raphinha"
+      ],
+      "wiki": "Raphinha"
+    },
+    {
+      "buscar": "Erling Haaland Manchester City 2025",
+      "debe": [
+        "Haaland"
+      ],
+      "wiki": "Erling Haaland"
+    },
+    {
+      "buscar": "Lamine Yamal FC Barcelona",
+      "debe": [
+        "Lamine",
+        "Yamal"
+      ],
+      "wiki": "Lamine Yamal"
+    },
+    {
+      "buscar": "Hansi Flick FC Barcelona 2025",
+      "debe": [
+        "Flick"
+      ],
+      "wiki": "Hansi Flick"
+    },
+    {
+      "buscar": "Fermín López FC Barcelona",
+      "debe": [
+        "Fermin"
+      ],
+      "wiki": "Fermín López",
+      "momento": "Fermín"
+    },
+    {
+      "buscar": "Erling Haaland",
+      "debe": [
+        "Haaland"
+      ],
+      "momento": "Apareció"
+    },
+    {
+      "buscar": "Joan Garcia goalkeeper",
+      "debe": [
+        "Joan",
+        "Garcia"
+      ],
+      "wiki": "Joan García (footballer)",
+      "momento": "Joan"
+    },
+    {
+      "buscar": "Dani Olmo Barcelona",
+      "debe": [
+        "Olmo"
+      ],
+      "wiki": "Dani Olmo"
+    },
+    {
+      "buscar": "Raphinha Brazil",
+      "debe": [
+        "Raphinha"
+      ],
+      "momento": "definió"
+    }
   ],
   "fuente": "https://okdiario.com/deportes/raphinha-tumba-haaland-barcelona-ya-toca-top-8-21361858"
 }
