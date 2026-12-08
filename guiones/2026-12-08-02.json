@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-08-02",
+  "titular": "¡Batacazo! El Slavia le mete cinco al Bayern",
+  "gancho": "¡Cinco goles le metieron al Bayern en su propia casa, y nadie lo vio venir!",
+  "desarrollo": "Pasó este martes en la Champions, en el Allianz Arena. El Bayern de Kompany ganaba rápido, con gol de Hiroki Ito. ¿Y sabes qué? Ahí despertó el Slavia Praga. Jurásek metió dos, Kubiak uno de cabeza, y al descanso ya ganaban tres a uno. Ni con Luis Díaz reaccionó el Bayern. ¡Terminó cinco a tres para los checos, que no habían ganado ni un partido en esta Champions!",
+  "cierre": "¿Crisis o accidente? Comenta y sígueme en 11 Records, porque nadie vio venir esos cinco goles.",
+  "comentario": "¿El Bayern está en crisis o fue solo un mal día?",
+  "imagenes": [
+    {
+      "buscar": "FC Bayern Munich",
+      "debe": [
+        "Bayern"
+      ],
+      "wiki": "FC Bayern Munich",
+      "momento": "Bayern"
+    },
+    {
+      "buscar": "Allianz Arena Munich",
+      "debe": [
+        "Allianz"
+      ],
+      "wiki": "Allianz Arena",
+      "momento": "Allianz"
+    },
+    {
+      "buscar": "Vincent Kompany Bayern 2025",
+      "debe": [
+        "Kompany"
+      ],
+      "wiki": "Vincent Kompany",
+      "momento": "Kompany"
+    },
+    {
+      "buscar": "Hiroki Ito Bayern Munich",
+      "debe": [
+        "Hiroki",
+        "Ito"
+      ],
+      "wiki": "Hiroki Itō",
+      "momento": "Ito"
+    },
+    {
+      "buscar": "SK Slavia Praha",
+      "debe": [
+        "Slavia"
+      ],
+      "wiki": "SK Slavia Prague",
+      "momento": "Slavia"
+    },
+    {
+      "buscar": "David Jurásek Slavia Praha",
+      "debe": [
+        "Jurasek"
+      ],
+      "wiki": "David Jurásek",
+      "momento": "Jurásek"
+    },
+    {
+      "buscar": "Luis Díaz Bayern Munich 2025",
+      "debe": [
+        "Luis",
+        "Diaz"
+      ],
+      "wiki": "Luis Díaz (footballer, born 1997)",
+      "momento": "Díaz"
+    },
+    {
+      "buscar": "Slavia Praha fans Eden Arena",
+      "debe": [
+        "Slavia"
+      ],
+      "momento": "checos"
+    }
+  ],
+  "fuente": "https://www.vavel.com/en/football/2026/12/08/1282724-bayern-munich-vs-slavia-prague-live-latest-score-goals-and-champions-league-updates.html"
+}
