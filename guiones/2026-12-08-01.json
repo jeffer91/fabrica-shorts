@@ -7,23 +7,21 @@
   "comentario": "¿Quién gana el Mundial Sub-17: España, Italia, Senegal o Francia?",
   "imagenes": [
     {
-      "buscar": "Argentina national football team",
+      "buscar": "Argentina national football team - 1 - 2022",
       "debe": [
         "Argentina",
         "national",
-        "team"
+        "2022"
       ],
-      "wiki": "Argentina national football team",
       "momento": "Argentina"
     },
     {
-      "buscar": "Brazil national football team",
+      "buscar": "Team Brazil at 2026 FIFA World Cup by YantsImages",
       "debe": [
         "Brazil",
-        "national",
-        "team"
+        "2026",
+        "YantsImages"
       ],
-      "wiki": "Brazil national football team",
       "momento": "Brasil"
     },
     {
@@ -35,13 +33,12 @@
       "momento": "Doha"
     },
     {
-      "buscar": "Italy national football team",
+      "buscar": "Italy national football team - 2021",
       "debe": [
         "Italy",
         "national",
-        "team"
+        "2021"
       ],
-      "wiki": "Italy national football team",
       "momento": "Italia"
     },
     {
@@ -53,13 +50,12 @@
       "momento": "Placente"
     },
     {
-      "buscar": "Spain national football team",
+      "buscar": "Spain national football team Euro 2012 final",
       "debe": [
         "Spain",
         "national",
-        "team"
+        "Euro"
       ],
-      "wiki": "Spain national football team",
       "momento": "España"
     },
     {
