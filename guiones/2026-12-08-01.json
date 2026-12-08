@@ -7,38 +7,41 @@
   "comentario": "¿Quién gana el Mundial Sub-17: España, Italia, Senegal o Francia?",
   "imagenes": [
     {
-      "buscar": "Flag of Argentina",
+      "buscar": "Argentina national football team",
       "debe": [
-        "Flag",
-        "Argentina"
+        "Argentina",
+        "national",
+        "team"
       ],
-      "wiki": "Flag of Argentina",
+      "wiki": "Argentina national football team",
       "momento": "Argentina"
     },
     {
-      "buscar": "Flag of Brazil",
+      "buscar": "Brazil national football team",
       "debe": [
-        "Flag",
-        "Brazil"
+        "Brazil",
+        "national",
+        "team"
       ],
-      "wiki": "Flag of Brazil",
+      "wiki": "Brazil national football team",
       "momento": "Brasil"
     },
     {
-      "buscar": "Aspire Zone Doha Qatar",
+      "buscar": "Khalifa International Stadium Doha",
       "debe": [
-        "Aspire"
+        "Khalifa"
       ],
-      "wiki": "Aspire Zone",
+      "wiki": "Khalifa International Stadium",
       "momento": "Doha"
     },
     {
-      "buscar": "Flag of Italy",
+      "buscar": "Italy national football team",
       "debe": [
-        "Flag",
-        "Italy"
+        "Italy",
+        "national",
+        "team"
       ],
-      "wiki": "Flag of Italy",
+      "wiki": "Italy national football team",
       "momento": "Italia"
     },
     {
@@ -50,21 +53,23 @@
       "momento": "Placente"
     },
     {
-      "buscar": "Flag of Spain",
+      "buscar": "Spain national football team",
       "debe": [
-        "Flag",
-        "Spain"
+        "Spain",
+        "national",
+        "team"
       ],
-      "wiki": "Flag of Spain",
+      "wiki": "Spain national football team",
       "momento": "España"
     },
     {
-      "buscar": "Flag of Senegal",
+      "buscar": "Senegal national football team",
       "debe": [
-        "Flag",
-        "Senegal"
+        "Senegal",
+        "national",
+        "team"
       ],
-      "wiki": "Flag of Senegal",
+      "wiki": "Senegal national football team",
       "momento": "Senegal"
     }
   ],
