@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-08-03",
+  "titular": "¡Raphinha tumba al City de Haaland!",
+  "gancho": "¡Raphinha tumbó al Manchester City de Haaland en el Camp Nou!",
+  "desarrollo": "Mira cómo fue. Sin Lamine Yamal ni Pedri, el Barça de Hansi Flick golpeó primero: Fermín López, de cabeza, al minuto treinta y cuatro. ¿Y Haaland? Apareció en el setenta y tres, tras una mala salida de Joan García, y lo empató. Pero cinco minutos después, Dani Olmo filtró un pase perfecto, y Raphinha definió a la primera. ¡Dos a uno! Ya lleva veintiséis goles esta temporada.",
+  "cierre": "¿Este Barça puede ganar la Champions? Comenta y sígueme en 11 Records, porque esta noche...",
+  "comentario": "¿Este Barça de Flick gana la Champions?",
+  "imagenes": [
+    {"buscar": "Raphinha FC Barcelona", "debe": ["Raphinha"], "wiki": "Raphinha"},
+    {"buscar": "Erling Haaland Manchester City 2025", "debe": ["Haaland"], "wiki": "Erling Haaland"},
+    {"buscar": "Camp Nou stadium Barcelona", "debe": ["Camp", "Nou"], "wiki": "Camp Nou"},
+    {"buscar": "Lamine Yamal FC Barcelona", "debe": ["Lamine", "Yamal"], "wiki": "Lamine Yamal"},
+    {"buscar": "Hansi Flick FC Barcelona 2025", "debe": ["Flick"], "wiki": "Hansi Flick"},
+    {"buscar": "Fermín López FC Barcelona", "debe": ["Fermin"], "wiki": "Fermín López", "momento": "Fermín"},
+    {"buscar": "Joan García FC Barcelona goalkeeper", "debe": ["Joan", "Garcia"], "wiki": "Joan García (footballer, born 2001)", "momento": "Joan"},
+    {"buscar": "Dani Olmo Barcelona", "debe": ["Olmo"], "wiki": "Dani Olmo"},
+    {"buscar": "Raphinha Barcelona 2025", "debe": ["Raphinha"], "wiki": "Raphinha", "momento": "definió"}
+  ],
+  "fuente": "https://okdiario.com/deportes/raphinha-tumba-haaland-barcelona-ya-toca-top-8-21361858"
+}
