@@ -1,0 +1,72 @@
+{
+  "id": "2026-12-08-01",
+  "titular": "¡Argentina y Brasil, eliminados del Mundial Sub-17!",
+  "gancho": "¡Argentina y Brasil, eliminados el mismo día del Mundial Sub-17, y los dos por penales!",
+  "desarrollo": "Pasó este lunes en Doha, en los cuartos de final. Primero cayó Brasil: empató cero a cero con Italia, y en los penales se despidió. ¿Y Argentina? Imagínate, la Sub-17 de Diego Placente le ganaba dos a cero a España, con goles de Policella y Alcaraz. Pero en los últimos minutos, Trujillano y Zamorano lo empataron. ¡Y en los penales, ganó España! Ahora los españoles van contra Senegal en semifinales.",
+  "cierre": "Sin Argentina ni Brasil, ¿quién gana este Mundial Sub-17? Comenta, y sígueme en 11 Records.",
+  "comentario": "¿Quién gana el Mundial Sub-17: España, Italia, Senegal o Francia?",
+  "imagenes": [
+    {
+      "buscar": "Flag of Argentina",
+      "debe": [
+        "Flag",
+        "Argentina"
+      ],
+      "wiki": "Flag of Argentina",
+      "momento": "Argentina"
+    },
+    {
+      "buscar": "Flag of Brazil",
+      "debe": [
+        "Flag",
+        "Brazil"
+      ],
+      "wiki": "Flag of Brazil",
+      "momento": "Brasil"
+    },
+    {
+      "buscar": "Aspire Zone Doha Qatar",
+      "debe": [
+        "Aspire"
+      ],
+      "wiki": "Aspire Zone",
+      "momento": "Doha"
+    },
+    {
+      "buscar": "Flag of Italy",
+      "debe": [
+        "Flag",
+        "Italy"
+      ],
+      "wiki": "Flag of Italy",
+      "momento": "Italia"
+    },
+    {
+      "buscar": "Diego Placente",
+      "debe": [
+        "Placente"
+      ],
+      "wiki": "Diego Placente",
+      "momento": "Placente"
+    },
+    {
+      "buscar": "Flag of Spain",
+      "debe": [
+        "Flag",
+        "Spain"
+      ],
+      "wiki": "Flag of Spain",
+      "momento": "España"
+    },
+    {
+      "buscar": "Flag of Senegal",
+      "debe": [
+        "Flag",
+        "Senegal"
+      ],
+      "wiki": "Flag of Senegal",
+      "momento": "Senegal"
+    }
+  ],
+  "fuente": "https://www.lanacion.com.ar/deportes/futbol/como-salio-la-seleccion-argentina-sub-17-vs-espana-en-el-partido-del-mundial-2026-nid07122026/"
+}
