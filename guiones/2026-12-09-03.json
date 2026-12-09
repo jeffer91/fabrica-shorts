@@ -8,54 +8,74 @@
   "imagenes": [
     {
       "buscar": "San Siro stadium Milan",
-      "debe": ["Siro"],
+      "debe": [
+        "Siro"
+      ],
       "wiki": "San Siro",
       "momento": "Inter"
     },
     {
       "buscar": "Westfalenstadion Signal Iduna Park Dortmund",
-      "debe": ["Iduna"],
+      "debe": [
+        "Iduna"
+      ],
       "wiki": "Westfalenstadion",
       "momento": "Dortmund"
     },
     {
       "buscar": "Lautaro Martinez Inter Milan 2025",
-      "debe": ["Lautaro"],
+      "debe": [
+        "Lautaro"
+      ],
       "wiki": "Lautaro Martínez",
       "momento": "Lautaro"
     },
     {
       "buscar": "Federico Dimarco Inter 2025",
-      "debe": ["Dimarco"],
+      "debe": [
+        "Dimarco"
+      ],
       "wiki": "Federico Dimarco",
       "momento": "Dimarco"
     },
     {
       "buscar": "Cristian Chivu coach",
-      "debe": ["Chivu"],
+      "debe": [
+        "Chivu"
+      ],
       "wiki": "Cristian Chivu",
       "momento": "Chivu"
     },
     {
-      "buscar": "Josep Martinez goalkeeper Inter",
-      "debe": ["Josep", "Martinez"],
-      "momento": "Josep"
+      "buscar": "Josep Martínez Genoa goalkeeper",
+      "debe": [
+        "Josep",
+        "Mart"
+      ],
+      "momento": "Josep",
+      "wiki": "Josep Martínez (footballer, born 1998)"
     },
     {
-      "buscar": "Serhou Guirassy Borussia Dortmund 2025",
-      "debe": ["Guirassy"],
+      "buscar": "Serhou Guirassy",
+      "debe": [
+        "Guirassy"
+      ],
       "wiki": "Serhou Guirassy",
       "momento": "Guirassy"
     },
     {
       "buscar": "Maximilian Beier Borussia Dortmund",
-      "debe": ["Beier"],
+      "debe": [
+        "Beier"
+      ],
       "wiki": "Maximilian Beier",
       "momento": "empujó"
     },
     {
       "buscar": "Niko Kovac Borussia Dortmund 2025",
-      "debe": ["Kovac"],
+      "debe": [
+        "Kovac"
+      ],
       "wiki": "Niko Kovač",
       "momento": "Kovac"
     }
