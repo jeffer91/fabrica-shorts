@@ -1,0 +1,80 @@
+{
+  "id": "2026-12-09-02",
+  "titular": "¡Doblete de Mbappé y Madrid golea al Arsenal!",
+  "gancho": "¡Seis goles en un solo tiempo, y el Real Madrid le metió cuatro al Arsenal en Londres!",
+  "desarrollo": "Ojo, el Madrid de Mourinho visitó el Emirates, y arrancó volando. Mbappé marcó en el minuto dos, y Diomandé hizo el segundo. Odegaard descontó, pero Mbappé respondió con su doblete. Gyökeres metió otro de cabeza, y Bellingham puso el cuatro a dos antes del descanso. ¿Y en el segundo tiempo? Nadie más marcó. Así, el Madrid suma seis victorias en seis partidos de esta Champions.",
+  "cierre": "¿Quién para a este Madrid? Comenta y sigue a 11 Records, porque seis goles en un solo tiempo...",
+  "comentario": "¿Quién para a este Real Madrid de Mourinho?",
+  "imagenes": [
+    {
+      "buscar": "Emirates Stadium Arsenal",
+      "debe": [
+        "Emirates"
+      ],
+      "wiki": "Emirates Stadium",
+      "momento": "Londres"
+    },
+    {
+      "buscar": "José Mourinho 2025",
+      "debe": [
+        "Mourinho"
+      ],
+      "wiki": "José Mourinho"
+    },
+    {
+      "buscar": "Kylian Mbappé Real Madrid 2025",
+      "debe": [
+        "Mbappe"
+      ],
+      "wiki": "Kylian Mbappé",
+      "momento": "Mbappé"
+    },
+    {
+      "buscar": "Yan Diomande footballer",
+      "debe": [
+        "Diomande"
+      ],
+      "momento": "Diomandé",
+      "wiki": "Yan Diomande"
+    },
+    {
+      "buscar": "Martin Odegaard Arsenal 2025",
+      "debe": [
+        "Odegaard"
+      ],
+      "wiki": "Martin Ødegaard",
+      "momento": "Odegaard"
+    },
+    {
+      "buscar": "Kylian Mbappé Real Madrid celebration",
+      "debe": [
+        "Mbappe"
+      ],
+      "momento": "doblete"
+    },
+    {
+      "buscar": "Viktor Gyökeres Arsenal 2025",
+      "debe": [
+        "Gyokeres"
+      ],
+      "wiki": "Viktor Gyökeres",
+      "momento": "Gyökeres"
+    },
+    {
+      "buscar": "Jude Bellingham Real Madrid 2025",
+      "debe": [
+        "Bellingham"
+      ],
+      "wiki": "Jude Bellingham"
+    },
+    {
+      "buscar": "Santiago Bernabéu stadium",
+      "debe": [
+        "Bernabeu"
+      ],
+      "wiki": "Santiago Bernabéu Stadium",
+      "momento": "victorias"
+    }
+  ],
+  "fuente": "https://www.sdpnoticias.com/deportes/real-madrid-vence-al-arsenal-y-toma-el-liderato-de-la-champions-league/"
+}
