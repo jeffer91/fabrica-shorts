@@ -30,3 +30,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-08-03: lamin, yamal, fermin, rafina
 2026-12-08-03: lamin, yamal, fermin, rafina
 2026-12-09-01: goretzka, vitinha
+2026-12-09-01: park, unai, vitinha
