@@ -46,7 +46,7 @@
       "momento": "Odegaard"
     },
     {
-      "buscar": "Kylian Mbappé Real Madrid celebration",
+      "buscar": "Kylian Mbappé",
       "debe": [
         "Mbappe"
       ],
@@ -61,11 +61,12 @@
       "momento": "Gyökeres"
     },
     {
-      "buscar": "Jude Bellingham Real Madrid 2025",
+      "buscar": "",
       "debe": [
         "Bellingham"
       ],
-      "wiki": "Jude Bellingham"
+      "wiki": "Jude Bellingham",
+      "momento": "Bellingham"
     },
     {
       "buscar": "Santiago Bernabéu stadium",
