@@ -1,0 +1,64 @@
+{
+  "id": "2026-12-09-03",
+  "titular": "¡Remontada en el último suspiro! Dortmund tumba al Inter",
+  "gancho": "¡El Inter ganaba en Alemania, y lo perdió todo en el último suspiro!",
+  "desarrollo": "En Dortmund, Lautaro Martínez puso un taco de lujo, y Dimarco abrió el marcador. ¡Uno a cero para el Inter de Chivu! Pero en el segundo tiempo, el arquero Josep Martínez chocó con Beier. ¡Penal! Guirassy no falló. ¿Y sabes qué? En el tiempo añadido, Fabio Silva la puso al medio, y Beier la empujó. ¡Dos a uno! El Dortmund de Kovac lo dio vuelta.",
+  "cierre": "¿Se le escapa la Champions al Inter? Comenta y sígueme en 11 Records, porque ojo, el Inter ganaba...",
+  "comentario": "¿El Inter de Chivu todavía se mete entre los ocho primeros?",
+  "imagenes": [
+    {
+      "buscar": "San Siro stadium Milan",
+      "debe": ["Siro"],
+      "wiki": "San Siro",
+      "momento": "Inter"
+    },
+    {
+      "buscar": "Westfalenstadion Signal Iduna Park Dortmund",
+      "debe": ["Iduna"],
+      "wiki": "Westfalenstadion",
+      "momento": "Dortmund"
+    },
+    {
+      "buscar": "Lautaro Martinez Inter Milan 2025",
+      "debe": ["Lautaro"],
+      "wiki": "Lautaro Martínez",
+      "momento": "Lautaro"
+    },
+    {
+      "buscar": "Federico Dimarco Inter 2025",
+      "debe": ["Dimarco"],
+      "wiki": "Federico Dimarco",
+      "momento": "Dimarco"
+    },
+    {
+      "buscar": "Cristian Chivu coach",
+      "debe": ["Chivu"],
+      "wiki": "Cristian Chivu",
+      "momento": "Chivu"
+    },
+    {
+      "buscar": "Josep Martinez goalkeeper Inter",
+      "debe": ["Josep", "Martinez"],
+      "momento": "Josep"
+    },
+    {
+      "buscar": "Serhou Guirassy Borussia Dortmund 2025",
+      "debe": ["Guirassy"],
+      "wiki": "Serhou Guirassy",
+      "momento": "Guirassy"
+    },
+    {
+      "buscar": "Maximilian Beier Borussia Dortmund",
+      "debe": ["Beier"],
+      "wiki": "Maximilian Beier",
+      "momento": "empujó"
+    },
+    {
+      "buscar": "Niko Kovac Borussia Dortmund 2025",
+      "debe": ["Kovac"],
+      "wiki": "Niko Kovač",
+      "momento": "Kovac"
+    }
+  ],
+  "fuente": "https://www.goal.com/en/news/inter-throw-it-away-as-dortmund-come-from-behind-to-win-2-1-in-the-94th-minute-direct-last-16-spot-slips-further-away-but-injuries-are-worse-news/bltab1ce8e1b768596c"
+}
