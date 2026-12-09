@@ -33,3 +33,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-09-01: park, unai, vitinha
 2026-12-09-02: embape, gyokeres
 2026-12-09-02: embape, gyokeres
+2026-12-09-03: kivu, baier, guirasi
