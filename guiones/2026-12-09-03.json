@@ -47,13 +47,12 @@
       "momento": "Chivu"
     },
     {
-      "buscar": "Josep Martínez Genoa goalkeeper",
+      "buscar": "Maximilian Beier Borussia Dortmund",
       "debe": [
-        "Josep",
-        "Mart"
+        "Beier"
       ],
-      "momento": "Josep",
-      "wiki": "Josep Martínez (footballer, born 1998)"
+      "wiki": "Maximilian Beier",
+      "momento": "Beier"
     },
     {
       "buscar": "Serhou Guirassy",
@@ -64,8 +63,9 @@
       "momento": "Guirassy"
     },
     {
-      "buscar": "Maximilian Beier Borussia Dortmund",
+      "buscar": "Maximilian Beier",
       "debe": [
+        "Maximilian",
         "Beier"
       ],
       "wiki": "Maximilian Beier",
