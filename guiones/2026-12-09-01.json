@@ -6,15 +6,75 @@
   "cierre": "¿Es Pacho el mejor defensa del mundo? Comenta y sigue a 11 Records, porque ojo, un ecuatoriano...",
   "comentario": "¿Pacho es el mejor central del mundo hoy?",
   "imagenes": [
-    {"buscar": "Willian Pacho Paris Saint-Germain", "debe": ["Pacho"], "wiki": "Willian Pacho"},
-    {"buscar": "Luis Enrique Paris Saint-Germain coach 2025", "debe": ["Luis", "Enrique"], "wiki": "Luis Enrique"},
-    {"buscar": "Villa Park stadium Aston Villa", "debe": ["Villa", "Park"], "wiki": "Villa Park", "momento": "Villa Park"},
-    {"buscar": "Unai Emery Aston Villa 2025", "debe": ["Emery"], "wiki": "Unai Emery"},
-    {"buscar": "Leon Goretzka 2025", "debe": ["Goretzka"], "wiki": "Leon Goretzka"},
-    {"buscar": "Willian Pacho Ecuador", "debe": ["Pacho"], "momento": "Willian"},
-    {"buscar": "Vitinha Paris Saint-Germain 2025", "debe": ["Vitinha"]},
-    {"buscar": "Parc des Princes stadium", "debe": ["Parc", "Princes"], "wiki": "Parc des Princes", "momento": "invicto"},
-    {"buscar": "Willian Pacho PSG 2025", "debe": ["Pacho"], "momento": "defensa"}
+    {
+      "buscar": "Willian Pacho Paris Saint-Germain",
+      "debe": [
+        "Pacho"
+      ],
+      "wiki": "Willian Pacho",
+      "momento": "ecuatoriano"
+    },
+    {
+      "buscar": "Luis Enrique Paris Saint-Germain coach 2025",
+      "debe": [
+        "Luis",
+        "Enrique"
+      ],
+      "wiki": "Luis Enrique"
+    },
+    {
+      "buscar": "Villa Park stadium Aston Villa",
+      "debe": [
+        "Villa",
+        "Park"
+      ],
+      "wiki": "Villa Park",
+      "momento": "Villa Park"
+    },
+    {
+      "buscar": "Unai Emery Aston Villa 2025",
+      "debe": [
+        "Emery"
+      ],
+      "wiki": "Unai Emery"
+    },
+    {
+      "buscar": "Leon Goretzka 2025",
+      "debe": [
+        "Goretzka"
+      ],
+      "wiki": "Leon Goretzka"
+    },
+    {
+      "buscar": "Willian Pacho Ecuador",
+      "debe": [
+        "Pacho"
+      ],
+      "momento": "Willian"
+    },
+    {
+      "buscar": "Vitinha Paris Saint-Germain Portugal",
+      "debe": [
+        "Vitinha"
+      ],
+      "wiki": "Vitinha (footballer, born February 2000)"
+    },
+    {
+      "buscar": "Parc des Princes stadium",
+      "debe": [
+        "Parc",
+        "Princes"
+      ],
+      "wiki": "Parc des Princes",
+      "momento": "invicto"
+    },
+    {
+      "buscar": "Willian Pacho Cote D'Ivoire Ecuador 2026",
+      "debe": [
+        "Pacho"
+      ],
+      "momento": "defensa"
+    }
   ],
   "fuente": "https://www.espn.com/soccer/report/_/gameId/401915286"
 }
