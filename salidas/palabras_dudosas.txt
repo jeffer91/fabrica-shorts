@@ -37,3 +37,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-09-03: kivu, baier, guirasi
 2026-12-09-03: kivu, baier, guirasi
 2026-12-10-01: wirtz
+2026-12-10-01: wirtz
