@@ -6,15 +6,83 @@
   "cierre": "El Liverpool cae al séptimo puesto. ¿Lo viste venir? Comenta y sígueme en 11 Records, porque en diez partidos...",
   "comentario": "¿Iraola es el técnico correcto para este Liverpool?",
   "imagenes": [
-    {"buscar": "Estadio do Dragao Porto", "debe": ["Dragao"], "wiki": "Estádio do Dragão", "momento": "Porto"},
-    {"buscar": "Anfield stadium Liverpool", "debe": ["Anfield"], "wiki": "Anfield", "momento": "Anfield"},
-    {"buscar": "Diogo Jota Liverpool", "debe": ["Diogo", "Jota"], "wiki": "Diogo Jota", "momento": "Jota"},
-    {"buscar": "Florian Wirtz 2025", "debe": ["Wirtz"], "wiki": "Florian Wirtz", "momento": "Wirtz"},
-    {"buscar": "Andoni Iraola coach", "debe": ["Iraola"], "wiki": "Andoni Iraola", "momento": "Iraola"},
-    {"buscar": "Pepê Aquino FC Porto", "debe": ["Pepe", "Aquino"], "wiki": "Pepê (footballer, born 1997)", "momento": "Pepê"},
-    {"buscar": "Borja Sainz footballer", "debe": ["Borja", "Sainz"], "wiki": "Borja Sainz", "momento": "Sainz"},
-    {"buscar": "Estadio do Dragao FC Porto", "debe": ["Dragao"], "wiki": "Estádio do Dragão", "momento": "triunfo"},
-    {"buscar": "Anfield Kop Liverpool", "debe": ["Anfield"], "wiki": "Anfield", "momento": "séptimo"}
+    {
+      "buscar": "FC Porto Intercontinental champion walls Estadio do Dragao",
+      "debe": [
+        "Intercontinental",
+        "Dragao"
+      ],
+      "wiki": "Estádio do Dragão",
+      "momento": "Porto"
+    },
+    {
+      "buscar": "Anfield stadium Liverpool",
+      "debe": [
+        "Anfield"
+      ],
+      "wiki": "Anfield",
+      "momento": "Anfield"
+    },
+    {
+      "buscar": "Diogo Jota Liverpool",
+      "debe": [
+        "Diogo",
+        "Jota"
+      ],
+      "wiki": "Diogo Jota",
+      "momento": "Jota"
+    },
+    {
+      "buscar": "",
+      "debe": [
+        "Wirtz"
+      ],
+      "wiki": "Florian Wirtz",
+      "momento": "Wirtz"
+    },
+    {
+      "buscar": "Andoni Iraola coach",
+      "debe": [
+        "Iraola"
+      ],
+      "wiki": "Andoni Iraola",
+      "momento": "Iraola"
+    },
+    {
+      "buscar": "Pepê Aquino FC Porto",
+      "debe": [
+        "Pepe",
+        "Aquino"
+      ],
+      "wiki": "Pepê (footballer, born 1997)",
+      "momento": "Pepê"
+    },
+    {
+      "buscar": "Borja Sainz",
+      "debe": [
+        "Borja",
+        "Sainz"
+      ],
+      "wiki": "Estádio do Dragão",
+      "momento": "Sainz"
+    },
+    {
+      "buscar": "",
+      "debe": [
+        "Dragao"
+      ],
+      "wiki": "Estádio do Dragão",
+      "momento": "triunfo"
+    },
+    {
+      "buscar": "Andoni Iraola",
+      "debe": [
+        "Andoni",
+        "Iraola"
+      ],
+      "wiki": "Andoni Iraola",
+      "momento": "séptimo"
+    }
   ],
   "fuente": "https://www.espn.com/soccer/report/_/gameId/401915369"
 }
