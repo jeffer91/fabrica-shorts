@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-10-01",
+  "titular": "¡Batacazo en Anfield! Porto remonta al Liverpool",
+  "gancho": "¡En diez partidos, el Porto nunca le había ganado al Liverpool! Hasta anoche, en Anfield.",
+  "desarrollo": "Noche de homenaje a Diogo Jota, que jugó en los dos clubes. Al minuto sesenta, Florian Wirtz abrió el marcador. ¡Uno a cero para el Liverpool de Iraola! Ojo, en el ochenta, Pepê empató con un remate desviado. ¿Y sabes qué? En el ochenta y nueve, Borja Sainz metió el gol de la victoria. ¡Primer triunfo del Porto ante el Liverpool en su historia!",
+  "cierre": "El Liverpool cae al séptimo puesto. ¿Lo viste venir? Comenta y sígueme en 11 Records, porque en diez partidos...",
+  "comentario": "¿Iraola es el técnico correcto para este Liverpool?",
+  "imagenes": [
+    {"buscar": "Estadio do Dragao Porto", "debe": ["Dragao"], "wiki": "Estádio do Dragão", "momento": "Porto"},
+    {"buscar": "Anfield stadium Liverpool", "debe": ["Anfield"], "wiki": "Anfield", "momento": "Anfield"},
+    {"buscar": "Diogo Jota Liverpool", "debe": ["Diogo", "Jota"], "wiki": "Diogo Jota", "momento": "Jota"},
+    {"buscar": "Florian Wirtz 2025", "debe": ["Wirtz"], "wiki": "Florian Wirtz", "momento": "Wirtz"},
+    {"buscar": "Andoni Iraola coach", "debe": ["Iraola"], "wiki": "Andoni Iraola", "momento": "Iraola"},
+    {"buscar": "Pepê Aquino FC Porto", "debe": ["Pepe", "Aquino"], "wiki": "Pepê (footballer, born 1997)", "momento": "Pepê"},
+    {"buscar": "Borja Sainz footballer", "debe": ["Borja", "Sainz"], "wiki": "Borja Sainz", "momento": "Sainz"},
+    {"buscar": "Estadio do Dragao FC Porto", "debe": ["Dragao"], "wiki": "Estádio do Dragão", "momento": "triunfo"},
+    {"buscar": "Anfield Kop Liverpool", "debe": ["Anfield"], "wiki": "Anfield", "momento": "séptimo"}
+  ],
+  "fuente": "https://www.espn.com/soccer/report/_/gameId/401915369"
+}
