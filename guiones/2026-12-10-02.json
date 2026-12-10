@@ -9,7 +9,7 @@
     {
       "buscar": "Christian Eriksen Denmark",
       "debe": [
-        "Eriksen"
+        "Christian Eriksen"
       ],
       "wiki": "Christian Eriksen",
       "momento": "vida"
@@ -34,7 +34,7 @@
     {
       "buscar": "Christian Eriksen Brentford 2022",
       "debe": [
-        "Eriksen"
+        "Christian Eriksen"
       ],
       "wiki": "Christian Eriksen",
       "momento": "Brentford"
@@ -42,7 +42,7 @@
     {
       "buscar": "Christian Eriksen Manchester United",
       "debe": [
-        "Eriksen"
+        "Christian Eriksen"
       ],
       "wiki": "Christian Eriksen",
       "momento": "United"
@@ -56,20 +56,17 @@
       "momento": "Odense"
     },
     {
-      "buscar": "Christian Eriksen Wolfsburg 2025",
+      "buscar": "Christian Eriksen VfL Wolfsburg",
       "debe": [
-        "Eriksen"
+        "Christian Eriksen"
       ],
-      "wiki": "Christian Eriksen",
       "momento": "decisión"
     },
     {
-      "buscar": "Denmark national football team",
+      "buscar": "Christian Eriksen Denmark Euro",
       "debe": [
-        "Denmark",
-        "national"
+        "Christian Eriksen"
       ],
-      "wiki": "Denmark national football team",
       "momento": "Dinamarca"
     }
   ],
