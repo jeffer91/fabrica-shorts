@@ -1,0 +1,77 @@
+{
+  "id": "2026-12-10-02",
+  "titular": "¡Eriksen se retira! El adiós más emotivo",
+  "gancho": "¡Volvió a la vida en plena Eurocopa, y ahora dice adiós al fútbol!",
+  "desarrollo": "Este miércoles, Christian Eriksen anunció su retiro, a los treinta y cuatro años. ¿Recuerdas la Euro 2020? En Copenhague, ante Finlandia, sufrió un paro cardíaco en la cancha. Volvió con un desfibrilador implantado, y brilló en el Brentford y en el Manchester United. Pero en junio, en un amistoso ante Ucrania en Odense, se desplomó otra vez. Su desfibrilador le dio una descarga. Ojo, dice que ningún médico le pidió parar: fue su decisión.",
+  "cierre": "Ciento cincuenta y un partidos con Dinamarca, récord. ¿Qué momento suyo te marcó? Comenta y sígueme en 11 Records.",
+  "comentario": "¿Qué momento de Eriksen nunca vas a olvidar?",
+  "imagenes": [
+    {
+      "buscar": "Christian Eriksen Denmark",
+      "debe": [
+        "Eriksen"
+      ],
+      "wiki": "Christian Eriksen",
+      "momento": "vida"
+    },
+    {
+      "buscar": "Christian Eriksen Denmark national team",
+      "debe": [
+        "Christian",
+        "Eriksen"
+      ],
+      "wiki": "Christian Eriksen",
+      "momento": "Christian"
+    },
+    {
+      "buscar": "Parken Stadium Copenhagen",
+      "debe": [
+        "Parken"
+      ],
+      "wiki": "Parken Stadium",
+      "momento": "Copenhague"
+    },
+    {
+      "buscar": "Christian Eriksen Brentford 2022",
+      "debe": [
+        "Eriksen"
+      ],
+      "wiki": "Christian Eriksen",
+      "momento": "Brentford"
+    },
+    {
+      "buscar": "Christian Eriksen Manchester United",
+      "debe": [
+        "Eriksen"
+      ],
+      "wiki": "Christian Eriksen",
+      "momento": "United"
+    },
+    {
+      "buscar": "Odense Stadion Nature Energy Park",
+      "debe": [
+        "Odense"
+      ],
+      "wiki": "Odense Stadium",
+      "momento": "Odense"
+    },
+    {
+      "buscar": "Christian Eriksen Wolfsburg 2025",
+      "debe": [
+        "Eriksen"
+      ],
+      "wiki": "Christian Eriksen",
+      "momento": "decisión"
+    },
+    {
+      "buscar": "Denmark national football team",
+      "debe": [
+        "Denmark",
+        "national"
+      ],
+      "wiki": "Denmark national football team",
+      "momento": "Dinamarca"
+    }
+  ],
+  "fuente": "https://www.espn.co.uk/football/story/_/id/50731010/christian-eriksen-retires-man-united-tottenham"
+}
