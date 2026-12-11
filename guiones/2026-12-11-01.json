@@ -6,15 +6,79 @@
   "cierre": "El domingo se define en el Akron. ¿Chivas puede remontar después de esa chilena? Comenta y sigue a 11 Records.",
   "comentario": "¿Cruz Azul bicampeón o remontada de Chivas en el Akron?",
   "imagenes": [
-    {"buscar": "Nicolás Ibáñez Cruz Azul", "debe": ["Ibanez"], "wiki": "Nicolás Ibáñez", "momento": "chilena"},
-    {"buscar": "Cruz Azul football club", "debe": ["Cruz Azul"], "wiki": "Cruz Azul", "momento": "Cruz"},
-    {"buscar": "Estadio Azteca stadium", "debe": ["Azteca"], "wiki": "Estadio Azteca", "momento": "Azteca"},
-    {"buscar": "Club Deportivo Guadalajara Chivas", "debe": ["Guadalajara"], "wiki": "Club Deportivo Guadalajara", "momento": "Guadalajara"},
-    {"buscar": "Gabriel Fernández Cruz Azul", "debe": ["Gabriel", "Fernandez"], "wiki": "Gabriel Fernández (footballer, born 1994)", "momento": "Toro"},
-    {"buscar": "Nicolás Ibáñez footballer", "debe": ["Ibanez"], "wiki": "Nicolás Ibáñez", "momento": "Ibáñez"},
-    {"buscar": "Omar Govea", "debe": ["Govea"], "wiki": "Omar Govea", "momento": "Govea"},
-    {"buscar": "Cruz Azul team", "debe": ["Cruz Azul"], "wiki": "Cruz Azul", "momento": "bicampeonato"},
-    {"buscar": "Estadio Akron Guadalajara", "debe": ["Akron"], "wiki": "Estadio Akron", "momento": "Akron"}
+    {
+      "buscar": "Estadio Azteca stadium",
+      "debe": [
+        "Azteca"
+      ],
+      "wiki": "Estadio Azteca",
+      "momento": "chilena"
+    },
+    {
+      "buscar": "Club Deportivo Guadalajara Chivas",
+      "debe": [
+        "Guadalajara"
+      ],
+      "wiki": "Club Deportivo Guadalajara",
+      "momento": "Chivas"
+    },
+    {
+      "buscar": "Estadio Azteca Mexico City",
+      "debe": [
+        "Azteca"
+      ],
+      "momento": "Azteca"
+    },
+    {
+      "buscar": "",
+      "debe": [
+        "Gabriel",
+        "Fernandez"
+      ],
+      "wiki": "Gabriel Fernández (futbolista uruguayo)",
+      "momento": "Toro"
+    },
+    {
+      "buscar": "",
+      "debe": [
+        "Gabriel",
+        "Fernandez"
+      ],
+      "wiki": "Gabriel Fernández (footballer, born 1994)",
+      "momento": "empató"
+    },
+    {
+      "buscar": "",
+      "debe": [
+        "Ibanez"
+      ],
+      "wiki": "Nicolás Ibáñez",
+      "momento": "Ibáñez"
+    },
+    {
+      "buscar": "Omar Govea",
+      "debe": [
+        "Govea"
+      ],
+      "wiki": "Omar Govea",
+      "momento": "Govea"
+    },
+    {
+      "buscar": "Cruz Azul equipo 1972",
+      "debe": [
+        "Cruz azul",
+        "1972"
+      ],
+      "momento": "bicampeonato"
+    },
+    {
+      "buscar": "Estadio Akron Guadalajara",
+      "debe": [
+        "Akron"
+      ],
+      "wiki": "Estadio Akron",
+      "momento": "Akron"
+    }
   ],
   "fuente": "https://www.excelsior.com.mx/deportes/por-bicampeonato-cruz-azul-remonta-chivas-2-1-final-ida-con-golazo-nico-ibanez"
 }
