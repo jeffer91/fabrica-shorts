@@ -45,3 +45,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-11-01: akron, records
 2026-12-11-01: akron, records
 2026-12-11-02: japoel, beer, ekator, muani, kolo
+2026-12-11-02: japoel, beer, ekator, muani, kolo
