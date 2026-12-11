@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-11-01",
+  "titular": "¡Chilena de Ibáñez! Cruz Azul golpea a Chivas",
+  "gancho": "¡Una chilena en plena final! Así Cruz Azul le dio vuelta a Chivas.",
+  "desarrollo": "Mira, final de ida del Apertura, en el Estadio Azteca. Al minuto once, José Castillo puso adelante al Guadalajara. Pero en el segundo tiempo, el Toro Fernández empató el partido. ¿Y el gol del triunfo? Un rebote de córner, y Nicolás Ibáñez se inventó una chilena. ¡Dos a uno! Encima, Chivas terminó con diez por la expulsión de Omar Govea. Cruz Azul busca su primer bicampeonato.",
+  "cierre": "El domingo se define en el Akron. ¿Chivas puede remontar después de esa chilena? Comenta y sigue a 11 Records.",
+  "comentario": "¿Cruz Azul bicampeón o remontada de Chivas en el Akron?",
+  "imagenes": [
+    {"buscar": "Nicolás Ibáñez Cruz Azul", "debe": ["Ibanez"], "wiki": "Nicolás Ibáñez", "momento": "chilena"},
+    {"buscar": "Cruz Azul football club", "debe": ["Cruz Azul"], "wiki": "Cruz Azul", "momento": "Cruz"},
+    {"buscar": "Estadio Azteca stadium", "debe": ["Azteca"], "wiki": "Estadio Azteca", "momento": "Azteca"},
+    {"buscar": "Club Deportivo Guadalajara Chivas", "debe": ["Guadalajara"], "wiki": "Club Deportivo Guadalajara", "momento": "Guadalajara"},
+    {"buscar": "Gabriel Fernández Cruz Azul", "debe": ["Gabriel", "Fernandez"], "wiki": "Gabriel Fernández (footballer, born 1994)", "momento": "Toro"},
+    {"buscar": "Nicolás Ibáñez footballer", "debe": ["Ibanez"], "wiki": "Nicolás Ibáñez", "momento": "Ibáñez"},
+    {"buscar": "Omar Govea", "debe": ["Govea"], "wiki": "Omar Govea", "momento": "Govea"},
+    {"buscar": "Cruz Azul team", "debe": ["Cruz Azul"], "wiki": "Cruz Azul", "momento": "bicampeonato"},
+    {"buscar": "Estadio Akron Guadalajara", "debe": ["Akron"], "wiki": "Estadio Akron", "momento": "Akron"}
+  ],
+  "fuente": "https://www.excelsior.com.mx/deportes/por-bicampeonato-cruz-azul-remonta-chivas-2-1-final-ida-con-golazo-nico-ibanez"
+}
