@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-11-02",
+  "titular": "¡Gol al minuto uno! La Juve golea cinco a uno",
+  "gancho": "¡Gol en el primer minuto! Así arrancó la goleada de la Juventus en Europa League.",
+  "desarrollo": "Mira, sexta jornada, visita al Hapoel Beer Sheva. Y en el minuto uno, Ekhator ya había marcado. Después, Nico González hizo el segundo. Kolo Muani puso el tres a cero antes del descanso. ¿Y en el segundo tiempo? Ekhator firmó su doblete, y Kolo Muani también repitió. ¡Cinco a cero! El Hapoel apenas descontó al minuto ochenta y siete.",
+  "cierre": "Cinco a uno fuera de casa. ¿Quién frena a esta Juve desde el primer minuto? Comenta y sigue a 11 Records.",
+  "comentario": "¿La Juve de Ekhator y Kolo Muani puede ganar la Europa League?",
+  "imagenes": [
+    {"buscar": "Juventus Allianz Stadium Turin", "debe": ["Juventus"], "wiki": "Juventus FC", "momento": "Juventus"},
+    {"buscar": "Hapoel Beer Sheva football", "debe": ["Hapoel"], "wiki": "Hapoel Be'er Sheva F.C.", "momento": "Hapoel"},
+    {"buscar": "Jeff Ekhator footballer", "debe": ["Ekhator"], "wiki": "Jeff Ekhator", "momento": "Ekhator"},
+    {"buscar": "Nicolas Gonzalez Juventus 2025", "debe": ["Gonzalez", "Juventus"], "wiki": "Nicolás González (footballer, born 1998)", "momento": "González"},
+    {"buscar": "Randal Kolo Muani Juventus", "debe": ["Kolo", "Muani"], "wiki": "Randal Kolo Muani", "momento": "Kolo"},
+    {"buscar": "Jeff Ekhator Juventus", "debe": ["Ekhator"], "wiki": "Jeff Ekhator", "momento": "doblete"},
+    {"buscar": "Randal Kolo Muani Juventus 2025", "debe": ["Kolo", "Muani"], "wiki": "Randal Kolo Muani", "momento": "repitió"},
+    {"buscar": "Juventus FC players celebration", "debe": ["Juventus"], "wiki": "Juventus FC", "momento": "Juve"}
+  ],
+  "fuente": "https://sport.sky.de/fussball/beer-scheva-vs-juventus/577838"
+}
