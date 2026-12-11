@@ -41,3 +41,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-10-02: eriksen
 2026-12-10-02: eriksen
 2026-12-10-02: eriksen
+2026-12-11-01: akron
