@@ -35,7 +35,7 @@
         "Gabriel",
         "Fernandez"
       ],
-      "wiki": "Gabriel Fernández (futbolista uruguayo)",
+      "wiki": "Gabriel Fernández (futbolista nacido en 1994)",
       "momento": "Toro"
     },
     {
@@ -44,7 +44,7 @@
         "Gabriel",
         "Fernandez"
       ],
-      "wiki": "Gabriel Fernández (footballer, born 1994)",
+      "wiki": "Gabriel Fernández (Uruguayan footballer)",
       "momento": "empató"
     },
     {
@@ -64,10 +64,9 @@
       "momento": "Govea"
     },
     {
-      "buscar": "Cruz Azul equipo 1972",
+      "buscar": "Cruz Azul football club",
       "debe": [
-        "Cruz azul",
-        "1972"
+        "Cruz Azul"
       ],
       "momento": "bicampeonato"
     },
