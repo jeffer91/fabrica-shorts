@@ -1,0 +1,84 @@
+{
+  "id": "2026-12-12-02",
+  "titular": "¡Seis goles en Málaga! El Barça se escapa",
+  "gancho": "¡Seis goles en La Rosaleda, y el Barça ya le saca once puntos al Real Madrid!",
+  "desarrollo": "Mira, el Barça de Hansi Flick visitó al Málaga, que es último. Fermín López hizo un doblete en el primer tiempo. ¿Y antes del descanso? Penal para Raphinha, su gol veintidós en esta Liga. Ojo, en el segundo tiempo entró Gabriel Jesús, y metió dos goles en tres minutos. Al final, Adeyemi cerró la goleada. ¡Cero a seis!",
+  "cierre": "El Madrid juega mañana con Osasuna. ¿Alguien frena a este Barça? Comenta y sigue a 11 Records, porque seis goles...",
+  "comentario": "¿Alguien le quita esta Liga al Barça de Flick?",
+  "imagenes": [
+    {
+      "buscar": "Estadio La Rosaleda Malaga",
+      "debe": [
+        "Rosaleda"
+      ],
+      "wiki": "Estadio La Rosaleda",
+      "momento": "Rosaleda"
+    },
+    {
+      "buscar": "Santiago Bernabéu stadium",
+      "debe": [
+        "Bernabeu"
+      ],
+      "wiki": "Santiago Bernabéu Stadium",
+      "momento": "Madrid"
+    },
+    {
+      "buscar": "Hansi Flick FC Barcelona 2025",
+      "debe": [
+        "Flick"
+      ],
+      "wiki": "Hansi Flick",
+      "momento": "Flick"
+    },
+    {
+      "buscar": "La Rosaleda stadium Malaga CF",
+      "debe": [
+        "Rosaleda"
+      ],
+      "momento": "Málaga"
+    },
+    {
+      "buscar": "Fermín López FC Barcelona",
+      "debe": [
+        "Fermin"
+      ],
+      "wiki": "Fermín López",
+      "momento": "Fermín"
+    },
+    {
+      "buscar": "Raphinha FC Barcelona",
+      "debe": [
+        "Raphinha"
+      ],
+      "wiki": "Raphinha",
+      "momento": "Raphinha"
+    },
+    {
+      "buscar": "Gabriel Jesus footballer",
+      "debe": [
+        "Gabriel",
+        "Jesus"
+      ],
+      "wiki": "Gabriel Jesus",
+      "momento": "Gabriel"
+    },
+    {
+      "buscar": "Karim Adeyemi",
+      "debe": [
+        "Adeyemi"
+      ],
+      "wiki": "Karim Adeyemi",
+      "momento": "Adeyemi"
+    },
+    {
+      "buscar": "Camp Nou stadium Barcelona",
+      "debe": [
+        "Camp",
+        "Nou"
+      ],
+      "wiki": "Camp Nou",
+      "momento": "frena"
+    }
+  ],
+  "fuente": "https://okdiario.com/deportes/barcelona-tambien-golea-andando-malaga-deriva-21389088"
+}
