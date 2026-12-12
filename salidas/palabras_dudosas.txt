@@ -48,3 +48,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-11-02: japoel, beer, ekator, muani, kolo
 2026-12-12-01: karaman, sylla, karius
 2026-12-12-01: karaman, sylla, karius
+2026-12-12-01: karaman, sylla, karius
