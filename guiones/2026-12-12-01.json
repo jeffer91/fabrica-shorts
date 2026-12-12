@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-12-01",
+  "titular": "¡Schalke rompe la racha en Hamburgo!",
+  "gancho": "¡Dos goles en once minutos! Así rompió el Schalke su racha sin ganar desde septiembre.",
+  "desarrollo": "Mira, el Schalke visitó al Hamburgo por la Bundesliga, y salió con todo. Al minuto diez marcó Karaman. Un minuto después, Sylla hizo el segundo, su primer gol en la Bundesliga. ¿Y antes del descanso? Llegó el tercero. El Hamburgo solo descontó de cabeza, cerca del final. Y atrás apareció Loris Karius, sí, el arquero de aquella final de Champions con el Liverpool. ¡Tres a uno!",
+  "cierre": "El Schalke sigue peleando por no descender. Comenta y sigue a 11 Records. ¿Sabes cuánto tardó en encaminarlo?",
+  "comentario": "¿El Schalke se salva del descenso esta temporada?",
+  "imagenes": [
+    {"buscar": "FC Schalke 04 team", "debe": ["Schalke"], "wiki": "FC Schalke 04", "momento": "Schalke"},
+    {"buscar": "Volksparkstadion Hamburg", "debe": ["Volksparkstadion"], "wiki": "Volksparkstadion", "momento": "Hamburgo"},
+    {"buscar": "Kenan Karaman Schalke", "debe": ["Karaman"], "wiki": "Kenan Karaman", "momento": "Karaman"},
+    {"buscar": "Veltins-Arena Gelsenkirchen", "debe": ["Veltins"], "wiki": "Veltins-Arena", "momento": "Sylla"},
+    {"buscar": "FC Schalke 04 players", "debe": ["Schalke"], "wiki": "FC Schalke 04", "momento": "tercero"},
+    {"buscar": "Volksparkstadion Hamburger SV", "debe": ["Volksparkstadion"], "wiki": "Volksparkstadion", "momento": "descontó"},
+    {"buscar": "Loris Karius goalkeeper", "debe": ["Karius"], "wiki": "Loris Karius", "momento": "Karius"},
+    {"buscar": "Loris Karius Liverpool", "debe": ["Karius", "Liverpool"], "wiki": "Loris Karius", "momento": "Liverpool"},
+    {"buscar": "FC Schalke 04 logo", "debe": ["Schalke"], "wiki": "FC Schalke 04", "momento": "descender"}
+  ],
+  "fuente": "https://www.bundesliga.com/en/bundesliga/news/hamburg-schalke-match-report-highlights-matchday-13-dzeko-karius-40377"
+}
