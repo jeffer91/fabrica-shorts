@@ -23,8 +23,9 @@
       "momento": "Hamburgo"
     },
     {
-      "buscar": "Kenan Karaman",
+      "buscar": "Kenan Karaman footballer",
       "debe": [
+        "Kenan",
         "Karaman"
       ],
       "wiki": "Kenan Karaman",
@@ -47,10 +48,9 @@
       "momento": "tercero"
     },
     {
-      "buscar": "Hamburger SV players 2024",
+      "buscar": "Volksparkstadion Hamburg interior match",
       "debe": [
-        "Hamburger",
-        "SV"
+        "Volksparkstadion"
       ],
       "momento": "descontó"
     },
