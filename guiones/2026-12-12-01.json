@@ -6,15 +6,77 @@
   "cierre": "El Schalke sigue peleando por no descender. Comenta y sigue a 11 Records. ¿Sabes cuánto tardó en encaminarlo?",
   "comentario": "¿El Schalke se salva del descenso esta temporada?",
   "imagenes": [
-    {"buscar": "FC Schalke 04 team", "debe": ["Schalke"], "wiki": "FC Schalke 04", "momento": "Schalke"},
-    {"buscar": "Volksparkstadion Hamburg", "debe": ["Volksparkstadion"], "wiki": "Volksparkstadion", "momento": "Hamburgo"},
-    {"buscar": "Kenan Karaman Schalke", "debe": ["Karaman"], "wiki": "Kenan Karaman", "momento": "Karaman"},
-    {"buscar": "Veltins-Arena Gelsenkirchen", "debe": ["Veltins"], "wiki": "Veltins-Arena", "momento": "Sylla"},
-    {"buscar": "FC Schalke 04 players", "debe": ["Schalke"], "wiki": "FC Schalke 04", "momento": "tercero"},
-    {"buscar": "Volksparkstadion Hamburger SV", "debe": ["Volksparkstadion"], "wiki": "Volksparkstadion", "momento": "descontó"},
-    {"buscar": "Loris Karius goalkeeper", "debe": ["Karius"], "wiki": "Loris Karius", "momento": "Karius"},
-    {"buscar": "Loris Karius Liverpool", "debe": ["Karius", "Liverpool"], "wiki": "Loris Karius", "momento": "Liverpool"},
-    {"buscar": "FC Schalke 04 logo", "debe": ["Schalke"], "wiki": "FC Schalke 04", "momento": "descender"}
+    {
+      "buscar": "FC Schalke 04 team",
+      "debe": [
+        "Schalke"
+      ],
+      "wiki": "FC Schalke 04",
+      "momento": "Schalke"
+    },
+    {
+      "buscar": "Volksparkstadion Hamburger SV",
+      "debe": [
+        "Volksparkstadion"
+      ],
+      "wiki": "Volksparkstadion",
+      "momento": "Hamburgo"
+    },
+    {
+      "buscar": "Kenan Karaman",
+      "debe": [
+        "Karaman"
+      ],
+      "wiki": "Kenan Karaman",
+      "momento": "Karaman"
+    },
+    {
+      "buscar": "Arena AufSchalke Gelsenkirchen",
+      "debe": [
+        "AufSchalke"
+      ],
+      "wiki": "Veltins-Arena",
+      "momento": "Sylla"
+    },
+    {
+      "buscar": "Schalke 04 fans 2024",
+      "debe": [
+        "Schalke",
+        "2024"
+      ],
+      "momento": "tercero"
+    },
+    {
+      "buscar": "Hamburger SV players 2024",
+      "debe": [
+        "Hamburger",
+        "SV"
+      ],
+      "momento": "descontó"
+    },
+    {
+      "buscar": "Loris Karius goalkeeper",
+      "debe": [
+        "Karius"
+      ],
+      "wiki": "Loris Karius",
+      "momento": "Karius"
+    },
+    {
+      "buscar": "Loris Karius",
+      "debe": [
+        "Karius"
+      ],
+      "wiki": "Loris Karius",
+      "momento": "Liverpool"
+    },
+    {
+      "buscar": "Veltins-Arena Schalke stadium exterior",
+      "debe": [
+        "Veltins"
+      ],
+      "momento": "descender"
+    }
   ],
   "fuente": "https://www.bundesliga.com/en/bundesliga/news/hamburg-schalke-match-report-highlights-matchday-13-dzeko-karius-40377"
 }
