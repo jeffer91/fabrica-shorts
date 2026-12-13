@@ -30,16 +30,15 @@
       "momento": "Central"
     },
     {
-      "buscar": "Ángel Di María Rosario Central",
+      "buscar": "Ángel Di María footballer",
       "debe": [
-        "Di",
-        "Maria"
+        "Di Maria"
       ],
       "wiki": "Ángel Di María",
       "momento": "Di María"
     },
     {
-      "buscar": "Santiago Beltrán River Plate goalkeeper",
+      "buscar": "Santiago Beltrán River Plate",
       "debe": [
         "Santiago",
         "Beltran"
@@ -64,8 +63,9 @@
       "momento": "Almada"
     },
     {
-      "buscar": "Leonardo Ponzio River Plate",
+      "buscar": "Leonardo Ponzio River",
       "debe": [
+        "Leonardo",
         "Ponzio"
       ],
       "wiki": "Leonardo Ponzio",
