@@ -7,12 +7,12 @@
   "comentario": "¿El VAR acertó en el City contra Chelsea o le robaron a alguien?",
   "imagenes": [
     {
-      "buscar": "Levi Colwill Chelsea 2025",
+      "buscar": "City of Manchester Stadium Etihad",
       "debe": [
-        "Colwill"
+        "Etihad"
       ],
-      "wiki": "Levi Colwill",
-      "momento": "arcos"
+      "wiki": "City of Manchester Stadium",
+      "momento": "Mánchester"
     },
     {
       "buscar": "Enzo Maresca coach 2025",
@@ -32,12 +32,12 @@
       "momento": "Alonso"
     },
     {
-      "buscar": "Levi Colwill Chelsea",
+      "buscar": "Stamford Bridge stadium Chelsea",
       "debe": [
-        "Levi",
-        "Colwill"
+        "Stamford",
+        "Bridge"
       ],
-      "wiki": "Levi Colwill",
+      "wiki": "Stamford Bridge (stadium)",
       "momento": "Levi"
     },
     {
@@ -75,11 +75,10 @@
       "momento": "Palmer"
     },
     {
-      "buscar": "Levi Colwill England",
+      "buscar": "Etihad Stadium Manchester",
       "debe": [
-        "Colwill"
+        "Etihad"
       ],
-      "wiki": "Levi Colwill",
       "momento": "propio"
     }
   ],
