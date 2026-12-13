@@ -54,3 +54,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-13-01: beltran, campaz, copeti, ponzio
 2026-12-13-01: beltran, campaz, copeti, ponzio
 2026-12-13-01: beltran, campaz, copeti, ponzio
+2026-12-13-01: beltran, campaz, copeti, ponzio
