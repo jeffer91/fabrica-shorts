@@ -51,3 +51,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-12-01: karaman, sylla, karius
 2026-12-12-02: rafina
 2026-12-12-02: rafina
+2026-12-13-01: beltran, campaz, copeti, ponzio
