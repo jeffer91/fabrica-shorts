@@ -6,15 +6,71 @@
   "cierre": "Ponzio ya festeja. ¿Beltrán o Almada, quién fue el héroe? Comenta y sigue a 11 Records, porque ciento veinte minutos...",
   "comentario": "¿Beltrán o Almada: quién fue el héroe de River?",
   "imagenes": [
-    {"buscar": "Estadio Único Diego Armando Maradona La Plata", "debe": ["Plata"], "wiki": "Estadio Único Diego Armando Maradona", "momento": "minutos"},
-    {"buscar": "Santiago Beltrán River Plate goalkeeper", "debe": ["Santiago", "Beltran"], "wiki": "Santiago Beltrán", "momento": "arquero"},
-    {"buscar": "Estadio Gigante de Arroyito Rosario Central", "debe": ["Arroyito"], "wiki": "Estadio Gigante de Arroyito", "momento": "Central"},
-    {"buscar": "Ángel Di María Rosario Central", "debe": ["Di", "Maria"], "wiki": "Ángel Di María", "momento": "Di María"},
-    {"buscar": "Santiago Beltrán River Plate goalkeeper", "debe": ["Santiago", "Beltran"], "wiki": "Santiago Beltrán", "momento": "Beltrán"},
-    {"buscar": "Jaminton Campaz Rosario Central", "debe": ["Campaz"], "wiki": "Jaminton Campaz", "momento": "Campaz"},
-    {"buscar": "Enzo Copetti footballer", "debe": ["Copetti"], "wiki": "Enzo Copetti", "momento": "Copetti"},
-    {"buscar": "Thiago Almada River Plate", "debe": ["Almada"], "wiki": "Thiago Almada", "momento": "Almada"},
-    {"buscar": "Leonardo Ponzio River Plate", "debe": ["Ponzio"], "wiki": "Leonardo Ponzio", "momento": "Ponzio"}
+    {
+      "buscar": "Estadio Único Diego Armando Maradona La Plata",
+      "debe": [
+        "Plata"
+      ],
+      "wiki": "Estadio Único Diego Armando Maradona",
+      "momento": "minutos"
+    },
+    {
+      "buscar": "Estadio Monumental River Plate Buenos Aires",
+      "debe": [
+        "Monumental"
+      ],
+      "momento": "River"
+    },
+    {
+      "buscar": "Estadio Gigante de Arroyito Rosario Central",
+      "debe": [
+        "Arroyito"
+      ],
+      "wiki": "Estadio Gigante de Arroyito",
+      "momento": "Central"
+    },
+    {
+      "buscar": "Ángel Di María Rosario Central",
+      "debe": [
+        "Di",
+        "Maria"
+      ],
+      "wiki": "Ángel Di María",
+      "momento": "Di María"
+    },
+    {
+      "buscar": "Santiago Beltrán River Plate goalkeeper",
+      "debe": [
+        "Santiago",
+        "Beltran"
+      ],
+      "wiki": "Santiago Beltrán",
+      "momento": "Beltrán"
+    },
+    {
+      "buscar": "Enzo Copetti footballer",
+      "debe": [
+        "Copetti"
+      ],
+      "wiki": "Enzo Copetti",
+      "momento": "Copetti"
+    },
+    {
+      "buscar": "Thiago Almada River Plate",
+      "debe": [
+        "Almada"
+      ],
+      "wiki": "Thiago Almada",
+      "momento": "Almada"
+    },
+    {
+      "buscar": "Leonardo Ponzio River Plate",
+      "debe": [
+        "Ponzio"
+      ],
+      "wiki": "Leonardo Ponzio",
+      "momento": "Ponzio"
+    }
   ],
   "fuente": "https://www.losandes.com.ar/deportes/river-es-campeon-domino-rosario-central-gano-penales-y-jugara-la-libertadores-n6017606"
 }
