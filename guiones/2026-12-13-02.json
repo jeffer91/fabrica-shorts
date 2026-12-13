@@ -66,18 +66,20 @@
       "momento": "Rogers"
     },
     {
-      "buscar": "Cole Palmer Chelsea 2025",
+      "buscar": "Cole Palmer 20042025",
       "debe": [
         "Cole",
-        "Palmer"
+        "Palmer",
+        "20042025"
       ],
       "wiki": "Cole Palmer",
       "momento": "Palmer"
     },
     {
-      "buscar": "Etihad Stadium Manchester",
+      "buscar": "Etihad Stadium geograph",
       "debe": [
-        "Etihad"
+        "Etihad",
+        "geograph"
       ],
       "momento": "propio"
     }
