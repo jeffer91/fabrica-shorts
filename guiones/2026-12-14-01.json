@@ -15,15 +15,6 @@
       "momento": "alargue"
     },
     {
-      "buscar": "Cruz Azul football club",
-      "debe": [
-        "Cruz",
-        "Azul"
-      ],
-      "wiki": "Cruz Azul",
-      "momento": "Cruz"
-    },
-    {
       "buscar": "Estadio Akron Guadalajara",
       "debe": [
         "Akron"
@@ -36,11 +27,10 @@
       "debe": [
         "Guadalajara"
       ],
-      "wiki": "C.D. Guadalajara",
       "momento": "Chivas"
     },
     {
-      "buscar": "José Paradela Cruz Azul",
+      "buscar": "José Paradela",
       "debe": [
         "Paradela"
       ],
@@ -48,28 +38,27 @@
       "momento": "Paradela"
     },
     {
-      "buscar": "Roberto Alvarado Guadalajara 2025",
+      "buscar": "Piojo Alvarado",
       "debe": [
         "Alvarado"
       ],
-      "wiki": "Roberto Alvarado",
       "momento": "Roberto"
     },
     {
-      "buscar": "Roberto Alvarado Mexico national team",
+      "buscar": "Estadio Akron Chivas",
       "debe": [
-        "Roberto",
-        "Alvarado"
+        "Akron"
       ],
       "momento": "penales"
     },
     {
-      "buscar": "Joel Huiqui",
+      "buscar": "Cruz Azul logo",
       "debe": [
-        "Huiqui"
+        "Cruz Azul",
+        "logo"
       ],
-      "wiki": "Joel Huiqui",
-      "momento": "Huiqui"
+      "wiki": "Cruz Azul",
+      "momento": "Bicampeón"
     }
   ],
   "fuente": "https://espndeportes.espn.com/futbol/mexico/nota/_/id/17639233/cruz-azul-campeon-chivas-penales-apertura-2026-final"
