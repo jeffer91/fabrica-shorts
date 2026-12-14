@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-14-01",
+  "titular": "¡Cruz Azul bicampeón en casa de Chivas!",
+  "gancho": "¡Empató la final en el alargue, y después falló el penal que le costó el título!",
+  "desarrollo": "Cruz Azul llegaba al Estadio Akron con ventaja de dos a uno. Pero José Castillo marcó para Chivas, y todo se fue al alargue. Paradela puso arriba a la Máquina, y Roberto Alvarado lo empató. ¿Y sabes qué? En los penales, Alvarado mandó su tiro afuera. Ebere no perdonó, y Cruz Azul ganó cinco a cuatro. ¡Bicampeón con Joel Huiqui, y ya suma once títulos!",
+  "cierre": "¿Héroe o villano? Comenta y sigue a 11 Records, porque Alvarado empató la final en el alargue...",
+  "comentario": "¿Alvarado es héroe o villano de esta final?",
+  "imagenes": [
+    {
+      "buscar": "Roberto Alvarado Chivas 2024",
+      "debe": [
+        "Alvarado"
+      ],
+      "wiki": "Roberto Alvarado",
+      "momento": "alargue"
+    },
+    {
+      "buscar": "Cruz Azul football club",
+      "debe": [
+        "Cruz",
+        "Azul"
+      ],
+      "wiki": "Cruz Azul",
+      "momento": "Cruz"
+    },
+    {
+      "buscar": "Estadio Akron Guadalajara",
+      "debe": [
+        "Akron"
+      ],
+      "wiki": "Estadio Akron",
+      "momento": "Akron"
+    },
+    {
+      "buscar": "C.D. Guadalajara Chivas",
+      "debe": [
+        "Guadalajara"
+      ],
+      "wiki": "C.D. Guadalajara",
+      "momento": "Chivas"
+    },
+    {
+      "buscar": "José Paradela Cruz Azul",
+      "debe": [
+        "Paradela"
+      ],
+      "wiki": "José Paradela",
+      "momento": "Paradela"
+    },
+    {
+      "buscar": "Roberto Alvarado Guadalajara 2025",
+      "debe": [
+        "Alvarado"
+      ],
+      "wiki": "Roberto Alvarado",
+      "momento": "Roberto"
+    },
+    {
+      "buscar": "Roberto Alvarado Mexico national team",
+      "debe": [
+        "Roberto",
+        "Alvarado"
+      ],
+      "momento": "penales"
+    },
+    {
+      "buscar": "Joel Huiqui",
+      "debe": [
+        "Huiqui"
+      ],
+      "wiki": "Joel Huiqui",
+      "momento": "Huiqui"
+    }
+  ],
+  "fuente": "https://espndeportes.espn.com/futbol/mexico/nota/_/id/17639233/cruz-azul-campeon-chivas-penales-apertura-2026-final"
+}
