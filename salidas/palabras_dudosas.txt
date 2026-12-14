@@ -62,3 +62,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-14-01: akron, ebere, joel, huiqui
 2026-12-14-01: akron, ebere
 2026-12-14-01: akron, ebere
+2026-12-14-02: mourino, osasuna, embape, arda, guiuler
