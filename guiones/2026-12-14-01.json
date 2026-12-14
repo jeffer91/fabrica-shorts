@@ -31,9 +31,10 @@
       "momento": "Ibáñez"
     },
     {
-      "buscar": "C.D. Guadalajara Chivas",
+      "buscar": "Stand tribune of Club Deportivo Guadalajara",
       "debe": [
-        "Guadalajara"
+        "Guadalajara",
+        "tribune"
       ],
       "momento": "Chivas"
     },
@@ -46,10 +47,11 @@
       "momento": "Paradela"
     },
     {
-      "buscar": "Akron",
+      "buscar": "",
       "debe": [
         "Akron"
       ],
+      "wiki": "Estadio Akron",
       "momento": "penales"
     },
     {
