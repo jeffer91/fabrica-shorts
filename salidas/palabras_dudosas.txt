@@ -58,3 +58,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-13-02: maresca, etijad, chabi, levi, jalan, endiaye, royers, col, palmer, var, colguil
 2026-12-13-02: maresca, etijad, chabi, levi, jalan, endiaye, royers, col, palmer, var, colguil
 2026-12-13-02: maresca, etijad, chabi, levi, jalan, endiaye, royers, col, palmer, var, colguil
+2026-12-14-01: akron, ebere, joel, huiqui
