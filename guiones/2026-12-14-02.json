@@ -1,0 +1,87 @@
+{
+  "id": "2026-12-14-02",
+  "titular": "¡Mourinho llega a cien y supera a Guardiola!",
+  "gancho": "¡Ni Guardiola lo hizo tan rápido! Mourinho llegó a cien victorias en Liga.",
+  "desarrollo": "Mira, el Real Madrid recibió al Osasuna en el Bernabéu. Mbappé abrió el marcador de penal. Después, Bernardo Silva marcó su primer gol en la Liga. ¿Y sabes qué? Arda Güler la clavó desde afuera, y Vinícius la puso en el ángulo. Al final, el canterano Carlos Espí cerró la goleada. ¡Cinco a cero! Ojo, Mourinho suma cien triunfos en ciento treinta y un partidos. Guardiola necesitó uno más.",
+  "cierre": "¿El Madrid alcanza al Barça? Comenta y sigue a 11 Records, porque ni Guardiola lo hizo tan rápido...",
+  "comentario": "¿Este Madrid de Mourinho le quita la Liga al Barça?",
+  "imagenes": [
+    {
+      "buscar": "Pep Guardiola Manchester City 2025",
+      "debe": [
+        "Guardiola"
+      ],
+      "wiki": "Pep Guardiola",
+      "momento": "Guardiola"
+    },
+    {
+      "buscar": "José Mourinho coach 2025",
+      "debe": [
+        "Mourinho"
+      ],
+      "wiki": "José Mourinho",
+      "momento": "Mourinho"
+    },
+    {
+      "buscar": "Santiago Bernabéu stadium",
+      "debe": [
+        "Bernabeu"
+      ],
+      "wiki": "Santiago Bernabéu Stadium",
+      "momento": "Bernabéu"
+    },
+    {
+      "buscar": "Kylian Mbappe Real Madrid 2025",
+      "debe": [
+        "Mbappe"
+      ],
+      "wiki": "Kylian Mbappé",
+      "momento": "Mbappé"
+    },
+    {
+      "buscar": "Bernardo Silva footballer",
+      "debe": [
+        "Bernardo",
+        "Silva"
+      ],
+      "wiki": "Bernardo Silva",
+      "momento": "Bernardo"
+    },
+    {
+      "buscar": "Arda Guler Real Madrid",
+      "debe": [
+        "Arda",
+        "Guler"
+      ],
+      "wiki": "Arda Güler",
+      "momento": "Güler"
+    },
+    {
+      "buscar": "Vinicius Junior Real Madrid 2025",
+      "debe": [
+        "Vinicius"
+      ],
+      "wiki": "Vinícius Júnior",
+      "momento": "Vinícius"
+    },
+    {
+      "buscar": "Carlos Espi footballer",
+      "debe": [
+        "Carlos",
+        "Espi"
+      ],
+      "wiki": "Carlos Espí",
+      "momento": "Espí"
+    },
+    {
+      "buscar": "José Mourinho",
+      "debe": [
+        "Jose",
+        "Mourinho"
+      ],
+      "wiki": "José Mourinho",
+      "momento": "triunfos"
+    }
+  ],
+  "fuente": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/mourinho-100-victorias-en-liga-con-el-real-madrid-13-12-2026"
+}
