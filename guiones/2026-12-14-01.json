@@ -2,7 +2,7 @@
   "id": "2026-12-14-01",
   "titular": "¡Cruz Azul bicampeón en casa de Chivas!",
   "gancho": "¡Empató la final en el alargue, y después falló el penal que le costó el título!",
-  "desarrollo": "Cruz Azul llegaba al Estadio Akron con ventaja de dos a uno. Pero José Castillo marcó para Chivas, y todo se fue al alargue. Paradela puso arriba a la Máquina, y Roberto Alvarado lo empató. ¿Y sabes qué? En los penales, Alvarado mandó su tiro afuera. Ebere no perdonó, y Cruz Azul ganó cinco a cuatro. ¡Bicampeón con Joel Huiqui, y ya suma once títulos!",
+  "desarrollo": "Cruz Azul llegaba al Estadio Akron con ventaja de dos a uno, gracias a la chilena de Ibáñez. Pero José Castillo marcó para Chivas, y todo se fue al alargue. Paradela puso arriba a la Máquina, y Roberto Alvarado lo empató. En los penales, Alvarado mandó su tiro afuera. Ebere no perdonó, y Cruz Azul ganó cinco a cuatro. ¡Bicampeón, y ya suma once títulos!",
   "cierre": "¿Héroe o villano? Comenta y sigue a 11 Records, porque Alvarado empató la final en el alargue...",
   "comentario": "¿Alvarado es héroe o villano de esta final?",
   "imagenes": [
@@ -23,6 +23,14 @@
       "momento": "Akron"
     },
     {
+      "buscar": "",
+      "debe": [
+        "Ibanez"
+      ],
+      "wiki": "Nicolás Ibáñez",
+      "momento": "Ibáñez"
+    },
+    {
       "buscar": "C.D. Guadalajara Chivas",
       "debe": [
         "Guadalajara"
@@ -30,7 +38,7 @@
       "momento": "Chivas"
     },
     {
-      "buscar": "José Paradela",
+      "buscar": "",
       "debe": [
         "Paradela"
       ],
@@ -38,26 +46,18 @@
       "momento": "Paradela"
     },
     {
-      "buscar": "Piojo Alvarado",
-      "debe": [
-        "Alvarado"
-      ],
-      "momento": "Roberto"
-    },
-    {
-      "buscar": "Estadio Akron Chivas",
+      "buscar": "Akron",
       "debe": [
         "Akron"
       ],
       "momento": "penales"
     },
     {
-      "buscar": "Cruz Azul logo",
+      "buscar": "",
       "debe": [
-        "Cruz Azul",
-        "logo"
+        "Huiqui"
       ],
-      "wiki": "Cruz Azul",
+      "wiki": "Joel Huiqui",
       "momento": "Bicampeón"
     }
   ],
