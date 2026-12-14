@@ -39,7 +39,7 @@
       "momento": "Mbappé"
     },
     {
-      "buscar": "Bernardo Silva footballer",
+      "buscar": "",
       "debe": [
         "Bernardo",
         "Silva"
@@ -48,10 +48,9 @@
       "momento": "Bernardo"
     },
     {
-      "buscar": "Arda Guler Real Madrid",
+      "buscar": "",
       "debe": [
-        "Arda",
-        "Guler"
+        "Arda"
       ],
       "wiki": "Arda Güler",
       "momento": "Güler"
@@ -65,13 +64,12 @@
       "momento": "Vinícius"
     },
     {
-      "buscar": "Carlos Espi footballer",
+      "buscar": "Estadio Alfredo Di Stéfano Valdebebas",
       "debe": [
-        "Carlos",
-        "Espi"
+        "Stefano"
       ],
-      "wiki": "Carlos Espí",
-      "momento": "Espí"
+      "wiki": "Estadio Alfredo Di Stéfano",
+      "momento": "canterano"
     },
     {
       "buscar": "José Mourinho",
