@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-15-02",
+  "titular": "¡Messi hace historia: tercer MVP seguido en la MLS!",
+  "gancho": "¡Nadie en la historia de la MLS lo había logrado, y Messi lo hizo a los treinta y nueve!",
+  "desarrollo": "Mira, Lionel Messi ganó su tercer premio MVP seguido, algo inédito en la liga. Este año marcó veintiséis goles y dio diecisiete asistencias en treinta y un partidos. ¿Y sabes qué? Se llevó el setenta y nueve por ciento de los votos. Muy atrás quedó Hany Mukhtar, del Nashville. Encima, repitió la Bota de Oro. Ojo, el Inter Miami cayó en playoffs ante el Columbus Crew.",
+  "cierre": "¿Lo veremos ganar un cuarto? Comenta y sigue a 11 Records, porque nadie lo había logrado...",
+  "comentario": "¿Messi gana un cuarto MVP en 2027 o alguien lo frena?",
+  "imagenes": [
+    {"buscar": "Lionel Messi Inter Miami 2025", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "historia"},
+    {"buscar": "Lionel Messi Inter Miami", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "Lionel"},
+    {"buscar": "Chase Stadium Fort Lauderdale Inter Miami", "debe": ["Chase", "Stadium"], "wiki": "Chase Stadium", "momento": "liga"},
+    {"buscar": "Lionel Messi Inter Miami 2024", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "goles"},
+    {"buscar": "Lionel Messi Inter Miami 2023", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "votos"},
+    {"buscar": "Hany Mukhtar Nashville SC", "debe": ["Mukhtar"], "wiki": "Hany Mukhtar", "momento": "Mukhtar"},
+    {"buscar": "Lionel Messi Inter Miami celebration", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "Oro"},
+    {"buscar": "Lower.com Field Columbus Crew stadium", "debe": ["Lower"], "wiki": "Lower.com Field", "momento": "Columbus"},
+    {"buscar": "Lionel Messi Inter Miami 2025", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "cuarto"}
+  ],
+  "fuente": "https://sports.yahoo.com/soccer/articles/lionel-messi-wins-mls-mvp-150013116.html"
+}
