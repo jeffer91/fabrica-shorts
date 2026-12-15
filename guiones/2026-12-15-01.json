@@ -15,9 +15,9 @@
       "momento": "Tottenham"
     },
     {
-      "buscar": "MKM Stadium Hull",
+      "buscar": "",
       "debe": [
-        "Hull"
+        "Stadium"
       ],
       "wiki": "MKM Stadium",
       "momento": "Hull"
@@ -31,15 +31,15 @@
       "momento": "Zerbi"
     },
     {
-      "buscar": "Antonin Kinsky Tottenham 2025",
+      "buscar": "",
       "debe": [
         "Kinsky"
       ],
-      "wiki": "Antonín Kinský",
+      "wiki": "Antonín Kinský (footballer, born 2003)",
       "momento": "Kinsky"
     },
     {
-      "buscar": "Mohammed Kudus Tottenham 2025",
+      "buscar": "",
       "debe": [
         "Kudus"
       ],
@@ -64,11 +64,11 @@
       "momento": "invicto"
     },
     {
-      "buscar": "Tottenham Hotspur players 2025",
+      "buscar": "Tottenham Hotspur Stadium interior match",
       "debe": [
-        "Tottenham"
+        "Tottenham",
+        "Stadium"
       ],
-      "wiki": "Tottenham Hotspur F.C.",
       "momento": "doce"
     }
   ],
