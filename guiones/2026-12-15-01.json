@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-15-01",
+  "titular": "¡Batacazo en Hull! Tottenham cae dos a cero",
+  "gancho": "¡El Tottenham tuvo casi todo el balón, y aun así perdió dos a cero en Hull!",
+  "desarrollo": "Mira, el Hull City recibió al Tottenham de Roberto De Zerbi. De entrada, el arquero Antonín Kinsky metió la pelota en su propio arco. ¿Y sabes qué? Al rato, Kudus la tocó con la mano, y Oli McBurnie no perdonó el penal. Ojo: el Hull sigue invicto en casa, y ya es sexto en la Premier. El Tottenham se queda en el puesto doce.",
+  "cierre": "¿Sorpresa o candidato a Europa? Comenta y sigue a 11 Records, porque tener casi todo el balón no siempre alcanza...",
+  "comentario": "¿El Hull City termina la temporada en puestos europeos?",
+  "imagenes": [
+    {
+      "buscar": "Tottenham Hotspur Stadium",
+      "debe": [
+        "Tottenham"
+      ],
+      "wiki": "Tottenham Hotspur Stadium",
+      "momento": "Tottenham"
+    },
+    {
+      "buscar": "MKM Stadium Hull",
+      "debe": [
+        "Hull"
+      ],
+      "wiki": "MKM Stadium",
+      "momento": "Hull"
+    },
+    {
+      "buscar": "Roberto De Zerbi coach 2025",
+      "debe": [
+        "Zerbi"
+      ],
+      "wiki": "Roberto De Zerbi",
+      "momento": "Zerbi"
+    },
+    {
+      "buscar": "Antonin Kinsky Tottenham 2025",
+      "debe": [
+        "Kinsky"
+      ],
+      "wiki": "Antonín Kinský",
+      "momento": "Kinsky"
+    },
+    {
+      "buscar": "Mohammed Kudus Tottenham 2025",
+      "debe": [
+        "Kudus"
+      ],
+      "wiki": "Mohammed Kudus",
+      "momento": "Kudus"
+    },
+    {
+      "buscar": "Oli McBurnie Hull City",
+      "debe": [
+        "McBurnie"
+      ],
+      "wiki": "Oli McBurnie",
+      "momento": "McBurnie"
+    },
+    {
+      "buscar": "Hull City AFC team",
+      "debe": [
+        "Hull",
+        "City"
+      ],
+      "wiki": "Hull City A.F.C.",
+      "momento": "invicto"
+    },
+    {
+      "buscar": "Tottenham Hotspur players 2025",
+      "debe": [
+        "Tottenham"
+      ],
+      "wiki": "Tottenham Hotspur F.C.",
+      "momento": "doce"
+    }
+  ],
+  "fuente": "https://www.nbcsports.com/soccer/live/hull-city-vs-tottenham-hotspur-live-updates-score-goals-highlights-stats-2026-december-14"
+}
