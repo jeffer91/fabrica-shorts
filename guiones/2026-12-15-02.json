@@ -6,15 +6,84 @@
   "cierre": "¿Lo veremos ganar un cuarto? Comenta y sigue a 11 Records, porque nadie lo había logrado...",
   "comentario": "¿Messi gana un cuarto MVP en 2027 o alguien lo frena?",
   "imagenes": [
-    {"buscar": "Lionel Messi Inter Miami 2025", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "historia"},
-    {"buscar": "Lionel Messi Inter Miami", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "Lionel"},
-    {"buscar": "Chase Stadium Fort Lauderdale Inter Miami", "debe": ["Chase", "Stadium"], "wiki": "Chase Stadium", "momento": "liga"},
-    {"buscar": "Lionel Messi Inter Miami 2024", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "goles"},
-    {"buscar": "Lionel Messi Inter Miami 2023", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "votos"},
-    {"buscar": "Hany Mukhtar Nashville SC", "debe": ["Mukhtar"], "wiki": "Hany Mukhtar", "momento": "Mukhtar"},
-    {"buscar": "Lionel Messi Inter Miami celebration", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "Oro"},
-    {"buscar": "Lower.com Field Columbus Crew stadium", "debe": ["Lower"], "wiki": "Lower.com Field", "momento": "Columbus"},
-    {"buscar": "Lionel Messi Inter Miami 2025", "debe": ["Lionel", "Messi"], "wiki": "Lionel Messi", "momento": "cuarto"}
+    {
+      "buscar": "Lionel Messi Inter Miami 2025",
+      "debe": [
+        "Lionel",
+        "Messi"
+      ],
+      "wiki": "Lionel Messi",
+      "momento": "historia"
+    },
+    {
+      "buscar": "Lionel Messi Inter Miami",
+      "debe": [
+        "Lionel",
+        "Messi"
+      ],
+      "wiki": "Lionel Messi",
+      "momento": "Lionel"
+    },
+    {
+      "buscar": "DRV PNK Stadium Fort Lauderdale",
+      "debe": [
+        "DRV",
+        "PNK"
+      ],
+      "momento": "liga"
+    },
+    {
+      "buscar": "Lionel Messi NE Revolution Inter Miami",
+      "debe": [
+        "Messi",
+        "Inter Miami"
+      ],
+      "wiki": "Lionel Messi",
+      "momento": "goles"
+    },
+    {
+      "buscar": "Lionel Messi NE Revolution Inter Miami",
+      "debe": [
+        "Messi",
+        "Inter Miami"
+      ],
+      "wiki": "Lionel Messi",
+      "momento": "votos"
+    },
+    {
+      "buscar": "Hany Mukhtar Nashville SC",
+      "debe": [
+        "Mukhtar"
+      ],
+      "wiki": "Hany Mukhtar",
+      "momento": "Mukhtar"
+    },
+    {
+      "buscar": "Lionel Messi NE Revolution Inter Miami",
+      "debe": [
+        "Messi",
+        "Inter Miami"
+      ],
+      "wiki": "Lionel Messi",
+      "momento": "Oro"
+    },
+    {
+      "buscar": "Lower.com Field Columbus Crew stadium",
+      "debe": [
+        "Lower"
+      ],
+      "wiki": "Lower.com Field",
+      "momento": "Columbus"
+    },
+    {
+      "buscar": "Lionel Messi NE Revolution Inter Miami",
+      "debe": [
+        "Messi",
+        "Inter Miami"
+      ],
+      "wiki": "Lionel Messi",
+      "momento": "cuarto"
+    }
   ],
   "fuente": "https://sports.yahoo.com/soccer/articles/lionel-messi-wins-mls-mvp-150013116.html"
 }
