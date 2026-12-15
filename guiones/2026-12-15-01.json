@@ -32,7 +32,7 @@
       "momento": "Zerbi"
     },
     {
-      "buscar": "",
+      "buscar": "Tottenham Hotspur Stadium pitch",
       "debe": [
         "Tottenham"
       ],
@@ -65,10 +65,11 @@
       "momento": "invicto"
     },
     {
-      "buscar": "Tottenham Hotspur Stadium",
+      "buscar": "Tottenham Hotspur Stadium night",
       "debe": [
         "Tottenham"
       ],
+      "wiki": "Tottenham Hotspur F.C.",
       "momento": "doce"
     }
   ],
