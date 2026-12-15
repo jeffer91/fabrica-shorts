@@ -68,3 +68,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-15-01: hull, zerbi, kinsky, oli, mcburnie
 2026-12-15-01: hull, zerbi, kinsky, oli, mcburnie
 2026-12-15-01: hull, zerbi, kinsky, oli, mcburnie
+2026-12-15-02: muktar, inter
