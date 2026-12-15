@@ -7,9 +7,10 @@
   "comentario": "¿El Hull City termina la temporada en puestos europeos?",
   "imagenes": [
     {
-      "buscar": "Tottenham Hotspur Stadium",
+      "buscar": "London Tottenham Hotspur Stadium",
       "debe": [
-        "Tottenham"
+        "Tottenham",
+        "Stadium"
       ],
       "wiki": "Tottenham Hotspur Stadium",
       "momento": "Tottenham"
@@ -33,13 +34,13 @@
     {
       "buscar": "",
       "debe": [
-        "Kinsky"
+        "Tottenham"
       ],
-      "wiki": "Antonín Kinský (footballer, born 2003)",
-      "momento": "Kinsky"
+      "wiki": "Tottenham Hotspur F.C.",
+      "momento": "arquero"
     },
     {
-      "buscar": "",
+      "buscar": "Mohammed Kudus",
       "debe": [
         "Kudus"
       ],
@@ -64,10 +65,9 @@
       "momento": "invicto"
     },
     {
-      "buscar": "Tottenham Hotspur Stadium interior match",
+      "buscar": "Tottenham Hotspur Stadium",
       "debe": [
-        "Tottenham",
-        "Stadium"
+        "Tottenham"
       ],
       "momento": "doce"
     }
