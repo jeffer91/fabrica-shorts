@@ -40,29 +40,15 @@
       "momento": "Gerard"
     },
     {
-      "buscar": "Antequera",
+      "buscar": "Alcazaba Antequera",
       "debe": [
+        "Alcazaba",
         "Antequera"
       ],
       "momento": "Gené"
     },
     {
-      "buscar": "Villarreal CF LALIGA",
-      "debe": [
-        "Villarreal",
-        "LALIGA"
-      ],
-      "momento": "Moleiro"
-    },
-    {
-      "buscar": "Antequera",
-      "debe": [
-        "Antequera"
-      ],
-      "momento": "explotó"
-    },
-    {
-      "buscar": "Levante UD",
+      "buscar": "Levante UD Ciutat de Valencia",
       "debe": [
         "Levante"
       ],
@@ -70,8 +56,9 @@
       "momento": "Levante"
     },
     {
-      "buscar": "Antequera",
+      "buscar": "Alcazaba Antequera",
       "debe": [
+        "Alcazaba",
         "Antequera"
       ],
       "momento": "rinde"
