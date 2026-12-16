@@ -16,20 +16,20 @@
       "momento": "seguidos"
     },
     {
-      "buscar": "Ahmad bin Ali Stadium Al Rayyan",
+      "buscar": "Ahmad Bin Ali Al Rayyan Stadium 2022",
       "debe": [
-        "Ahmad",
-        "Ali"
+        "Rayyan",
+        "Stadium"
       ],
       "wiki": "Ahmad bin Ali Stadium",
       "momento": "Ahmad"
     },
     {
-      "buscar": "Mamelodi Sundowns",
+      "buscar": "Loftus Versfeld Stadium Pretoria",
       "debe": [
-        "Sundowns"
+        "Loftus"
       ],
-      "wiki": "Mamelodi Sundowns F.C.",
+      "wiki": "Loftus Versfeld Stadium",
       "momento": "Sundowns"
     },
     {
@@ -60,11 +60,10 @@
       "momento": "Ferran"
     },
     {
-      "buscar": "Quentin Ndjantou Paris Saint-Germain",
+      "buscar": "Paris Saint-Germain Parc des Princes supporters",
       "debe": [
-        "Ndjantou"
+        "Parc"
       ],
-      "wiki": "Quentin Ndjantou",
       "momento": "Ndjantou"
     },
     {
