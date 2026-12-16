@@ -86,8 +86,8 @@ legend{font-weight:800;font-stretch:112%;font-size:20px;padding:0 8px 0 0}
 <header>
   <div class="wrap top">
     <div><h1>Publicador 11records</h1><div class="muted small">YouTube · Instagram · Facebook · TikTok</div></div>
-    <div class="conn" id="who" hidden><span class="dot on"></span><span id="whoText"></span>
-      <button id="reload" type="button">Actualizar</button><button id="logout" type="button">Salir</button></div>
+    <div class="conn" id="who" hidden><span class="dot on" id="cdot"></span><span id="whoText">Conectado</span>
+      <button id="reload" type="button">Actualizar</button></div>
   </div>
   <nav class="wrap" id="nav" hidden>
     <a href="#cola">Cola</a><a href="#nuevo">Nueva publicación</a><a href="#cuentas">Cuentas</a><a href="#ajustes">Ajustes</a>
@@ -97,15 +97,9 @@ legend{font-weight:800;font-stretch:112%;font-size:20px;padding:0 8px 0 0}
 <main class="wrap">
   <div id="flash"></div>
 
-  <section class="login" id="v-login">
-    <h2 style="font-size:34px;margin-bottom:8px">Entrar</h2>
-    <p class="muted">Solo la primera cuenta que se registre tiene acceso al panel.</p>
-    <form id="lf">
-      <label for="l_email">Correo</label><input id="l_email" type="email" autocomplete="email" required>
-      <label for="l_pass">Contraseña</label><input id="l_pass" type="password" autocomplete="current-password" minlength="8" required>
-      <div class="bar"><button class="main" type="submit">Entrar</button><button type="button" id="l_signup">Crear cuenta</button></div>
-      <p class="hint" id="l_status"></p>
-    </form>
+  <section class="login" id="v-login" hidden>
+    <h2 style="font-size:34px;margin-bottom:8px">Abre tu enlace privado</h2>
+    <p class="muted">Este panel se abre con el enlace privado que te dio Claude. Ábrelo una vez en este móvil o navegador y quedará recordado.</p>
   </section>
 
   <section class="view" id="v-cola">
@@ -206,39 +200,35 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const safeUrl = u => /^https:\/\//.test(u || "") ? esc(u) : null;
 const sb = supabase.createClient(SB_URL, SB_KEY);
 let S = {accounts:[], posts:[], credentials:[], settings:{}}, busy = false, timer = null;
+// private panel key: from the link (#k=... or ?k=...), then remembered in this browser
+let KEY = "";
+{
+  const fromHash = (location.hash.match(/[#&]k=([0-9a-f]{32,})/) || [])[1];
+  const fromQuery = new URLSearchParams(location.search).get("k");
+  try { KEY = fromHash || fromQuery || localStorage.getItem("pub11_key") || ""; } catch (_) { KEY = fromHash || fromQuery || ""; }
+  if (fromHash || fromQuery) { try { localStorage.setItem("pub11_key", KEY); } catch (_) {} history.replaceState(null, "", location.pathname + "#cola"); }
+}
 
 function flash(t, ok) { $("flash").innerHTML = t ? `<div class="msg${ok ? " ok" : ""}">${esc(t)}</div>` : ""; }
-async function rpc(fn, args) { const {data, error} = await sb.rpc(fn, args); if (error) throw error; return data; }
+async function rpc(fn, args) { const {data, error} = await sb.rpc(fn, {p_key: KEY, ...(args || {})}); if (error) throw error; return data; }
 
-/* ---------- auth ---------- */
-async function showSession(session) {
-  const on = !!session;
-  $("v-login").hidden = on; $("nav").hidden = !on; $("who").hidden = !on;
-  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", false));
-  if (!on) { clearInterval(timer); return; }
-  $("whoText").textContent = session.user.email;
+/* ---------- start ---------- */
+async function start() {
+  if (!KEY) { $("v-login").hidden = false; return; }
+  $("nav").hidden = false; $("who").hidden = false;
   route(); await load();
-  clearInterval(timer); timer = setInterval(() => { if (!document.hidden) load(); }, 60000);
+  timer = setInterval(() => { if (!document.hidden) load(); }, 60000);
 }
-$("lf").addEventListener("submit", async e => {
-  e.preventDefault(); $("l_status").textContent = "Entrando…";
-  const {error} = await sb.auth.signInWithPassword({email: $("l_email").value.trim(), password: $("l_pass").value});
-  $("l_status").textContent = error ? (error.message.includes("confirm") ? "Falta confirmar el correo." : "Correo o contraseña incorrectos.") : "";
-});
-$("l_signup").addEventListener("click", async () => {
-  const email = $("l_email").value.trim(), password = $("l_pass").value;
-  if (!email || password.length < 8) { $("l_status").textContent = "Escribe tu correo y una contraseña de 8 caracteres o más."; return; }
-  const {data, error} = await sb.auth.signUp({email, password, options:{emailRedirectTo: HERE}});
-  $("l_status").textContent = error ? error.message : data.session ? "" : "Cuenta creada. Confirma el correo que te llegó (o pide a Claude que la confirme) y entra.";
-});
-$("logout").addEventListener("click", () => sb.auth.signOut());
-sb.auth.onAuthStateChange((ev, session) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT" || ev === "INITIAL_SESSION") showSession(session); });
 
 /* ---------- data ---------- */
 async function load() {
   if (busy) return; busy = true; $("reload").disabled = true;
-  try { S = await rpc("app_state"); render(); }
-  catch (e) { flash(e.message || "No se pudo cargar"); }
+  try { S = await rpc("web_state"); render(); $("cdot").className = "dot on"; $("whoText").textContent = "Conectado"; }
+  catch (e) {
+    $("cdot").className = "dot bad"; $("whoText").textContent = "Sin conexión";
+    if (/Enlace no válido/.test(e.message || "")) { try { localStorage.removeItem("pub11_key"); } catch (_) {} flash("Este enlace ya no es válido. Pide a Claude uno nuevo."); }
+    else flash(e.message || "No se pudo cargar");
+  }
   finally { busy = false; $("reload").disabled = false; }
 }
 async function act(fn, args, okMsg) {
@@ -393,15 +383,18 @@ async function submitPost(schedule) {
       targets: targets.map((id, i) => ({account_id: id, settings: settingsFor(plats[i])})), source: {via: "panel"}};
     if (file) {
       say("Subiendo el vídeo…"); $("f_prog").hidden = false; $("f_prog").firstElementChild.style.width = "30%";
-      const ext = file.type === "video/quicktime" ? "mov" : "mp4";
-      const path = `uploads/${crypto.randomUUID()}.${ext}`;
-      const {error} = await sb.storage.from("media").upload(path, file, {contentType: file.type || "video/mp4"});
+      const r = await fetch(SB_URL + "/functions/v1/panel-upload", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({key: KEY, content_type: file.type || "video/mp4"})});
+      const up = await r.json();
+      if (!r.ok) throw new Error(up.error || "No se pudo preparar la subida");
+      const path = up.path;
+      const {error} = await sb.storage.from("media").uploadToSignedUrl(path, up.token, file, {contentType: file.type || "video/mp4"});
       if (error) throw error;
       $("f_prog").firstElementChild.style.width = "100%";
       Object.assign(payload, {storage_path: path, file_name: file.name, mime_type: file.type || "video/mp4", size_bytes: file.size});
     } else payload.video_url = url;
     say("Guardando…");
-    await rpc("app_create_post", {p: payload});
+    await rpc("web_create_post", {p: payload});
     $("f").reset(); $("f_count").textContent = "0"; formKey = ""; say(""); $("f_prog").hidden = true;
     flash(schedule ? "Programada." : "Borrador guardado.", true);
     location.hash = "cola"; await load();
@@ -421,36 +414,35 @@ document.addEventListener("click", async ev => {
     if ((a === "delete" || a === "cancel") && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "¿Seguro? Pulsa otra vez"; return; }
     b.disabled = true;
     const msg = {schedule:"Programada.", now:"Saldrá en el próximo minuto.", retry:"Reintentando en el próximo minuto.", cancel:"Cancelada.", delete:"Borrada."}[a];
-    return act("app_post_action", {p_post: b.dataset.id, p_action: a}, msg);
+    return act("web_post_action", {p_post: b.dataset.id, p_action: a}, msg);
   }
   if (b.dataset.rs) {
     const v = $("rs-" + b.dataset.rs).value; if (!v) return;
-    return act("app_reschedule", {p_post: b.dataset.rs, p_at: new Date(v).toISOString()}, "Hora cambiada.");
+    return act("web_reschedule", {p_post: b.dataset.rs, p_at: new Date(v).toISOString()}, "Hora cambiada.");
   }
   if (b.dataset.con) {
     b.disabled = true;
-    try { location.href = await rpc("app_oauth_link", {p_platform: b.dataset.con, p_return_url: HERE + "#cuentas"}); }
+    try { location.href = await rpc("web_oauth_link", {p_platform: b.dataset.con, p_return_url: HERE + "#cuentas"}); }
     catch (e) { flash(e.message); b.disabled = false; }
     return;
   }
   if (b.dataset.dis) {
     if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "¿Seguro?"; return; }
-    return act("app_disconnect", {p_account: b.dataset.dis}, "Cuenta desconectada.");
+    return act("web_disconnect", {p_account: b.dataset.dis}, "Cuenta desconectada.");
   }
 });
 
 document.addEventListener("submit", async ev => {
-  if (ev.target.id === "lf") return;
   ev.preventDefault();
   if (ev.target.id === "f") return submitPost(true);
   if (ev.target.id === "sf") {
     const slots = {}; for (const n of ["01","02","03","04"]) if ($("s_" + n).value) slots[n] = $("s_" + n).value;
-    return act("app_save_settings", {p: {import_enabled: $("s_import").checked, auto_schedule: $("s_auto").checked, slots, tiktok_privacy: $("s_tt").value, hashtags: $("s_tags").value.trim()}}, "Automatización guardada.");
+    return act("web_save_settings", {p: {import_enabled: $("s_import").checked, auto_schedule: $("s_auto").checked, slots, tiktok_privacy: $("s_tt").value, hashtags: $("s_tags").value.trim()}}, "Automatización guardada.");
   }
   const pf = ev.target.closest("[data-prov]");
   if (pf) {
     const id = pf.dataset.prov, cid = $("cid-" + id).value.trim(), sec = $("sec-" + id).value.trim();
-    if (cid && sec) await act("app_set_credentials", {p_provider: id, p_client_id: cid, p_client_secret: sec}, "Credenciales guardadas.");
+    if (cid && sec) await act("web_set_credentials", {p_provider: id, p_client_id: cid, p_client_secret: sec}, "Credenciales guardadas.");
   }
 });
 
@@ -464,6 +456,7 @@ function route() {
 }
 addEventListener("hashchange", () => { if (!$("nav").hidden) route(); });
 quickTimes();
+start();
 
 // result of an account connection
 const q = new URLSearchParams(location.search);
