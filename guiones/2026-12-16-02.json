@@ -60,20 +60,13 @@
       "momento": "Ferran"
     },
     {
-      "buscar": "Paris Saint-Germain Parc des Princes supporters",
-      "debe": [
-        "Parc"
-      ],
-      "momento": "Ndjantou"
-    },
-    {
       "buscar": "Parc des Princes stadium Paris",
       "debe": [
         "Parc",
         "Princes"
       ],
       "wiki": "Parc des Princes",
-      "momento": "corona"
+      "momento": "Ndjantou"
     }
   ],
   "fuente": "https://www.sdpnoticias.com/deportes/psg-conquista-el-bicampeonato-de-la-copa-intercontinental-de-la-fifa/"
