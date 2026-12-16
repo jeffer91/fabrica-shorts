@@ -1,0 +1,81 @@
+{
+  "id": "2026-12-16-02",
+  "titular": "¡PSG bicampeón de la Copa Intercontinental!",
+  "gancho": "¡Dos años seguidos campeón del mundo! El PSG volvió a ganar la Copa Intercontinental.",
+  "desarrollo": "Mira, la final se jugó en Catar, en el estadio Ahmad bin Ali. Enfrente estaba el Mamelodi Sundowns, que había eliminado al Palmeiras por penales. El PSG de Luis Enrique tuvo la pelota casi todo el partido. Antes del descanso, Ferran Torres abrió el marcador. ¿Y el segundo? Llegó cerca del final, con el joven Quentin Ndjantou. ¡Dos a cero! Ojo, es el primer bicampeón con este formato.",
+  "cierre": "¿Quién le quita la corona? Comenta y sigue a 11 Records, porque son dos años seguidos...",
+  "comentario": "¿Quién puede quitarle la corona mundial al PSG de Luis Enrique?",
+  "imagenes": [
+    {
+      "buscar": "Parc des Princes Paris Saint-Germain stadium",
+      "debe": [
+        "Parc",
+        "Princes"
+      ],
+      "wiki": "Parc des Princes",
+      "momento": "seguidos"
+    },
+    {
+      "buscar": "Ahmad bin Ali Stadium Al Rayyan",
+      "debe": [
+        "Ahmad",
+        "Ali"
+      ],
+      "wiki": "Ahmad bin Ali Stadium",
+      "momento": "Ahmad"
+    },
+    {
+      "buscar": "Mamelodi Sundowns",
+      "debe": [
+        "Sundowns"
+      ],
+      "wiki": "Mamelodi Sundowns F.C.",
+      "momento": "Sundowns"
+    },
+    {
+      "buscar": "Allianz Parque Palmeiras stadium",
+      "debe": [
+        "Allianz",
+        "Parque"
+      ],
+      "wiki": "Allianz Parque",
+      "momento": "Palmeiras"
+    },
+    {
+      "buscar": "Luis Enrique Paris Saint-Germain coach 2025",
+      "debe": [
+        "Luis",
+        "Enrique"
+      ],
+      "wiki": "Luis Enrique",
+      "momento": "Enrique"
+    },
+    {
+      "buscar": "Ferran Torres footballer",
+      "debe": [
+        "Ferran",
+        "Torres"
+      ],
+      "wiki": "Ferran Torres",
+      "momento": "Ferran"
+    },
+    {
+      "buscar": "Quentin Ndjantou Paris Saint-Germain",
+      "debe": [
+        "Ndjantou"
+      ],
+      "wiki": "Quentin Ndjantou",
+      "momento": "Ndjantou"
+    },
+    {
+      "buscar": "Parc des Princes stadium Paris",
+      "debe": [
+        "Parc",
+        "Princes"
+      ],
+      "wiki": "Parc des Princes",
+      "momento": "corona"
+    }
+  ],
+  "fuente": "https://www.sdpnoticias.com/deportes/psg-conquista-el-bicampeonato-de-la-copa-intercontinental-de-la-fifa/"
+}
