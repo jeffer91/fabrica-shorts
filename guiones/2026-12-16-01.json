@@ -15,9 +15,10 @@
       "momento": "tercera"
     },
     {
-      "buscar": "Villarreal CF",
+      "buscar": "Villarreal CF LALIGA",
       "debe": [
-        "Villarreal"
+        "Villarreal",
+        "LALIGA"
       ],
       "wiki": "Villarreal CF",
       "momento": "Villarreal"
@@ -39,22 +40,22 @@
       "momento": "Gerard"
     },
     {
-      "buscar": "Antequera Malaga",
+      "buscar": "Antequera",
       "debe": [
         "Antequera"
       ],
       "momento": "Gené"
     },
     {
-      "buscar": "Moleiro",
+      "buscar": "Villarreal CF LALIGA",
       "debe": [
-        "Moleiro"
+        "Villarreal",
+        "LALIGA"
       ],
-      "wiki": "Alberto Moleiro",
       "momento": "Moleiro"
     },
     {
-      "buscar": "Antequera panorama",
+      "buscar": "Antequera",
       "debe": [
         "Antequera"
       ],
@@ -69,7 +70,7 @@
       "momento": "Levante"
     },
     {
-      "buscar": "Antequera Andalucia",
+      "buscar": "Antequera",
       "debe": [
         "Antequera"
       ],
