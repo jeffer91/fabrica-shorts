@@ -7,14 +7,6 @@
   "comentario": "¿El Antequera llega a cuartos de la Copa?",
   "imagenes": [
     {
-      "buscar": "Copa del Rey trophy",
-      "debe": [
-        "Copa",
-        "Rey"
-      ],
-      "momento": "tercera"
-    },
-    {
       "buscar": "Villarreal CF LALIGA",
       "debe": [
         "Villarreal",
@@ -46,6 +38,14 @@
         "Antequera"
       ],
       "momento": "Gené"
+    },
+    {
+      "buscar": "Copa del Rey trophy",
+      "debe": [
+        "Copa",
+        "Rey"
+      ],
+      "momento": "penales"
     },
     {
       "buscar": "Levante UD Ciutat de Valencia",
