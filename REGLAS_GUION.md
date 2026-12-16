@@ -11,6 +11,15 @@ Estas reglas las sigue Claude cada vez que escribe un guion para la fábrica.
   por ejemplo, terminar con una pregunta que el gancho responde, o repetir la palabra clave del gancho.
 - **comentario** (1 pregunta corta): va como primer comentario automático en las redes para provocar
   respuestas. Ej.: "¿Raphinha o Lamine: quién es el mejor del Barça hoy?".
+- **publicacion** (texto para las redes, lo usa el Publicador al importar el video):
+  ```json
+  "publicacion": {
+    "texto": "¡Gancho con 1 emoji! 🔥\nResumen en 1-2 frases con el dato clave.\n¿Pregunta para comentar? Te leo 👇\n\nFuente: Medio\n#futbol #11records #Equipo #Jugador",
+    "titulo_youtube": "Título del Short, máx. 100 caracteres, con el dato que engancha",
+    "etiquetas": ["Equipo", "Jugador", "Competición", "fútbol"]
+  }
+  ```
+  Si falta, el Publicador arma el texto con titular + gancho + fuente + hashtags.
 - Los subtítulos salen **exactamente** del texto del guion: revisar ortografía y tildes, porque se ven en pantalla.
 - Escribir los números como se dicen si son raros ("ocho Balones de Oro"); los años pueden ir en cifras.
 
@@ -49,4 +58,7 @@ Cada imagen es un objeto, en el orden en que se narra:
 ## Revisión antes de publicar (obligatoria)
 - La fábrica deja en `salidas/<id>-imagenes.jpg` una hoja con todas las imágenes numeradas.
 - Claude la revisa: si alguna muestra a otra persona o no corresponde a la noticia, corrige ese pedido
-  en el guion y vuelve a generar el video. Solo se programa en Metricool cuando todas están bien.
+  en el guion y vuelve a generar el video. Solo se programa cuando todas están bien.
+- El Publicador (https://jeffer91.github.io/fabrica-shorts/publicador/) importa solo cada video listo como
+  **borrador** con su hora (-01 → 09:00, -02 → 18:00, hora de Ecuador). Tras revisar la hoja de imágenes,
+  pulsa **Programar** en el panel (o pídeselo a Claude).

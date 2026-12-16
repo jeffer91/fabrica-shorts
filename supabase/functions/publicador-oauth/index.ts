@@ -1,0 +1,247 @@
+// OAuth connect flow for YouTube, Instagram, Facebook Pages and TikTok.
+// Routes:
+//   GET /oauth/start?platform=<p>&state=<s>   -> redirects to the provider
+//   GET /oauth/callback/<p>?code=..&state=..  -> stores tokens, redirects back to the panel
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const db = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
+
+const FN_BASE = `${SUPABASE_URL}/functions/v1/oauth`;
+const GRAPH = "https://graph.facebook.com/v25.0";
+const IG_GRAPH = "https://graph.instagram.com/v25.0";
+
+type Platform = "youtube" | "instagram" | "facebook" | "tiktok";
+const PROVIDER: Record<Platform, string> = {
+  youtube: "google",
+  instagram: "instagram",
+  facebook: "facebook",
+  tiktok: "tiktok",
+};
+
+const redirectUri = (p: Platform) => `${FN_BASE}/callback/${p}`;
+
+async function creds(p: Platform) {
+  const { data, error } = await db.rpc("svc_get_provider_credentials", { p_provider: PROVIDER[p] });
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error(`Faltan las credenciales de ${PROVIDER[p]}. Cárgalas en Ajustes del panel.`);
+  return data as { client_id: string; client_secret: string };
+}
+
+function text(msg: string, status = 200) {
+  return new Response(msg, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
+
+function backTo(returnUrl: string | null, params: Record<string, string>) {
+  if (!returnUrl) return text(params.error ? `Error: ${params.error}` : "Cuenta conectada. Ya puedes cerrar esta pestaña.");
+  const u = new URL(returnUrl);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  return Response.redirect(u.toString(), 302);
+}
+
+async function jsonOrThrow(res: Response, what: string) {
+  const body = await res.text();
+  let j: any;
+  try { j = JSON.parse(body); } catch { j = { raw: body }; }
+  const tiktokOk = j.error && typeof j.error === "object" && j.error.code === "ok";
+  if (!res.ok || (j.error && !tiktokOk)) {
+    const msg = j.error_description || j.error?.message || j.error_message || j.message ||
+      (typeof j.error === "string" ? j.error : "") || body.slice(0, 300);
+    throw new Error(`${what}: ${msg}`);
+  }
+  return j;
+}
+
+// ---------- authorize URLs ----------
+function authorizeUrl(p: Platform, clientId: string, state: string) {
+  const r = redirectUri(p);
+  switch (p) {
+    case "youtube": {
+      const u = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+      u.search = new URLSearchParams({
+        client_id: clientId, redirect_uri: r, response_type: "code", state,
+        scope: [
+          "https://www.googleapis.com/auth/youtube.upload",
+          "https://www.googleapis.com/auth/youtube.readonly",
+          "https://www.googleapis.com/auth/youtube.force-ssl",
+        ].join(" "),
+        access_type: "offline", prompt: "consent", include_granted_scopes: "true",
+      }).toString();
+      return u.toString();
+    }
+    case "instagram": {
+      const u = new URL("https://www.instagram.com/oauth/authorize");
+      u.search = new URLSearchParams({
+        client_id: clientId, redirect_uri: r, response_type: "code", state,
+        scope: "instagram_business_basic,instagram_business_content_publish,instagram_business_manage_comments",
+      }).toString();
+      return u.toString();
+    }
+    case "facebook": {
+      const u = new URL("https://www.facebook.com/v25.0/dialog/oauth");
+      u.search = new URLSearchParams({
+        client_id: clientId, redirect_uri: r, response_type: "code", state,
+        scope: "pages_show_list,pages_read_engagement,pages_manage_posts,pages_manage_engagement",
+        auth_type: "rerequest",
+      }).toString();
+      return u.toString();
+    }
+    case "tiktok": {
+      const u = new URL("https://www.tiktok.com/v2/auth/authorize/");
+      u.search = new URLSearchParams({
+        client_key: clientId, redirect_uri: r, response_type: "code", state,
+        scope: "user.info.basic,video.upload,video.publish",
+      }).toString();
+      return u.toString();
+    }
+  }
+}
+
+const inSeconds = (s?: number) => (s ? new Date(Date.now() + s * 1000).toISOString() : null);
+
+async function upsert(p: Platform, a: {
+  external_id: string; username?: string | null; display_name?: string | null; avatar_url?: string | null;
+  access_token: string; refresh_token?: string | null; expires_at?: string | null; scopes?: string | null; extra?: unknown;
+}) {
+  const { error } = await db.rpc("svc_upsert_account", {
+    p_platform: p, p_external_id: a.external_id, p_username: a.username ?? null,
+    p_display_name: a.display_name ?? null, p_avatar_url: a.avatar_url ?? null,
+    p_access_token: a.access_token, p_refresh_token: a.refresh_token ?? null,
+    p_expires_at: a.expires_at ?? null, p_scopes: a.scopes ?? null, p_extra: a.extra ?? {},
+  });
+  if (error) throw new Error(error.message);
+}
+
+// ---------- callbacks ----------
+async function handleCallback(p: Platform, code: string): Promise<number> {
+  const c = await creds(p);
+  const r = redirectUri(p);
+
+  if (p === "youtube") {
+    const tok = await jsonOrThrow(await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ code, client_id: c.client_id, client_secret: c.client_secret, redirect_uri: r, grant_type: "authorization_code" }),
+    }), "Google token");
+    const ch = await jsonOrThrow(await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", {
+      headers: { Authorization: `Bearer ${tok.access_token}` },
+    }), "YouTube channels");
+    const items = ch.items ?? [];
+    if (!items.length) throw new Error("Esa cuenta de Google no tiene canal de YouTube.");
+    for (const it of items) {
+      await upsert(p, {
+        external_id: it.id, username: it.snippet?.customUrl ?? null, display_name: it.snippet?.title,
+        avatar_url: it.snippet?.thumbnails?.default?.url ?? null,
+        access_token: tok.access_token, refresh_token: tok.refresh_token ?? null,
+        expires_at: inSeconds(tok.expires_in), scopes: tok.scope,
+      });
+    }
+    return items.length;
+  }
+
+  if (p === "instagram") {
+    const short = await jsonOrThrow(await fetch("https://api.instagram.com/oauth/access_token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ client_id: c.client_id, client_secret: c.client_secret, grant_type: "authorization_code", redirect_uri: r, code }),
+    }), "Instagram token");
+    const s = short.data?.[0] ?? short;
+    const long = await jsonOrThrow(await fetch(
+      `https://graph.instagram.com/access_token?grant_type=ig_exchange_token&client_secret=${encodeURIComponent(c.client_secret)}&access_token=${encodeURIComponent(s.access_token)}`,
+    ), "Instagram long-lived token");
+    const me = await jsonOrThrow(await fetch(
+      `${IG_GRAPH}/me?fields=user_id,username,name,profile_picture_url&access_token=${encodeURIComponent(long.access_token)}`,
+    ), "Instagram profile");
+    await upsert(p, {
+      external_id: String(me.user_id ?? me.id), username: me.username, display_name: me.name ?? me.username,
+      avatar_url: me.profile_picture_url ?? null, access_token: long.access_token,
+      expires_at: inSeconds(long.expires_in), scopes: s.permissions ? String(s.permissions) : null,
+    });
+    return 1;
+  }
+
+  if (p === "facebook") {
+    const short = await jsonOrThrow(await fetch(
+      `${GRAPH}/oauth/access_token?client_id=${c.client_id}&redirect_uri=${encodeURIComponent(r)}&client_secret=${encodeURIComponent(c.client_secret)}&code=${encodeURIComponent(code)}`,
+    ), "Facebook token");
+    const long = await jsonOrThrow(await fetch(
+      `${GRAPH}/oauth/access_token?grant_type=fb_exchange_token&client_id=${c.client_id}&client_secret=${encodeURIComponent(c.client_secret)}&fb_exchange_token=${encodeURIComponent(short.access_token)}`,
+    ), "Facebook long-lived token");
+    const pages = await jsonOrThrow(await fetch(
+      `${GRAPH}/me/accounts?fields=id,name,access_token,username,picture{url}&limit=100&access_token=${encodeURIComponent(long.access_token)}`,
+    ), "Facebook pages");
+    const list = pages.data ?? [];
+    if (!list.length) throw new Error("No se encontró ninguna página de Facebook. Selecciona tu página al autorizar.");
+    for (const pg of list) {
+      // Page tokens obtained from a long-lived user token do not expire.
+      await upsert(p, {
+        external_id: pg.id, username: pg.username ?? null, display_name: pg.name,
+        avatar_url: pg.picture?.data?.url ?? null, access_token: pg.access_token, expires_at: null,
+      });
+    }
+    return list.length;
+  }
+
+  // tiktok
+  const tok = await jsonOrThrow(await fetch("https://open.tiktokapis.com/v2/oauth/token/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_key: c.client_id, client_secret: c.client_secret, code, grant_type: "authorization_code", redirect_uri: r }),
+  }), "TikTok token");
+  let info: any = {};
+  try {
+    const u = await jsonOrThrow(await fetch("https://open.tiktokapis.com/v2/user/info/?fields=open_id,avatar_url,display_name", {
+      headers: { Authorization: `Bearer ${tok.access_token}` },
+    }), "TikTok user");
+    info = u.data?.user ?? {};
+  } catch (_) { /* profile is optional */ }
+  await upsert(p, {
+    external_id: tok.open_id, display_name: info.display_name ?? "TikTok", avatar_url: info.avatar_url ?? null,
+    access_token: tok.access_token, refresh_token: tok.refresh_token,
+    expires_at: inSeconds(tok.expires_in), scopes: tok.scope,
+    extra: { refresh_expires_at: inSeconds(tok.refresh_expires_in) },
+  });
+  return 1;
+}
+
+Deno.serve(async (req) => {
+  const url = new URL(req.url);
+  const parts = url.pathname.split("/").filter(Boolean);
+  const i = parts.indexOf("oauth");
+  const route = parts.slice(i + 1); // ["start"] or ["callback", "<platform>"]
+
+  try {
+    if (route[0] === "start") {
+      const p = url.searchParams.get("platform") as Platform;
+      const state = url.searchParams.get("state") ?? "";
+      if (!PROVIDER[p]) return text("Plataforma no válida", 400);
+      const { data: st } = await db.rpc("svc_check_state", { p_state: state, p_consume: false });
+      if (!st || st.platform !== p) return text("Enlace de conexión caducado. Vuelve a pulsar Conectar en el panel.", 400);
+      const c = await creds(p);
+      return Response.redirect(authorizeUrl(p, c.client_id, state), 302);
+    }
+
+    if (route[0] === "callback" && route[1]) {
+      const p = route[1] as Platform;
+      if (!PROVIDER[p]) return text("Plataforma no válida", 400);
+      const state = url.searchParams.get("state") ?? "";
+      const { data: st } = await db.rpc("svc_check_state", { p_state: state, p_consume: true });
+      if (!st || st.platform !== p) return text("Estado OAuth no válido o caducado. Vuelve a intentarlo desde el panel.", 400);
+      const returnUrl = st.return_url as string | null;
+      const err = url.searchParams.get("error_description") || url.searchParams.get("error");
+      if (err) return backTo(returnUrl, { error: `${p}: ${err}` });
+      let code = url.searchParams.get("code") ?? "";
+      code = code.replace(/#_$/, "");
+      try {
+        const n = await handleCallback(p, code);
+        return backTo(returnUrl, { connected: p, count: String(n) });
+      } catch (e) {
+        return backTo(returnUrl, { error: (e as Error).message });
+      }
+    }
+    return text("Not found", 404);
+  } catch (e) {
+    return text(`Error: ${(e as Error).message}`, 500);
+  }
+});

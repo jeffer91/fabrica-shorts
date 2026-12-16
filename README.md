@@ -10,7 +10,7 @@ Convierte un guion en un short vertical (1080x1920) con tu voz clonada, tu avata
    - Pexels pone imágenes de apoyo (opcional, secreto `PEXELS_API_KEY`).
    - Se anima el avatar (`assets/avatar_cerrada.png` y `assets/avatar_abierta.png`).
 3. El video se sube a Supabase Storage (bucket público `shorts`) y su enlace queda en `salidas/<id>.json`.
-4. Claude toma ese enlace y lo programa en Metricool.
+4. El Publicador lo importa solo como borrador; tras revisarlo se programa en YouTube, Instagram, Facebook y TikTok.
 
 ## Formato del guion (75-110 palabras = 30-45 s)
 ```json
@@ -60,3 +60,13 @@ público en `publicar/<nombre>.json`, listo para programarlo en Metricool.
 - "Habla a cámara" guarda en `habla/` 3 videos con tu voz y tu cara hablando: material para la fase de entrenamiento.
 - La función de Supabase del estudio está en `supabase/functions/estudio/index.ts` (copia de la desplegada).
 - Workflow **Analizar gestos**: deja `salidas/informe-gestos/informe.json` e `informe.jpg`.
+
+## Publicador (sustituye a Metricool)
+- Panel: https://jeffer91.github.io/fabrica-shorts/publicador/ (cola, nueva publicación, cuentas, automatización).
+- Políticas para registrar las apps: `privacidad.html` y `terminos.html` en la misma web.
+- Base de datos y funciones en el proyecto de Supabase **11records Publisher**:
+  - `publicador-oauth`: conecta las cuentas (como el botón de Metricool).
+  - `publicador-worker`: cada minuto importa vídeos pendientes y publica lo programado, con reintentos.
+  - `publicador-importer`: cada 5 min lee `salidas/<id>.json` de este repo y crea el borrador con el texto de
+    `guiones/<id>.json` (campo `publicacion`) y el primer comentario (`comentario`).
+- Copias del código en `supabase/functions/publicador-*` (las desplegadas se llaman `oauth`, `publisher` e `importer`).
