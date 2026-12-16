@@ -6,15 +6,75 @@
   "cierre": "¿Hasta dónde llegará? Comenta y sigue a 11 Records, porque este equipo de tercera división no se rinde...",
   "comentario": "¿El Antequera llega a cuartos de la Copa?",
   "imagenes": [
-    {"buscar": "Antequera CF", "debe": ["Antequera"], "wiki": "Antequera CF", "momento": "tercera"},
-    {"buscar": "Villarreal CF Estadio de la Ceramica", "debe": ["Villarreal"], "wiki": "Villarreal CF", "momento": "Villarreal"},
-    {"buscar": "Estadio El Mauli Antequera", "debe": ["Antequera"], "wiki": "Antequera CF", "momento": "Maulí"},
-    {"buscar": "Gerard Moreno Villarreal 2025", "debe": ["Gerard", "Moreno"], "wiki": "Gerard Moreno", "momento": "Gerard"},
-    {"buscar": "Antequera CF football", "debe": ["Antequera"], "wiki": "Antequera CF", "momento": "Gené"},
-    {"buscar": "Alberto Moleiro Villarreal", "debe": ["Moleiro"], "wiki": "Alberto Moleiro", "momento": "Moleiro"},
-    {"buscar": "Estadio El Mauli Antequera", "debe": ["Antequera"], "wiki": "Antequera CF", "momento": "explotó"},
-    {"buscar": "Levante UD Ciutat de Valencia", "debe": ["Levante"], "wiki": "Levante UD", "momento": "Levante"},
-    {"buscar": "Antequera CF", "debe": ["Antequera"], "wiki": "Antequera CF", "momento": "rinde"}
+    {
+      "buscar": "Copa del Rey trophy",
+      "debe": [
+        "Copa",
+        "Rey"
+      ],
+      "momento": "tercera"
+    },
+    {
+      "buscar": "Villarreal CF",
+      "debe": [
+        "Villarreal"
+      ],
+      "wiki": "Villarreal CF",
+      "momento": "Villarreal"
+    },
+    {
+      "buscar": "Antequera",
+      "debe": [
+        "Antequera"
+      ],
+      "momento": "Maulí"
+    },
+    {
+      "buscar": "Gerard Moreno Villarreal",
+      "debe": [
+        "Gerard",
+        "Moreno"
+      ],
+      "wiki": "Gerard Moreno",
+      "momento": "Gerard"
+    },
+    {
+      "buscar": "Antequera Malaga",
+      "debe": [
+        "Antequera"
+      ],
+      "momento": "Gené"
+    },
+    {
+      "buscar": "Moleiro",
+      "debe": [
+        "Moleiro"
+      ],
+      "wiki": "Alberto Moleiro",
+      "momento": "Moleiro"
+    },
+    {
+      "buscar": "Antequera panorama",
+      "debe": [
+        "Antequera"
+      ],
+      "momento": "explotó"
+    },
+    {
+      "buscar": "Levante UD",
+      "debe": [
+        "Levante"
+      ],
+      "wiki": "Levante UD",
+      "momento": "Levante"
+    },
+    {
+      "buscar": "Antequera Andalucia",
+      "debe": [
+        "Antequera"
+      ],
+      "momento": "rinde"
+    }
   ],
   "fuente": "https://es-us.noticias.yahoo.com/deportes/antquera-elimina-penaltis-villarreal-pasa-224037085.html"
 }
