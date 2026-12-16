@@ -71,3 +71,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-15-02: muktar, inter
 2026-12-15-02: muktar, inter
 2026-12-16-01: adria
+2026-12-16-01: adria, fer
