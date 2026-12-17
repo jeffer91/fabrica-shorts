@@ -70,3 +70,14 @@ público en `publicar/<nombre>.json`, listo para programarlo en Metricool.
   - `publicador-importer`: cada 5 min lee `salidas/<id>.json` de este repo y crea el borrador con el texto de
     `guiones/<id>.json` (campo `publicacion`) y el primer comentario (`comentario`).
 - Copias del código en `supabase/functions/publicador-*` (las desplegadas se llaman `oauth`, `publisher` e `importer`).
+
+## Noticias y guionistas
+- **Radar** (`publicador-radar`, cada 30 min): lee medios internacionales (AS, Mundo Deportivo, ESPN, BBC, Guardian,
+  Sky, Olé, Infobae, L'Équipe, Gazzetta, Kicker, El Universo…), agrupa las noticias iguales y las ordena por viralidad.
+  Una vez al día añade efemérides de fútbol (Wikipedia, "un día como hoy"). Todo queda guardado como historial.
+- En la pestaña **Noticias** del Publicador: 🎬 Corto (~30 s) o 📺 Largo / Efeméride (~3 min).
+- **Guionistas**: primero Claude (tarea programada cada hora: toma el pedido, escribe el guion con estas reglas y lo sube);
+  si no lo toma a tiempo, la app lo escribe sola con la API de Anthropic (`publicador-escritor`, clave en Ajustes).
+- **Traer guiones del Publicador** (workflow, cada 10 min): baja los guiones que escribió la app y lanza la fábrica.
+- Numeración: los shorts pedidos usan `AAAA-MM-DD-11` en adelante (01-04 quedan para los escritos a mano);
+  los largos `AAAA-MM-DD-tema`.

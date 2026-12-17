@@ -59,6 +59,16 @@ main{padding-block:24px 64px}
 .prev a{font-size:14px;font-weight:600}
 .player{margin:10px 0}.player video{width:100%;max-width:260px;aspect-ratio:9/16;background:#000;display:block}
 .yt{font-size:14px;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.news{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.news .rk{font-size:30px;font-weight:800;font-stretch:112%;line-height:1;color:var(--red)}
+.news .rk small{display:block;font-size:12px;font-weight:600;color:var(--mute);font-stretch:100%}
+.news h3{font-size:19px;line-height:1.25;font-stretch:100%;font-weight:700}
+.news .meta{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.news details{font-size:14px;margin:6px 0}.news details a{display:block;margin:4px 0;overflow-wrap:anywhere}
+.reqs{display:grid;gap:6px;margin:10px 0 24px}
+.req{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 12px;background:var(--soft);font-size:14px}
+.req b{flex:1 1 220px}
+.sec-h{font-size:26px;margin:28px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .empty{padding:40px 0;border-top:2px solid var(--ink)}
 .empty h2{font-size:28px;margin-bottom:8px}
 .form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 40px}
@@ -94,7 +104,7 @@ legend{font-weight:800;font-stretch:112%;font-size:20px;padding:0 8px 0 0}
       <button id="reload" type="button">Actualizar</button></div>
   </div>
   <nav class="wrap" id="nav" hidden>
-    <a href="#cola">Cola</a><a href="#nuevo">Nueva publicación</a><a href="#cuentas">Cuentas</a><a href="#ajustes">Ajustes</a>
+    <a href="#noticias">Noticias</a><a href="#cola">Cola</a><a href="#nuevo">Nueva publicación</a><a href="#cuentas">Cuentas</a><a href="#ajustes">Ajustes</a>
   </nav>
 </header>
 
@@ -104,6 +114,15 @@ legend{font-weight:800;font-stretch:112%;font-size:20px;padding:0 8px 0 0}
   <section class="login" id="v-login" hidden>
     <h2 style="font-size:34px;margin-bottom:8px">Abre tu enlace privado</h2>
     <p class="muted">Este panel se abre con el enlace privado que te dio Claude. Ábrelo una vez en este móvil o navegador y quedará recordado.</p>
+  </section>
+
+  <section class="view" id="v-noticias">
+    <h2 style="font-size:34px;margin-bottom:6px">Noticias</h2>
+    <p class="muted">Lo más viral del fútbol mundial ahora mismo, leído de medios internacionales, Google Noticias y Reddit cada 30 minutos. Pulsa un formato y el guion y el vídeo se hacen solos.</p>
+    <h3 class="sec-h">Tus pedidos</h3><div class="reqs" id="reqs"><span class="muted">Aún no has pedido ningún vídeo.</span></div>
+    <h3 class="sec-h">Lo más viral</h3><div id="newsList"><p class="muted">Cargando noticias…</p></div>
+    <h3 class="sec-h">Efemérides de hoy</h3><div id="efeList"></div>
+    <p class="small muted" id="srcStatus" style="margin-top:24px"></p>
   </section>
 
   <section class="view" id="v-cola">
@@ -178,6 +197,22 @@ legend{font-weight:800;font-stretch:112%;font-size:20px;padding:0 8px 0 0}
       <label for="s_tags">Hashtags al final del texto</label><input id="s_tags" type="text">
       <div class="bar"><button class="main" type="submit">Guardar automatización</button></div>
     </form>
+    <h2 style="font-size:34px;margin:40px 0 6px">Guionista</h2>
+    <p class="muted">Quién escribe los guiones cuando pides un vídeo en Noticias.</p>
+    <form id="wf">
+      <label for="w_mode">Modo</label>
+      <select id="w_mode">
+        <option value="auto">Automático: Claude primero; si no lo toma a tiempo, la app</option>
+        <option value="claude">Solo Claude</option>
+        <option value="api">Solo la app (más rápido, usa tu clave de API)</option>
+      </select>
+      <label for="w_grace">Minutos que espera a Claude antes de que escriba la app</label>
+      <input id="w_grace" type="number" min="10" max="600" step="5">
+      <label for="w_api">Clave de API de Anthropic (para que la app escriba sola)</label>
+      <input id="w_api" type="password" autocomplete="off" placeholder="sk-ant-…">
+      <p class="hint" id="w_has"></p>
+      <div class="bar"><button class="main" type="submit">Guardar guionista</button></div>
+    </form>
     <h2 style="font-size:34px;margin:40px 0 6px">Credenciales de tus apps</h2>
     <p class="muted">Las claves de las apps que registres en Google, Meta y TikTok. Se guardan en una zona privada y nunca se vuelven a mostrar.</p>
     <div id="provs"></div>
@@ -203,7 +238,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https:\/\//.test(u || "") ? esc(u) : null;
 const sb = supabase.createClient(SB_URL, SB_KEY);
-let S = {accounts:[], posts:[], credentials:[], settings:{}}, busy = false, timer = null;
+let S = {accounts:[], posts:[], credentials:[], settings:{}}, busy = false, timer = null, N = null;
 // private panel key: from the link (#k=... or ?k=...), then remembered in this browser
 let KEY = "";
 {
@@ -227,7 +262,7 @@ async function start() {
 /* ---------- data ---------- */
 async function load() {
   if (busy) return; busy = true; $("reload").disabled = true;
-  try { S = await rpc("web_state"); render(); $("cdot").className = "dot on"; $("whoText").textContent = "Conectado"; }
+  try { S = await rpc("web_state"); render(); loadNews(); $("cdot").className = "dot on"; $("whoText").textContent = "Conectado"; }
   catch (e) {
     $("cdot").className = "dot bad"; $("whoText").textContent = "Sin conexión";
     if (/Enlace no válido/.test(e.message || "")) { try { localStorage.removeItem("pub11_key"); } catch (_) {} flash("Este enlace ya no es válido. Pide a Claude uno nuevo."); }
@@ -238,6 +273,36 @@ async function load() {
 async function act(fn, args, okMsg) {
   try { await rpc(fn, args); flash(okMsg, true); await load(); }
   catch (e) { flash(e.message || "Error"); }
+}
+
+/* ---------- news ---------- */
+const FMT = {corto: "🎬 Corto ~30 s", largo: "📺 Largo ~3 min", efemeride: "📺 Efeméride ~3 min"};
+const RST = {hecho: "Vídeo listo en la Cola ✓", pendiente: "En espera del guionista", escribiendo: "Escribiendo el guion…", listo: "Guion listo, va a la Fábrica", en_fabrica: "La Fábrica está haciendo el vídeo", error: "Error"};
+async function loadNews() {
+  try { N = await rpc("web_news"); renderNews(); } catch (e) { $("newsList").innerHTML = `<p class="err">${esc(e.message || "No se pudieron cargar las noticias")}</p>`; }
+}
+function renderNews() {
+  if (!N) return;
+  $("reqs").innerHTML = N.pedidos.length ? N.pedidos.map(r => `<div class="req"><b>${esc(r.title || "Noticia")}</b>
+    <span>${esc(FMT[r.format] || r.format)}</span><span class="${r.status === "error" ? "err" : "muted"}">${esc(RST[r.status] || r.status)}${r.writer ? " · " + esc(r.writer === "claude" ? "Claude" : "app") : ""}${r.guion_id ? " · " + esc(r.guion_id) : ""}</span>
+    ${r.error ? `<span class="err">${esc(r.error)}</span>` : ""}${r.status === "error" ? `<button data-rr="${esc(r.id)}" style="min-height:36px;font-size:14px;border-width:1px">Reintentar</button>` : ""}</div>`).join("")
+    : `<span class="muted">Aún no has pedido ningún vídeo.</span>`;
+  const btns = (c, kinds) => kinds.map(f => `<button data-req="${esc(c.id)}" data-fmt="${f}" style="min-height:40px;font-size:14px;border-width:1px">${FMT[f]}</button>`).join("")
+    + `<button data-dis-n="${esc(c.id)}" style="min-height:40px;font-size:14px;border-width:1px;border-color:var(--line)">Descartar</button>`;
+  const top = N.noticias.length ? Math.max(...N.noticias.map(c => +c.rank || 0), 1) : 1;
+  $("newsList").innerHTML = N.noticias.length ? N.noticias.map((c, i) => {
+    const links = (c.links || []).filter(l => safeUrl(l.url));
+    return `<div class="news"><div class="rk">${i + 1}<small>${Math.round((+c.rank || 0) / top * 100)}% viral</small></div><div>
+      <h3>${esc(c.title)}</h3>
+      <div class="meta">${c.sources_count} ${c.sources_count === 1 ? "fuente" : "fuentes"}${c.reddit ? " · " + c.reddit.toLocaleString() + " votos en Reddit" : ""} · ${esc(new Date(c.last_seen).toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"}))}${c.status === "pedido" ? " · <b>pedida</b>" : ""}</div>
+      ${links.length ? `<details><summary>Ver fuentes</summary>${links.map(l => `<a href="${safeUrl(l.url)}" target="_blank" rel="noopener">${esc(l.source)}: ${esc(l.title)}</a>`).join("")}</details>` : ""}
+      <div class="acts">${btns(c, ["corto", "largo"])}</div></div></div>`;
+  }).join("") : `<p class="muted">Todavía no hay noticias. El radar pasa cada 30 minutos.</p>`;
+  $("efeList").innerHTML = N.efemerides.length ? N.efemerides.slice(0, 12).map(c => `<div class="news"><div class="rk" style="font-size:22px">${esc(String(c.event_date || "").slice(0, 4))}</div><div>
+      <h3>${esc(c.title.replace(/^\d+:\s*/, ""))}</h3><div class="meta">${esc((c.summary || "").slice(0, 220))}</div>
+      <div class="acts">${btns(c, ["efemeride", "corto"])}</div></div></div>`).join("") : `<p class="muted">Sin efemérides de fútbol para hoy todavía.</p>`;
+  const bad = N.fuentes.filter(f => !f.ok);
+  $("srcStatus").textContent = `${N.fuentes.length - bad.length} de ${N.fuentes.length} fuentes funcionando` + (bad.length ? ` · sin respuesta: ${bad.map(f => f.name).join(", ")}` : "");
 }
 
 /* ---------- render ---------- */
@@ -345,11 +410,13 @@ function renderProviders() {
 let settingsDrawn = false;
 function renderSettings() {
   renderProviders();
+  $("w_has").textContent = S.has_anthropic ? "Clave guardada ✓ (escribe otra para cambiarla, o déjalo vacío)" : "Sin clave: solo escribirá Claude.";
   if (settingsDrawn) return; settingsDrawn = true;
   const s = S.settings || {}, sl = s.slots || {};
   $("s_import").checked = !!s.import_enabled; $("s_auto").checked = !!s.auto_schedule;
   for (const n of ["01","02","03","04"]) $("s_" + n).value = sl[n] || "";
   $("s_tt").value = s.tiktok_privacy || "SELF_ONLY"; $("s_tags").value = s.hashtags || "";
+  $("w_mode").value = s.writer_mode || "auto"; $("w_grace").value = s.claude_grace_min || 70;
 }
 
 let formKey = "";
@@ -419,6 +486,18 @@ document.addEventListener("click", async ev => {
   const b = ev.target.closest("button"); if (!b) return;
   if (b.id === "reload") { flash(""); return load(); }
   if (b.dataset.t) { $("f_when").value = b.dataset.t; return; }
+  if (b.dataset.req) {
+    b.disabled = true;
+    try { await rpc("web_request", {p_cluster: b.dataset.req, p_format: b.dataset.fmt}); flash(`Pedido: ${FMT[b.dataset.fmt]}. El guion se escribe solo y el vídeo aparecerá en la Cola.`, true); await loadNews(); }
+    catch (e) { flash(e.message); b.disabled = false; }
+    return;
+  }
+  if (b.dataset.disN) {
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "¿Descartar?"; return; }
+    try { await rpc("web_discard", {p_cluster: b.dataset.disN}); await loadNews(); } catch (e) { flash(e.message); }
+    return;
+  }
+  if (b.dataset.rr) { try { await rpc("web_retry_request", {p_request: b.dataset.rr}); await loadNews(); } catch (e) { flash(e.message); } return; }
   if (b.dataset.play) {
     const box = $("pl-" + b.dataset.play);
     if (box.firstChild) { box.innerHTML = ""; b.textContent = "▶ Ver vídeo"; renderQueue(); return; }
@@ -454,6 +533,14 @@ document.addEventListener("click", async ev => {
 document.addEventListener("submit", async ev => {
   ev.preventDefault();
   if (ev.target.id === "f") return submitPost(true);
+  if (ev.target.id === "wf") {
+    try {
+      await rpc("web_save_settings", {p: {writer_mode: $("w_mode").value, claude_grace_min: Math.max(10, +$("w_grace").value || 70)}});
+      if ($("w_api").value.trim()) { await rpc("web_set_api_key", {p_name: "anthropic", p_value: $("w_api").value.trim()}); $("w_api").value = ""; }
+      flash("Guionista guardado.", true); await load();
+    } catch (e) { flash(e.message); }
+    return;
+  }
   if (ev.target.id === "sf") {
     const slots = {}; for (const n of ["01","02","03","04"]) if ($("s_" + n).value) slots[n] = $("s_" + n).value;
     return act("web_save_settings", {p: {import_enabled: $("s_import").checked, auto_schedule: $("s_auto").checked, slots, tiktok_privacy: $("s_tt").value, hashtags: $("s_tags").value.trim()}}, "Automatización guardada.");
@@ -468,8 +555,8 @@ document.addEventListener("submit", async ev => {
 $("f_text").addEventListener("input", e => { $("f_count").textContent = e.target.value.length; });
 
 function route() {
-  const v = (location.hash || "#cola").slice(1);
-  const view = ["cola","nuevo","cuentas","ajustes"].includes(v) ? v : "cola";
+  const v = (location.hash || "#noticias").slice(1);
+  const view = ["noticias","cola","nuevo","cuentas","ajustes"].includes(v) ? v : "noticias";
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + view));
   document.querySelectorAll("#nav a").forEach(a => a.getAttribute("href") === "#" + view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }

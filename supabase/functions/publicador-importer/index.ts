@@ -51,10 +51,20 @@ Deno.serve(async (req) => {
   const today = ymd(now, tz);
   const yesterday = ymd(new Date(now.getTime() - 86400000), tz);
   const imported: string[] = [];
+  const requests = (cfg.requests ?? []) as { id: string; format: string; guion_id: string; status: string }[];
 
-  for (const day of [yesterday, today]) {
-    for (const nn of ["01", "02", "03", "04"]) {
-      const id = `${day}-${nn}`;
+  // pedidos de la pestaña Noticias: cuando su guion ya está en la fábrica, pasan a "en_fabrica"
+  for (const r of requests.filter((r) => r.status === "listo" && r.guion_id)) {
+    const path = r.format === "corto" ? `guiones/${r.guion_id}.json` : `largos/${r.guion_id}.json`;
+    if (await raw(cfg.import_repo, path)) { await db.rpc("svc_request_status", { p_request: r.id, p_status: "en_fabrica" }); r.status = "en_fabrica"; }
+  }
+  const reqShort = new Map(requests.filter((r) => r.format === "corto" && r.guion_id).map((r) => [r.guion_id, r]));
+  const ids: { day: string; nn: string; id: string }[] = [];
+  for (const day of [yesterday, today]) for (const nn of ["01", "02", "03", "04"]) ids.push({ day, nn, id: `${day}-${nn}` });
+  for (const gid of reqShort.keys()) ids.push({ day: gid.slice(0, 10), nn: gid.slice(11), id: gid });
+
+  for (const { day, nn, id } of ids) {
+    {
       if (known.has(id)) continue;
       const out = await raw(cfg.import_repo, `salidas/${id}.json`);
       if (!out || out.estado !== "listo" || !/^https:\/\//.test(out.url ?? "")) continue;
@@ -63,8 +73,8 @@ Deno.serve(async (req) => {
 
       // suggested time: the slot for this number, today; if it already passed, in 10 minutes
       let when: Date | null = null;
-      const slot = cfg.slots?.[nn];
-      if (day === today && slot) {
+      const slot = reqShort.has(id) ? "00:00" : cfg.slots?.[nn];
+      if ((day === today || reqShort.has(id)) && slot) {
         when = zonedToUtc(day, slot, tz);
         const soon = new Date(now.getTime() + 10 * 60000);
         if (when < soon) when = soon;
@@ -89,7 +99,36 @@ Deno.serve(async (req) => {
       };
       const { data: postId, error } = await db.rpc("svc_import_post", { p: payload });
       if (!error && postId) imported.push(id);
+      const req = reqShort.get(id);
+      if (!error && req) await db.rpc("svc_request_status", { p_request: req.id, p_status: "hecho" });
     }
+  }
+
+  // videos largos pedidos: horizontal para YouTube, vertical para el resto
+  for (const r of requests.filter((r) => r.format !== "corto" && r.status === "en_fabrica" && r.guion_id)) {
+    const out = await raw(cfg.import_repo, `salidas/largo/${r.guion_id}.json`);
+    if (!out || out.estado !== "listo") continue;
+    const lg = (await raw(cfg.import_repo, `largos/${r.guion_id}.json`)) ?? {};
+    const vz = (await raw(cfg.import_repo, `voces/${r.guion_id}.json`)) ?? {};
+    const pub = lg.publicacion ?? vz.publicacion ?? {};
+    const title = String(pub.titulo_youtube ?? lg.titulo ?? "").slice(0, 100);
+    const text = pub.texto ? String(pub.texto) : [lg.titulo, (vz.lineas ?? [])[0], "", cfg.hashtags ?? ""].filter((x, i) => x || i === 2).join("\n").trim();
+    const when = new Date(now.getTime() + 10 * 60000).toISOString();
+    const isAi = cfg.is_ai !== false;
+    const yt = accounts.filter((a) => a.platform === "youtube"), rest = accounts.filter((a) => a.platform !== "youtube");
+    const mk = (suffix: string, url: string, accs: typeof accounts) => accs.length && /^https:\/\//.test(url ?? "") ? db.rpc("svc_import_post", { p: {
+      text, first_comment: vz.comentario ?? lg.comentario ?? null, video_url: url, file_name: `${r.guion_id}-${suffix}.mp4`,
+      publish_at: when, schedule: !!cfg.auto_schedule,
+      targets: accs.map((a) => ({ account_id: a.id, settings: a.platform === "youtube"
+        ? { title, tags: pub.etiquetas ?? [], privacy: cfg.youtube_privacy ?? "public", is_ai: isAi, category_id: "17" }
+        : a.platform === "tiktok" ? { privacy_level: cfg.tiktok_privacy ?? "SELF_ONLY", disable_comment: false, is_ai: isAi, music_confirmed: true }
+        : a.platform === "facebook" ? { title } : {} })),
+      source: { id: `${r.guion_id}-${suffix}`, via: "fabrica-largo", largo: `largos/${r.guion_id}.json` },
+    } }) : null;
+    await mk("h", out.horizontal, yt);
+    await mk("v", out.vertical, rest);
+    await db.rpc("svc_request_status", { p_request: r.id, p_status: "hecho" });
+    imported.push(r.guion_id);
   }
   return Response.json({ imported });
 });

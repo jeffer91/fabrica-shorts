@@ -1,0 +1,61 @@
+name: Traer guiones del Publicador
+
+# Cada 10 min trae los guiones que escribió la app del Publicador (pedidos desde la pestaña Noticias),
+# los guarda en guiones/ (shorts) o voces/ + largos/ (videos largos) y lanza la fábrica para cada uno.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: traer-guiones
+  cancel-in-progress: false
+
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar guiones listos
+        id: bajar
+        env:
+          SB_URL: https://kkekrqlrvibltrsvourn.supabase.co
+          SB_KEY: sb_publishable_XPbiVu_3wK6icrW27PAdUA_HPfs_JXs
+        run: |
+          curl -sf -X POST "$SB_URL/rest/v1/rpc/factory_ready" \
+            -H "apikey: $SB_KEY" -H "Content-Type: application/json" -d '{}' > /tmp/listos.json
+          python3 - <<'EOF'
+          import json, os, re
+          items = json.load(open("/tmp/listos.json"))
+          cortos, largos = [], []
+          for it in items:
+              for path, data in (it.get("files") or {}).items():
+                  if not re.fullmatch(r"(guiones|voces|largos)/[\w.-]{6,80}\.json", path) or os.path.exists(path):
+                      continue
+                  os.makedirs(os.path.dirname(path), exist_ok=True)
+                  with open(path, "w", encoding="utf-8") as f:
+                      json.dump(data, f, ensure_ascii=False, indent=2)
+                  if path.startswith("guiones/"): cortos.append(path)
+                  if path.startswith("largos/"): largos.append(path)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as o:
+              o.write("cortos=" + " ".join(cortos) + "\n")
+              o.write("largos=" + " ".join(largos) + "\n")
+          print("nuevos:", cortos, largos)
+          EOF
+      - name: Guardar y lanzar la fábrica
+        if: steps.bajar.outputs.cortos != '' || steps.bajar.outputs.largos != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git add guiones voces largos
+          git commit -m "Guiones del Publicador" || exit 0
+          for i in 1 2 3; do git pull --rebase -q -X theirs && git push && break; sleep 5; done
+          for g in ${{ steps.bajar.outputs.cortos }}; do gh workflow run generar-short.yml -f guion="$g"; done
+          for l in ${{ steps.bajar.outputs.largos }}; do gh workflow run generar-largo.yml -f pedido="$l"; done
