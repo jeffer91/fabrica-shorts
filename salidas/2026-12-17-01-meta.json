@@ -1,6 +1,6 @@
 {
  "id": "2026-12-17-01",
- "fecha": "2026-12-17 12:14",
+ "fecha": "2026-12-17 12:36",
  "voz": {
   "generada": {
    "duracion_s": 32.12,
@@ -20,7 +20,7 @@
    "f0_hz": 180.159
   },
   "tempo": 0.92,
-  "exag_auto": -0.03,
+  "exag_auto": -0.06,
   "pausas": 1.04,
   "velocidad_usuario": 1.0,
   "exag_usuario": 0.0
@@ -71,7 +71,7 @@
   "velocidad": 1.0,
   "exag": 0.0,
   "pausas": 1.0,
-  "exag_auto": -0.03,
+  "exag_auto": -0.06,
   "pesos_gestos": {},
   "estadisticas": {},
   "motivos": {}
