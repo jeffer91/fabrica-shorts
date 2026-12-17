@@ -80,11 +80,10 @@ function authorizeUrl(p: Platform, clientId: string, state: string, configId?: s
     }
     case "facebook": {
       const u = new URL("https://www.facebook.com/v25.0/dialog/oauth");
-      u.search = new URLSearchParams({
-        client_id: clientId, redirect_uri: r, response_type: "code", state,
-        scope: "pages_show_list,pages_read_engagement,pages_manage_posts,pages_manage_engagement",
-        auth_type: "rerequest",
-      }).toString();
+      const q: Record<string, string> = { client_id: clientId, redirect_uri: r, response_type: "code", state };
+      if (configId) { q.config_id = configId; q.override_default_response_type = "true"; }
+      else { q.scope = "pages_show_list,pages_read_engagement,pages_manage_posts,pages_manage_engagement"; q.auth_type = "rerequest"; }
+      u.search = new URLSearchParams(q).toString();
       return u.toString();
     }
     case "tiktok": {
