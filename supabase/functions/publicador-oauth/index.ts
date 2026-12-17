@@ -161,7 +161,26 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
       for (const g of dbg.data?.granular_scopes ?? []) {
         if (/^instagram_/.test(g.scope)) for (const t of g.target_ids ?? []) ids.add(String(t));
       }
-      if (!ids.size) throw new Error("No recibí ninguna cuenta de Instagram. Vuelve a conectar y elige tu cuenta de Instagram.");
+      if (!ids.size) {
+        // also look in the business portfolios the user shared
+        try {
+          const biz = await jsonOrThrow(await fetch(
+            `${GRAPH}/me/businesses?fields=id,owned_instagram_accounts{id},instagram_accounts{id}&limit=50&access_token=${encodeURIComponent(long.access_token)}`,
+          ), "Meta businesses");
+          for (const b of biz.data ?? []) for (const k of ["owned_instagram_accounts", "instagram_accounts"])
+            for (const x of b[k]?.data ?? []) ids.add(String(x.id));
+        } catch (_) { /* optional */ }
+      }
+      if (!ids.size) {
+        try {
+          const me = await jsonOrThrow(await fetch(`${GRAPH}/me/instagram_accounts?fields=id&access_token=${encodeURIComponent(long.access_token)}`), "me/instagram_accounts");
+          for (const x of me.data ?? []) ids.add(String(x.id));
+        } catch (_) { /* optional */ }
+      }
+      if (!ids.size) {
+        const sc = (dbg.data?.granular_scopes ?? []).map((g: any) => `${g.scope}${g.target_ids ? "[" + g.target_ids.length + "]" : ""}`).join(", ");
+        throw new Error(`No recibí ninguna cuenta de Instagram (permisos: ${sc || (dbg.data?.scopes ?? []).join(", ")}).`);
+      }
       const exp = long.expires_in ? inSeconds(long.expires_in) : (dbg.data?.expires_at ? new Date(dbg.data.expires_at * 1000).toISOString() : null);
       for (const id of ids) {
         const ig = await jsonOrThrow(await fetch(
