@@ -82,3 +82,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-17-01: nassr, fayha, hilal
 2026-12-17-01: nassr, fayha, var, hilal
 2026-12-17-01: nassr, fayha, var, hilal
+2026-12-17-02: fabri, fagundez, rodallega, undecima, repetto
