@@ -7,7 +7,7 @@ const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const db = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
 
 const GRAPH = "https://graph.facebook.com/v25.0";
-const IG_GRAPH = "https://graph.instagram.com/v25.0";
+const IG_GRAPH_LEGACY = "https://graph.instagram.com/v25.0";
 
 class PubError extends Error {
   constructor(msg: string, public retryable = true, public authExpired = false) { super(msg); }
@@ -141,6 +141,8 @@ async function instagram(job: any, token: string): Promise<Result> {
   const { pub, post, media, account } = job;
   const st = pub.state ?? {};
   const ig = account.external_id;
+  const { data: tok } = await db.rpc("svc_get_token", { p_account: account.id });
+  const IG_GRAPH = tok?.extra?.api === "fb" ? GRAPH : IG_GRAPH_LEGACY;   // unified login uses graph.facebook.com
   if (!st.container_id) {
     const params = new URLSearchParams({
       media_type: "REELS", video_url: await signedUrl(media.storage_path),

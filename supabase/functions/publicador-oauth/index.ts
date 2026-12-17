@@ -10,7 +10,6 @@ const db = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: fal
 
 const FN_BASE = `${SUPABASE_URL}/functions/v1/oauth`;
 const GRAPH = "https://graph.facebook.com/v25.0";
-const IG_GRAPH = "https://graph.instagram.com/v25.0";
 
 type Platform = "youtube" | "instagram" | "facebook" | "tiktok";
 const PROVIDER: Record<Platform, string> = {
@@ -26,7 +25,7 @@ async function creds(p: Platform) {
   const { data, error } = await db.rpc("svc_get_provider_credentials", { p_provider: PROVIDER[p] });
   if (error) throw new Error(error.message);
   if (!data) throw new Error(`Faltan las credenciales de ${PROVIDER[p]}. Cárgalas en Ajustes del panel.`);
-  return data as { client_id: string; client_secret: string };
+  return data as { client_id: string; client_secret: string; config_id?: string };
 }
 
 function text(msg: string, status = 200) {
@@ -54,7 +53,7 @@ async function jsonOrThrow(res: Response, what: string) {
 }
 
 // ---------- authorize URLs ----------
-function authorizeUrl(p: Platform, clientId: string, state: string) {
+function authorizeUrl(p: Platform, clientId: string, state: string, configId?: string) {
   const r = redirectUri(p);
   switch (p) {
     case "youtube": {
@@ -71,11 +70,12 @@ function authorizeUrl(p: Platform, clientId: string, state: string) {
       return u.toString();
     }
     case "instagram": {
-      const u = new URL("https://www.instagram.com/oauth/authorize");
-      u.search = new URLSearchParams({
-        client_id: clientId, redirect_uri: r, response_type: "code", state,
-        scope: "instagram_business_basic,instagram_business_content_publish,instagram_business_manage_comments",
-      }).toString();
+      // Meta "inicio de sesion unificado": Facebook Login for Business con la configuracion de Instagram
+      const u = new URL("https://www.facebook.com/v25.0/dialog/oauth");
+      const q: Record<string, string> = { client_id: clientId, redirect_uri: r, response_type: "code", state };
+      if (configId) { q.config_id = configId; q.override_default_response_type = "true"; }
+      else q.scope = "instagram_basic,instagram_content_publish,instagram_manage_comments,pages_show_list,pages_read_engagement,business_management";
+      u.search = new URLSearchParams(q).toString();
       return u.toString();
     }
     case "facebook": {
@@ -141,24 +141,27 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
   }
 
   if (p === "instagram") {
-    const short = await jsonOrThrow(await fetch("https://api.instagram.com/oauth/access_token", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ client_id: c.client_id, client_secret: c.client_secret, grant_type: "authorization_code", redirect_uri: r, code }),
-    }), "Instagram token");
-    const s = short.data?.[0] ?? short;
+    // unified login: Facebook user token -> pages -> linked Instagram professional accounts
+    const short = await jsonOrThrow(await fetch(
+      `${GRAPH}/oauth/access_token?client_id=${c.client_id}&redirect_uri=${encodeURIComponent(r)}&client_secret=${encodeURIComponent(c.client_secret)}&code=${encodeURIComponent(code)}`,
+    ), "Meta token");
     const long = await jsonOrThrow(await fetch(
-      `https://graph.instagram.com/access_token?grant_type=ig_exchange_token&client_secret=${encodeURIComponent(c.client_secret)}&access_token=${encodeURIComponent(s.access_token)}`,
-    ), "Instagram long-lived token");
-    const me = await jsonOrThrow(await fetch(
-      `${IG_GRAPH}/me?fields=user_id,username,name,profile_picture_url&access_token=${encodeURIComponent(long.access_token)}`,
-    ), "Instagram profile");
-    await upsert(p, {
-      external_id: String(me.user_id ?? me.id), username: me.username, display_name: me.name ?? me.username,
-      avatar_url: me.profile_picture_url ?? null, access_token: long.access_token,
-      expires_at: inSeconds(long.expires_in), scopes: s.permissions ? String(s.permissions) : null,
-    });
-    return 1;
+      `${GRAPH}/oauth/access_token?grant_type=fb_exchange_token&client_id=${c.client_id}&client_secret=${encodeURIComponent(c.client_secret)}&fb_exchange_token=${encodeURIComponent(short.access_token)}`,
+    ), "Meta long-lived token");
+    const pages = await jsonOrThrow(await fetch(
+      `${GRAPH}/me/accounts?fields=id,name,access_token,instagram_business_account{id,username,name,profile_picture_url}&limit=100&access_token=${encodeURIComponent(long.access_token)}`,
+    ), "Meta pages");
+    const igs = (pages.data ?? []).filter((pg: any) => pg.instagram_business_account?.id);
+    if (!igs.length) throw new Error("No encontré ninguna cuenta de Instagram profesional vinculada a tus páginas de Facebook. Vincula tu Instagram a tu página y elige ambas al autorizar.");
+    for (const pg of igs) {
+      const ig = pg.instagram_business_account;
+      await upsert(p, {
+        external_id: String(ig.id), username: ig.username ?? null, display_name: ig.name ?? ig.username,
+        avatar_url: ig.profile_picture_url ?? null, access_token: pg.access_token, expires_at: null,
+        extra: { api: "fb", page_id: pg.id },
+      });
+    }
+    return igs.length;
   }
 
   if (p === "facebook") {
@@ -219,7 +222,7 @@ Deno.serve(async (req) => {
       const { data: st } = await db.rpc("svc_check_state", { p_state: state, p_consume: false });
       if (!st || st.platform !== p) return text("Enlace de conexión caducado. Vuelve a pulsar Conectar en el panel.", 400);
       const c = await creds(p);
-      return Response.redirect(authorizeUrl(p, c.client_id, state), 302);
+      return Response.redirect(authorizeUrl(p, c.client_id, state, c.config_id), 302);
     }
 
     if (route[0] === "callback" && route[1]) {

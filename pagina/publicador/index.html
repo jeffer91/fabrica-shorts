@@ -229,7 +229,7 @@ const HERE = location.origin + location.pathname;
 const PLAT = {youtube:"YouTube", instagram:"Instagram", facebook:"Facebook", tiktok:"TikTok"};
 const PROV = [
   {id:"google", name:"Google (YouTube)", plat:"youtube", idl:"Client ID", sl:"Client secret", where:"console.cloud.google.com → APIs y servicios → Credenciales → ID de cliente OAuth (aplicación web)"},
-  {id:"instagram", name:"Instagram", plat:"instagram", idl:"Instagram App ID", sl:"Instagram App Secret", where:"developers.facebook.com → tu app → Instagram → Configuración de la API con inicio de sesión de Instagram"},
+  {id:"instagram", name:"Instagram (app de Meta, inicio de sesión unificado)", plat:"instagram", idl:"Identificador de la app (Meta)", sl:"Clave secreta de la app (Meta)", where:"developers.facebook.com → 11 Records Studio → Configuración de la app → Básica. La URI va en Casos de uso → Instagram → API setup with Unified login → URL de redireccionamiento"},
   {id:"facebook", name:"Facebook (páginas)", plat:"facebook", idl:"App ID", sl:"App Secret", where:"developers.facebook.com → tu app → Configuración de la app → Básica (producto Inicio de sesión con Facebook para empresas)"},
   {id:"tiktok", name:"TikTok", plat:"tiktok", idl:"Client key", sl:"Client secret", where:"developers.tiktok.com → tu app → Login Kit + Content Posting API"}
 ];
