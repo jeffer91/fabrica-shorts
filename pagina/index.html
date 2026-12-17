@@ -188,7 +188,7 @@
 
   <!-- PASO: reglas de habla a camara -->
   <section class="card paso" id="p_hablaintro" hidden>
-    <h2><span class="num">3</span> Habla a cámara <span class="estado" id="eH">0 de 3</span></h2>
+    <h2><span class="num">3</span> Habla a cámara <span class="estado" id="eH">0 de 10</span></h2>
     <p class="tip">Aquí <b>sí hablas</b>: lees un texto mirando a la cámara, con video y sonido juntos. Con esto la fábrica empieza a juntar material para aprender <b>cómo se mueve tu boca y tu cara cuando hablas</b>, y tu voz con su ritmo natural.</p>
     <ul class="reglas tip">
       <li>Mismo lugar, misma luz y misma posición que en los gestos (ojos en la línea 👀).</li>
@@ -196,12 +196,12 @@
       <li>Lee <b>como si se lo contaras a un amigo</b>: con tus gestos, tus pausas y tu tono. No hace falta que salga perfecto.</li>
       <li>Si te trabas, sigue: es natural. Si te equivocas mucho, vuelve a grabar.</li>
     </ul>
-    <p class="tip">Son 3 textos de casi un minuto. Es opcional, pero es lo que más ayuda para la fase de aprendizaje.</p>
+    <p class="tip">Son 3 textos de casi un minuto y 7 tomas de <b>pronunciación</b> (vocales, sílabas, números, palabras del fútbol, nombres de jugadores, frases y emociones). Lee cada línea despacio, con una pequeña pausa entre una y otra: así la fábrica aprende cómo se mueve tu boca con cada sonido. Es opcional, pero es lo que más ayuda para crear videos con tu cara hablando.</p>
   </section>
 
   <section class="card paso" id="p_habla" hidden>
     <h2><span class="num" id="numH">1</span> <span id="tituloH">Habla a cámara</span> <span class="estado" id="estH">Pendiente</span></h2>
-    <div class="prompter" id="textoH"></div>
+    <div class="prompter" id="textoH" style="white-space:pre-line"></div>
     <div class="cam" id="camH" style="margin-top:10px">
       <video id="vistaH" class="espejo" playsinline muted autoplay></video>
       <div class="guia">
@@ -385,6 +385,13 @@ const HABLA = [
   { id: "habla1", n: "Noticia", t: "Hola, ¿cómo están? Bienvenidos a once récords. Hoy les cuento algo que pasó este fin de semana y que nadie esperaba. El equipo que iba último en la tabla le ganó al líder, de visitante, con un gol en el último minuto. El estadio se quedó en silencio. El entrenador dijo después que sus jugadores nunca dejaron de creer, y que este triunfo es para la gente que los acompaña siempre. Ojo, porque con este resultado la pelea por el título se pone mucho más interesante. Faltan cinco fechas, y ahora hay tres equipos separados por apenas dos puntos." },
   { id: "habla2", n: "Historia con emoción", t: "Les quiero contar una historia que me encanta. Un chico que jugaba en la calle, con una pelota hecha de medias, terminó jugando un Mundial. ¿Se imaginan? Sus papás vendían comida en la esquina del barrio, y él ayudaba antes de ir a entrenar. Muchos le dijeron que era muy bajito, que no iba a llegar. Y miren dónde está ahora. ¡Es una locura! Cada vez que hace un gol, se toca el pecho y mira al cielo, por su abuela, que fue la primera en llevarlo a una cancha. Por eso el fútbol es tan grande: porque detrás de cada camiseta hay una vida." },
   { id: "habla3", n: "Opinión y preguntas", t: "Bueno, ahora quiero saber qué piensan ustedes. ¿Quién es el mejor delantero del mundo en este momento? Para mí la respuesta no es tan fácil. Uno hace muchos goles, pero casi siempre de penal. Otro juega para el equipo, asiste, presiona, pero no aparece tanto en las estadísticas. Y hay un tercero que es joven, rapidísimo, y que todavía puede mejorar muchísimo. Yo tengo mi favorito, pero no se los voy a decir todavía. Déjenme en los comentarios su respuesta, con argumentos, y en el próximo video les digo quién ganó. ¡Nos vemos!" },
+  { id: "pron1", n: "Pronunciación · Vocales y sílabas", t: "A… E… I… O… U.\nPa, pe, pi, po, pu.\nMa, me, mi, mo, mu.\nBa, be, bi, bo, bu.\nFa, fe, fi, fo, fu.\nTa, te, ti, to, tu.\nLa, le, li, lo, lu.\nSa, se, si, so, su." },
+  { id: "pron2", n: "Pronunciación · Sílabas difíciles", t: "Ra, re, ri, ro, ru.\nRra, rre, rri, rro, rru.\nCha, che, chi, cho, chu.\nYa, ye, yi, yo, yu.\nJa, je, ji, jo, ju.\nGa, gue, gui, go, gu.\nBla, ble, bli, blo, blu.\nTra, tre, tri, tro, tru.\nPla, pre, cri, dro, flu." },
+  { id: "pron3", n: "Pronunciación · Números y marcadores", t: "Uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez.\nOnce, doce, quince, veinte, treinta, cuarenta, cincuenta, cien, mil.\nDos a cero. Tres a uno. Cuatro a dos. Uno a uno.\nMinuto noventa. Tiempo añadido.\nDos mil veintiséis. Dos mil veintisiete." },
+  { id: "pron4", n: "Pronunciación · Palabras del fútbol", t: "Gol. Golazo. Penal. Tiro libre. Córner.\nFuera de juego. Tarjeta roja. Árbitro. VAR.\nPortero, delantero, defensa, mediocampista.\nChampions League. Copa del Rey. Liga MX. Premier League. Libertadores.\nCampeón. Bicampeón. Remontada. Eliminado. Clasificado." },
+  { id: "pron5", n: "Pronunciación · Nombres de jugadores", t: "Mbappé. Haaland. Vinícius. Bellingham.\nLamine Yamal. Raphinha. Lewandowski.\nKvaratskhelia. Gyökeres. Wirtz. Musiala.\nGuardiola. Ancelotti. Mourinho.\nLuis Enrique. Xabi Alonso. Flick. Simeone.\nMessi. Cristiano. Neymar. Modric." },
+  { id: "pron6", n: "Pronunciación · Frases del canal", t: "¡Ojo con esto!\nMira lo que pasó.\n¿Y sabes qué?\nImagínate.\n¡No lo vas a creer!\nTe leo en los comentarios.\nComenta y sigue a once récords.\n¿Quién crees que gana?" },
+  { id: "pron7", n: "Pronunciación · Emociones", t: "¡Golazo!\n¡Increíble!\nNo puede ser…\nQué triste.\n¡Vamos!\nEsto es histórico.\nTranquilos, todavía falta.\n¿En serio?\nJajaja, qué partido." },
 ];
 
 // Páginas del estudio, en orden
@@ -394,7 +401,7 @@ const PASOS = [
   { tipo: "vozintro", e: "🎙️", n: "Reglas de la voz" },
   ...TOMAS.map((t, i) => ({ tipo: "voz", id: t.id, e: t.e, n: "Voz " + (i + 1) + " de 4 · " + t.n })),
   { tipo: "hablaintro", e: "🗣️", n: "Reglas de habla a cámara" },
-  ...HABLA.map((h, i) => ({ tipo: "habla", id: h.id, e: "🎬", n: "Habla " + (i + 1) + " de 3 · " + h.n })),
+  ...HABLA.map((h, i) => ({ tipo: "habla", id: h.id, e: "🎬", n: "Habla " + (i + 1) + " de " + HABLA.length + " · " + h.n })),
   { tipo: "canal", e: "🏷️", n: "Tu canal" },
   { tipo: "listo", e: "🏁", n: "¡Listo!" },
   { tipo: "calificar", e: "⭐", n: "Califica tus videos" },
@@ -500,9 +507,9 @@ function pintarAvance() {
   $("e4").textContent = tot + " de 12"; $("e4").classList.toggle("ok", tot === 12);
   $("barTotal").style.width = (tot / 12 * 100) + "%";
   const hh = hechos.habla.size;
-  $("eH").textContent = hh + " de 3"; $("eH").classList.toggle("ok", hh === 3);
+  $("eH").textContent = hh + " de " + HABLA.length; $("eH").classList.toggle("ok", hh === HABLA.length);
   $("txtTotal").innerHTML = (tot === 12 ? "<b>Gestos y voz completos ✓</b>"
-    : "Faltan " + (8 - g) + " gestos y " + (4 - v) + " tomas de voz.") + " Habla a cámara: <b>" + hh + " de 3</b>. Toca un cuadrito para ir directo.";
+    : "Faltan " + (8 - g) + " gestos y " + (4 - v) + " tomas de voz.") + " Habla a cámara: <b>" + hh + " de " + HABLA.length + "</b>. Toca un cuadrito para ir directo.";
   $("txtListo").innerHTML = tot === 12 ? "<b>¡Todo listo! ✓</b> Avísale a Claude para generar el video de prueba con tus gestos y tu voz nueva."
     : "Te faltan " + (8 - g) + " gestos y " + (4 - v) + " tomas de voz. Los cuadritos verdes de arriba ya están guardados.";
   if (gestoSel) { const ok = hechos.gesto.has(gestoSel.id); $("eG").textContent = ok ? "Guardado ✓" : "Pendiente"; $("eG").classList.toggle("ok", ok); }

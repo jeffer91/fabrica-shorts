@@ -5,12 +5,13 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 // Protegido por un enlace secreto (parametro k).
 // v2: gestos/ (8 clips sin hablar) y voz/ con 4 tomas; subida directa a Storage con URL firmada.
 // v3: varias tomas por gesto (gestos/<gesto>__<n>.<ext>, hasta 5), borrar una toma, y habla/ (video + audio hablando).
+// v5: tomas de pronunciacion (habla/pron1..pron7: vocales, silabas, numeros, futbol, nombres, frases, emociones).
 // v4: calificaciones de tus videos (calificaciones/<video>.json) para que la fabrica aprenda.
 const SECRETO = "0YtogzqxG1IbA8KKuOsmMh1f";
 const BUCKET = "estudio";
 const GESTOS = ["neutral", "asentir", "sorpresa", "sonrisa", "serio", "senalar", "pregunta", "emocion"];
 const VOCES = ["narracion", "emocion", "pregunta", "cierre"];
-const HABLA = ["habla1", "habla2", "habla3"];
+const HABLA = ["habla1", "habla2", "habla3", "pron1", "pron2", "pron3", "pron4", "pron5", "pron6", "pron7"];
 const MAX_TOMAS = 5;
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const CORS = {
