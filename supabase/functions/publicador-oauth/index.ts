@@ -150,6 +150,18 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
     const pages = await jsonOrThrow(await fetch(
       `${GRAPH}/me/accounts?fields=id,name,access_token,instagram_business_account{id,username,name,profile_picture_url}&limit=100&access_token=${encodeURIComponent(long.access_token)}`,
     ), "Meta pages");
+    // the same Meta connection also brings the Facebook pages (if the page permissions were granted)
+    let fbPages = 0;
+    for (const pg of pages.data ?? []) {
+      if (!pg.access_token) continue;
+      try {
+        await upsert("facebook", {
+          external_id: String(pg.id), username: null, display_name: pg.name,
+          avatar_url: null, access_token: pg.access_token, expires_at: null,
+        });
+        fbPages++;
+      } catch (_) { /* optional */ }
+    }
     const igs = (pages.data ?? []).filter((pg: any) => pg.instagram_business_account?.id);
     if (!igs.length) {
       // business login without a page: the Instagram accounts granted to the app are in the token's granular scopes
@@ -176,6 +188,7 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
           for (const x of me.data ?? []) ids.add(String(x.id));
         } catch (_) { /* optional */ }
       }
+      if (!ids.size && fbPages) return fbPages;
       if (!ids.size) {
         const sc = (dbg.data?.granular_scopes ?? []).map((g: any) => `${g.scope}${g.target_ids ? "[" + g.target_ids.length + "]" : ""}`).join(", ");
         throw new Error(`No recibí ninguna cuenta de Instagram (permisos: ${sc || (dbg.data?.scopes ?? []).join(", ")}).`);
@@ -191,7 +204,7 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
           expires_at: exp && !exp.startsWith("1970") ? exp : null, extra: { api: "fb", token: "user" },
         });
       }
-      return ids.size;
+      return ids.size + fbPages;
     }
     for (const pg of igs) {
       const ig = pg.instagram_business_account;
@@ -201,7 +214,7 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
         extra: { api: "fb", page_id: pg.id },
       });
     }
-    return igs.length;
+    return igs.length + fbPages;
   }
 
   if (p === "facebook") {
