@@ -304,7 +304,7 @@ function renderAccounts() {
     const hasCred = S.credentials.some(c => c.provider === prov.id);
     return `<div class="plat"><h3>${name}</h3><div>
       ${list.length ? list.map(a => `<div class="acc"><span class="dot ${a.status === "active" ? "on" : "bad"}"></span>
-        <b>${esc(a.display_name || a.username)}</b>${a.username ? `<span class="muted">@${esc(a.username)}</span>` : ""}
+        <b>${esc(a.display_name || a.username)}</b>${a.username ? `<span class="muted">@${esc(String(a.username).replace(/^@/, ""))}</span>` : ""}
         <span class="small ${a.status === "active" ? "muted" : "err"}">${a.status === "active" ? "activa" : "reconecta esta cuenta"}</span>
         <button data-dis="${esc(a.id)}" style="min-height:36px;border-width:1px;font-size:14px">Desconectar</button>
         ${a.last_error && a.status !== "active" ? `<div class="err">${esc(a.last_error)}</div>` : ""}</div>`).join("") : `<span class="muted">Sin cuentas conectadas.</span>`}
