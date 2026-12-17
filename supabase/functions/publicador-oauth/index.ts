@@ -152,7 +152,29 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
       `${GRAPH}/me/accounts?fields=id,name,access_token,instagram_business_account{id,username,name,profile_picture_url}&limit=100&access_token=${encodeURIComponent(long.access_token)}`,
     ), "Meta pages");
     const igs = (pages.data ?? []).filter((pg: any) => pg.instagram_business_account?.id);
-    if (!igs.length) throw new Error("No encontré ninguna cuenta de Instagram profesional vinculada a tus páginas de Facebook. Vincula tu Instagram a tu página y elige ambas al autorizar.");
+    if (!igs.length) {
+      // business login without a page: the Instagram accounts granted to the app are in the token's granular scopes
+      const dbg = await jsonOrThrow(await fetch(
+        `${GRAPH}/debug_token?input_token=${encodeURIComponent(long.access_token)}&access_token=${encodeURIComponent(c.client_id + "|" + c.client_secret)}`,
+      ), "Meta debug_token");
+      const ids = new Set<string>();
+      for (const g of dbg.data?.granular_scopes ?? []) {
+        if (/^instagram_/.test(g.scope)) for (const t of g.target_ids ?? []) ids.add(String(t));
+      }
+      if (!ids.size) throw new Error("No recibí ninguna cuenta de Instagram. Vuelve a conectar y elige tu cuenta de Instagram.");
+      const exp = long.expires_in ? inSeconds(long.expires_in) : (dbg.data?.expires_at ? new Date(dbg.data.expires_at * 1000).toISOString() : null);
+      for (const id of ids) {
+        const ig = await jsonOrThrow(await fetch(
+          `${GRAPH}/${id}?fields=id,username,name,profile_picture_url&access_token=${encodeURIComponent(long.access_token)}`,
+        ), "Instagram profile");
+        await upsert(p, {
+          external_id: String(ig.id), username: ig.username ?? null, display_name: ig.name ?? ig.username,
+          avatar_url: ig.profile_picture_url ?? null, access_token: long.access_token,
+          expires_at: exp && !exp.startsWith("1970") ? exp : null, extra: { api: "fb", token: "user" },
+        });
+      }
+      return ids.size;
+    }
     for (const pg of igs) {
       const ig = pg.instagram_business_account;
       await upsert(p, {
