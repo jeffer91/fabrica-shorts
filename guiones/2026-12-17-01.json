@@ -7,49 +7,70 @@
   "comentario": "¿En qué partido llega Cristiano a los mil goles?",
   "imagenes": [
     {
-      "buscar": "Cristiano Ronaldo Al Nassr 2025",
-      "debe": ["Cristiano", "Ronaldo"],
+      "buscar": "Cristiano Ronaldo Al Nassr",
+      "debe": [
+        "Cristiano",
+        "Ronaldo"
+      ],
       "wiki": "Cristiano Ronaldo",
       "momento": "Nueve"
     },
     {
-      "buscar": "Al-Awwal Park stadium Riyadh Al Nassr",
-      "debe": ["Awwal"],
-      "wiki": "Al-Awwal Park",
+      "buscar": "Al-Awwal Park stadium Riyadh",
+      "debe": [
+        "Awwal"
+      ],
       "momento": "Nassr"
     },
     {
-      "buscar": "Al-Fayha FC Al Majmaah",
-      "debe": ["Fayha"],
+      "buscar": "Al-Fayha",
+      "debe": [
+        "Fayha"
+      ],
+      "wiki": "Al-Fayha FC",
       "momento": "Fayha"
     },
     {
-      "buscar": "Cristiano Ronaldo Al Nassr header",
-      "debe": ["Cristiano", "Ronaldo"],
-      "wiki": "Cristiano Ronaldo",
+      "buscar": "Cristiano Ronaldo with Al Nassr",
+      "debe": [
+        "Cristiano",
+        "Ronaldo",
+        "Nassr"
+      ],
       "momento": "cabezazo"
     },
     {
-      "buscar": "Cristiano Ronaldo Al Nassr celebration",
-      "debe": ["Cristiano", "Ronaldo"],
-      "wiki": "Cristiano Ronaldo",
+      "buscar": "Cristiano Ronaldo Al-Nassr 2024",
+      "debe": [
+        "Cristiano",
+        "Ronaldo",
+        "Nassr"
+      ],
       "momento": "suma"
     },
     {
-      "buscar": "Al Nassr FC Saudi Pro League",
-      "debe": ["Nassr"],
-      "wiki": "Al Nassr FC",
+      "buscar": "Cristiano Ronaldo Al Nassr 2023",
+      "debe": [
+        "Cristiano",
+        "Ronaldo",
+        "Nassr"
+      ],
       "momento": "líder"
     },
     {
-      "buscar": "Al Hilal SFC Kingdom Arena",
-      "debe": ["Hilal"],
+      "buscar": "Al Hilal",
+      "debe": [
+        "Hilal"
+      ],
       "wiki": "Al Hilal SFC",
       "momento": "Hilal"
     },
     {
-      "buscar": "Cristiano Ronaldo Portugal 2025",
-      "debe": ["Cristiano", "Ronaldo"],
+      "buscar": "Cristiano Ronaldo Portugal",
+      "debe": [
+        "Cristiano",
+        "Ronaldo"
+      ],
       "wiki": "Cristiano Ronaldo",
       "momento": "Comenta"
     }
@@ -57,7 +78,15 @@
   "publicacion": {
     "texto": "¡Cristiano ya huele los mil goles! 🔥\nDoblete ante el Al Fayha, triunfo 4-2 y el Al Nassr sigue líder. Ya suma 991 goles oficiales.\n¿En qué partido llega a los mil? Te leo 👇\n\nFuente: ESPN\n#futbol #11records #CristianoRonaldo #AlNassr #SaudiProLeague",
     "titulo_youtube": "¡Cristiano Ronaldo a solo 9 goles de los 1000! Doblete con el Al Nassr",
-    "etiquetas": ["Cristiano Ronaldo", "Al Nassr", "Saudi Pro League", "Liga Saudí", "1000 goles", "fútbol", "Al Fayha"]
+    "etiquetas": [
+      "Cristiano Ronaldo",
+      "Al Nassr",
+      "Saudi Pro League",
+      "Liga Saudí",
+      "1000 goles",
+      "fútbol",
+      "Al Fayha"
+    ]
   },
   "fuente": "https://www.espn.com.mx/futbol/nota/_/id/17647325/cristiano-ronaldo-marco-un-doblete-con-al-nassr-y-esta-muy-de-cerca-1000-goles"
 }
