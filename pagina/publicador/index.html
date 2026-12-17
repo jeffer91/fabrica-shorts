@@ -30,7 +30,9 @@ header{border-top:10px solid var(--ink)}
 .top h1{font-size:clamp(30px,5vw,48px)}
 .conn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none;display:inline-block}
-.dot.on{background:var(--ok)}.dot.bad{background:var(--red)}
+.dot.on{background:var(--ok)}.dot.bad{background:var(--red)}.dot.wait{background:#d98a00}
+.pend{flex-basis:100%;background:#fff1dc;border-left:3px solid #d98a00;padding:8px 10px;margin-top:6px;font-size:14px}
+.pend button{min-height:34px;font-size:14px;margin:6px 6px 0 0}.net .who{display:block;font-size:12px;color:var(--mute);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 nav{display:flex;border-bottom:2px solid var(--ink);overflow-x:auto}
 nav a{flex:none;padding:12px 16px;font-weight:700;text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-2px}
 nav a[aria-current=page]{border-color:var(--red)}
@@ -330,6 +332,8 @@ const fmtDay = d => d.toLocaleDateString([], {weekday:"long", day:"numeric", mon
 const fmtTime = d => d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
 const pad = n => String(n).padStart(2, "0");
 const localInput = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+function handle(a) { return a.username ? "@" + String(a.username).replace(/^@/, "") : (a.display_name || PLAT[a.platform]); }
+function whoOn(k) { return S.accounts.filter(a => a.platform === k && a.status === "active").map(handle).join(", "); }
 function accName(id) { const a = S.accounts.find(x => x.id === id); return a ? (a.display_name || a.username || PLAT[a.platform]) : "Cuenta"; }
 function render() { renderStats(); renderQueue(); renderAccounts(); renderForm(); renderSettings(); }
 
@@ -393,7 +397,7 @@ function card(p) {
     if (link) return `<a class="net published" href="${link}" target="_blank" rel="noopener"><b>${name}</b><small>Publicado ↗</small></a>`;
     if (st === "published") return `<span class="net published"><b>${name}</b><small>${k === "tiktok" ? "En tu bandeja de TikTok: termina de publicarlo en la app" : "Publicado"}</small></span>`;
     if (st === "scheduled" || st === "processing") return `<span class="net ${st}"><b>${name}</b><small>${st === "scheduled" && u.publish_at ? "Programado " + esc(hhmm(new Date(u.publish_at))) : NST[st]}</small></span>`;
-    return `<button class="net ${st === "failed" ? "failed" : "draft"}" data-pubnet="${k}" data-id="${id}"><b>${name}</b><small>${st === "failed" ? "Reintentar" : "Publicar"}</small>${err}</button>`;
+    return `<button class="net ${st === "failed" ? "failed" : "draft"}" data-pubnet="${k}" data-id="${id}"><b>${name}</b><span class="who">${esc(whoOn(k))}</span><small>${st === "failed" ? "Reintentar" : "Publicar"}</small>${err}</button>`;
   }).join("");
   const canAll = p.status !== "published";
   return `<article class="card">
@@ -423,10 +427,12 @@ function renderAccounts() {
     const prov = PROV.find(p => p.plat === k);
     const hasCred = S.credentials.some(c => c.provider === prov.id);
     return `<div class="plat"><h3>${name}</h3><div>
-      ${list.length ? list.map(a => `<div class="acc"><span class="dot ${a.status === "active" ? "on" : "bad"}"></span>
+      ${list.length ? list.map(a => `<div class="acc"><span class="dot ${a.status === "active" ? "on" : a.status === "pending" ? "wait" : "bad"}"></span>
         <b>${esc(a.display_name || a.username)}</b>${a.username ? `<span class="muted">@${esc(String(a.username).replace(/^@/, ""))}</span>` : ""}
-        <span class="small ${a.status === "active" ? "muted" : "err"}">${a.status === "active" ? "activa" : "reconecta esta cuenta"}</span>
-        <button data-dis="${esc(a.id)}" style="min-height:36px;border-width:1px;font-size:14px">Desconectar</button>
+        <span class="small ${a.status === "active" ? "muted" : "err"}">${a.status === "active" ? "activa" : a.status === "pending" ? "sin confirmar" : "reconecta esta cuenta"}</span>
+        ${a.status === "pending" ? `<div class="pend">Nueva cuenta. No se publicará nada en ella hasta que confirmes que es de 11 Records.<br>
+          <button class="main" data-ok="${esc(a.id)}">Sí, es de 11 Records</button><button data-dis="${esc(a.id)}">No, quitarla</button></div>`
+        : `<button data-dis="${esc(a.id)}" style="min-height:36px;border-width:1px;font-size:14px">Desconectar</button>`}
         ${a.last_error && a.status !== "active" ? `<div class="err">${esc(a.last_error)}</div>` : ""}</div>`).join("") : `<span class="muted">Sin cuentas conectadas.</span>`}
       ${hasCred ? "" : `<div class="small err">Primero carga las credenciales de ${esc(prov.name)} en <a href="#ajustes">Ajustes</a>.</div>`}
       </div><button data-con="${k}" ${hasCred ? "" : "disabled"}>Conectar</button></div>`;
@@ -533,7 +539,11 @@ document.addEventListener("click", async ev => {
     const net = b.dataset.pubnet || null, name = net ? NETS.find(n => n[0] === net)[1] : "todas las redes";
     if (b.dataset.sure !== "1") {
       document.querySelectorAll("[data-sure='1']").forEach(x => { x.dataset.sure = ""; });
-      b.dataset.sure = "1"; const sm = b.querySelector("small"); if (sm) sm.textContent = "¿Seguro? Toca otra vez"; else b.textContent = "¿Publicar ya en todas? Toca otra vez";
+      const targets = (net ? [net] : NETS.map(n => n[0])).map(k => whoOn(k) && `${NETS.find(n => n[0] === k)[1]} ${whoOn(k)}`).filter(Boolean);
+      if (!targets.length) return flash("No hay ninguna cuenta confirmada para publicar. Revisa Cuentas.");
+      b.dataset.sure = "1"; const sm = b.querySelector("small");
+      if (sm) sm.textContent = `¿Publicar en ${whoOn(net)}? Toca otra vez`; else b.textContent = "¿Publicar ya? Toca otra vez";
+      flash(`Se publicará ya en: ${targets.join(" · ")}. Si alguna cuenta no es de 11 Records, no toques otra vez.`);
       return;
     }
     b.disabled = true;
@@ -592,6 +602,7 @@ document.addEventListener("click", async ev => {
     catch (e) { flash(e.message); b.disabled = false; }
     return;
   }
+  if (b.dataset.ok) return act("web_confirm_account", {p_account: b.dataset.ok}, "Cuenta confirmada. Ya se puede publicar en ella.");
   if (b.dataset.dis) {
     if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "¿Seguro?"; return; }
     return act("web_disconnect", {p_account: b.dataset.dis}, "Cuenta desconectada.");

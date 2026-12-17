@@ -1,0 +1,3 @@
+-- New or previously removed social accounts arrive as 'pending' and are never used
+-- for publishing until the user confirms them in the panel (web_confirm_account).
+-- See the deployed definitions of svc_upsert_account and web_confirm_account.
