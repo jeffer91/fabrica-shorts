@@ -391,6 +391,7 @@ function card(p) {
     const err = u && u.status === "failed" && u.last_error ? `<span class="net-err">${esc(u.last_error)}</span>` : "";
     if (!active.has(k) && !u) return `<span class="net off" title="Conecta ${name} en Cuentas"><b>${name}</b><small>No conectada</small></span>`;
     if (link) return `<a class="net published" href="${link}" target="_blank" rel="noopener"><b>${name}</b><small>Publicado ↗</small></a>`;
+    if (st === "published") return `<span class="net published"><b>${name}</b><small>${k === "tiktok" ? "En tu bandeja de TikTok: termina de publicarlo en la app" : "Publicado"}</small></span>`;
     if (st === "scheduled" || st === "processing") return `<span class="net ${st}"><b>${name}</b><small>${st === "scheduled" && u.publish_at ? "Programado " + esc(hhmm(new Date(u.publish_at))) : NST[st]}</small></span>`;
     return `<button class="net ${st === "failed" ? "failed" : "draft"}" data-pubnet="${k}" data-id="${id}"><b>${name}</b><small>${st === "failed" ? "Reintentar" : "Publicar"}</small>${err}</button>`;
   }).join("");

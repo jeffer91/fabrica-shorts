@@ -29,7 +29,7 @@ async function call(res: Response, what: string) {
     const auth = res.status === 401 || code === 190 || code === "access_token_invalid" || code === "access_token_expired";
     const retryable = !auth && (res.status >= 500 || res.status === 429 || code === "rate_limit_exceeded" ||
       code === 4 || code === 17 || code === 32 || code === 613 || e?.is_transient === true);
-    throw new PubError(`${what}: ${msg}`, retryable, auth);
+    throw new PubError(`${what}: ${msg}${code && code !== msg ? ` [${code}]` : ""}`, retryable, auth);
   }
   return j;
 }
@@ -221,7 +221,15 @@ async function tiktok(job: any, token: string): Promise<Result> {
   if (!st.publish_id) {
     const bytes = await downloadMedia(media.storage_path);
     if (bytes.length > 64 * 1024 * 1024) throw new PubError("Vídeo mayor de 64 MB: TikTok necesita subida por partes", false);
-    const init = await call(await fetch("https://open.tiktokapis.com/v2/post/publish/video/init/", {
+    const source_info = { source: "FILE_UPLOAD", video_size: bytes.length, chunk_size: bytes.length, total_chunk_count: 1 };
+    // Until TikTok audits the app, direct posting is refused for public accounts:
+    // fall back to sending the video to the creator's TikTok inbox (they finish the post in the app).
+    const inbox = () => fetch("https://open.tiktokapis.com/v2/post/publish/inbox/video/init/", {
+      method: "POST", headers: H, body: JSON.stringify({ source_info }),
+    }).then((r) => call(r, "TikTok bandeja"));
+    let init: any; let mode = "direct";
+    if (s.mode === "inbox") { init = await inbox(); mode = "inbox"; }
+    else try { init = await call(await fetch("https://open.tiktokapis.com/v2/post/publish/video/init/", {
       method: "POST", headers: H,
       body: JSON.stringify({
         post_info: {
@@ -230,9 +238,13 @@ async function tiktok(job: any, token: string): Promise<Result> {
           disable_comment: !!s.disable_comment, disable_duet: false, disable_stitch: false,
           is_aigc: !!s.is_ai, brand_content_toggle: false, brand_organic_toggle: false,
         },
-        source_info: { source: "FILE_UPLOAD", video_size: bytes.length, chunk_size: bytes.length, total_chunk_count: 1 },
+        source_info,
       }),
-    }), "TikTok init");
+    }), "TikTok init"); } catch (e) {
+      const m = String((e as Error).message);
+      if (!/unaudited|integration guidelines|private_account/i.test(m)) throw e;
+      init = await inbox(); mode = "inbox";
+    }
     const d = init.data;
     await call(await fetch(d.upload_url, {
       method: "PUT",
@@ -240,7 +252,7 @@ async function tiktok(job: any, token: string): Promise<Result> {
         "Content-Range": `bytes 0-${bytes.length - 1}/${bytes.length}` },
       body: bytes,
     }), "TikTok upload");
-    return { kind: "pending", state: { publish_id: d.publish_id, created: Date.now() }, waitSec: 40 };
+    return { kind: "pending", state: { publish_id: d.publish_id, created: Date.now(), mode }, waitSec: 40 };
   }
   const r = await call(await fetch("https://open.tiktokapis.com/v2/post/publish/status/fetch/", {
     method: "POST", headers: H, body: JSON.stringify({ publish_id: st.publish_id }),
@@ -251,7 +263,7 @@ async function tiktok(job: any, token: string): Promise<Result> {
     const vid = d.publicaly_available_post_id?.[0];
     return { kind: "done", external_id: String(vid ?? st.publish_id), url: vid ? `https://www.tiktok.com/video/${vid}` : undefined };
   }
-  if (d.status === "SEND_TO_USER_INBOX") return { kind: "done", external_id: st.publish_id, url: undefined };
+  if (d.status === "SEND_TO_USER_INBOX") return { kind: "done", external_id: `inbox:${st.publish_id}`, url: undefined };
   if (Date.now() - (st.created ?? 0) > 60 * 60 * 1000) throw new PubError("TikTok tardó más de 1 hora en procesar", false);
   return { kind: "pending", state: st, waitSec: 40 };
 }
