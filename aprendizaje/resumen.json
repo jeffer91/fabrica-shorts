@@ -1,11 +1,12 @@
 {
- "fecha": "2026-12-17 11:59",
+ "fecha": "2026-12-17 12:14",
  "lineas": [
   "Calificaste 0 videos. Califica tus videos para que la fábrica aprenda.",
   "Tu voz: Hablas a 3.4 palabras por segundo (ritmo medio).",
   "Tu voz: Tus pausas duran unos 0.31 s y haces 20 por minuto.",
   "Tu voz: Tu tono varía 2.9 semitonos (expresivo).",
   "Tu voz: Tu tono medio es de 180 Hz.",
-  "Último video: la voz generada iba a 3.85 palabras/s y tú hablas a 3.395; se ajustó la velocidad x0.92."
+  "Comparando la voz generada con tu voz real, la fábrica ajustó sola la expresión: -0.03.",
+  "Último video: la voz generada iba a 3.71 palabras/s y tú hablas a 3.395; se ajustó la velocidad x0.92."
  ]
 }
