@@ -10,7 +10,7 @@
     {"buscar": "Murallas de Avila", "debe": ["Murallas", "Avila"], "momento": "Ávila"},
     {"buscar": "Estadio Santiago Bernabeu interior 2024", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "Espí"},
     {"buscar": "Jose Mourinho 2025", "debe": ["Mourinho"], "wiki": "José Mourinho", "momento": "Mourinho"},
-    {"buscar": "", "debe": ["Endrick"], "wiki": "Endrick", "momento": "quiero"},
+    {"buscar": "", "debe": ["Endrick"], "wiki": "Endrick (footballer)", "momento": "quiero"},
     {"buscar": "Jose Mourinho Fenerbahce", "debe": ["Mourinho"], "wiki": "José Mourinho", "momento": "apuntado"},
     {"buscar": "San Siro stadium Milan", "debe": ["San", "Siro"], "wiki": "San Siro", "momento": "Milan"},
     {"buscar": "Santiago Bernabeu stadium", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "soltarlo"}
