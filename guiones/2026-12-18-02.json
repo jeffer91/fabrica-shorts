@@ -6,12 +6,11 @@
   "cierre": "¿Se queda o se va? Comenta y sigue a 11 Records, porque Endrick lo dijo sin filtro...",
   "comentario": "¿Endrick debe irse al Milan o pelear su puesto en el Madrid?",
   "imagenes": [
-    {"buscar": "Endrick Palmeiras 2024", "debe": ["Endrick"], "wiki": "Endrick", "momento": "Endrick"},
+    {"buscar": "Endrick seleção vs inglaterra", "debe": ["Endrick", "inglaterra"], "wiki": "Endrick", "momento": "Endrick"},
     {"buscar": "Murallas de Avila", "debe": ["Murallas", "Avila"], "momento": "Ávila"},
-    {"buscar": "Endrick Felipe Palmeiras 2023", "debe": ["Endrick"], "wiki": "Endrick", "momento": "brasileño"},
     {"buscar": "Estadio Santiago Bernabeu interior 2024", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "Espí"},
     {"buscar": "Jose Mourinho 2025", "debe": ["Mourinho"], "wiki": "José Mourinho", "momento": "Mourinho"},
-    {"buscar": "Endrick Brazil national team", "debe": ["Endrick"], "wiki": "Endrick", "momento": "quiero"},
+    {"buscar": "", "debe": ["Endrick"], "wiki": "Endrick", "momento": "quiero"},
     {"buscar": "Jose Mourinho Fenerbahce", "debe": ["Mourinho"], "wiki": "José Mourinho", "momento": "apuntado"},
     {"buscar": "San Siro stadium Milan", "debe": ["San", "Siro"], "wiki": "San Siro", "momento": "Milan"},
     {"buscar": "Santiago Bernabeu stadium", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "soltarlo"}
