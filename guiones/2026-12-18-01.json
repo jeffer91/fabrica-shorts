@@ -1,0 +1,89 @@
+{
+  "id": "2026-12-18-01",
+  "titular": "¡El gol más loco al Real Madrid!",
+  "gancho": "¡Travesaño, espalda del arquero y gol! Así un equipo de cuarta división le marcó al Real Madrid.",
+  "desarrollo": "Mira, el Real Ávila, que ya había eliminado al Getafe, recibió al Madrid de Mourinho por la Copa del Rey. Denzel Dumfries abrió el marcador, su primer gol de blanco. Endrick armó la jugada y Carlos Espí hizo el segundo. Vinícius puso el tercero. Pero en el descuento, ¡penal para el Ávila! Darius remató, rebotó en Lunin y entró. ¡Tres a uno, Madrid a octavos!",
+  "cierre": "¿Ganará el Madrid esta Copa? Comenta y sigue a 11 Records, porque así fue...",
+  "comentario": "¿Para ti fue gol de Darius o autogol de Lunin?",
+  "imagenes": [
+    {
+      "buscar": "Santiago Bernabeu stadium",
+      "debe": [
+        "Bernabeu"
+      ],
+      "wiki": "Santiago Bernabéu Stadium",
+      "momento": "Travesaño"
+    },
+    {
+      "buscar": "Murallas de Avila",
+      "debe": [
+        "Murallas",
+        "Avila"
+      ],
+      "momento": "Ávila"
+    },
+    {
+      "buscar": "Jose Mourinho 2025",
+      "debe": [
+        "Mourinho"
+      ],
+      "wiki": "José Mourinho",
+      "momento": "Mourinho"
+    },
+    {
+      "buscar": "Denzel Dumfries",
+      "debe": [
+        "Dumfries"
+      ],
+      "wiki": "Denzel Dumfries",
+      "momento": "Denzel"
+    },
+    {
+      "buscar": "Endrick Real Madrid",
+      "debe": [
+        "Endrick"
+      ],
+      "wiki": "Endrick",
+      "momento": "Endrick"
+    },
+    {
+      "buscar": "Carlos Espi Levante",
+      "debe": [
+        "Espi",
+        "Carlos"
+      ],
+      "wiki": "Carlos Espí",
+      "momento": "Espí"
+    },
+    {
+      "buscar": "Vinicius Junior Real Madrid 2025",
+      "debe": [
+        "Vinicius"
+      ],
+      "wiki": "Vinícius Júnior",
+      "momento": "Vinícius"
+    },
+    {
+      "buscar": "Andriy Lunin Real Madrid",
+      "debe": [
+        "Lunin"
+      ],
+      "wiki": "Andriy Lunin",
+      "momento": "Lunin"
+    }
+  ],
+  "publicacion": {
+    "texto": "¡Travesaño, espalda del arquero y adentro! 🤯\nEl Real Ávila, de cuarta división, le marcó al Real Madrid en la Copa del Rey. Los de Mourinho ganaron 3-1 con goles de Dumfries, Espí y Vinícius y ya están en octavos.\n¿Gol de Darius o autogol de Lunin? Te leo 👇\n\nFuente: Infobae\n#futbol #11records #RealMadrid #CopaDelRey #Vinicius",
+    "titulo_youtube": "¡Travesaño, espalda del arquero y GOL! Así le marcaron al Real Madrid",
+    "etiquetas": [
+      "Real Madrid",
+      "Vinícius",
+      "Copa del Rey",
+      "Real Ávila",
+      "Lunin",
+      "Mourinho",
+      "fútbol"
+    ]
+  },
+  "fuente": "https://www.infobae.com/america/agencias/2026/12/17/cronica-del-real-avila-real-madrid-1-3/"
+}
