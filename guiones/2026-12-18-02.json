@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-18-02",
+  "titular": "¡Endrick quiere irse del Real Madrid!",
+  "gancho": "¡Endrick lo dijo sin filtro: quiere irse del Real Madrid!",
+  "desarrollo": "Mira, fue justo después de ganarle al Real Ávila en la Copa. El brasileño fue titular y dio la asistencia para Carlos Espí. Y al salir, soltó la bomba: Mourinho es un gran entrenador, pero yo quiero salir, quiero tener minutos. ¿Y sabes qué? Antes del partido, Mourinho había apuntado a su agente: con más tranquilidad, a lo mejor jugaría más. El Milan lo quiere, pero ojo, según reportes, el Madrid no planea soltarlo en enero.",
+  "cierre": "¿Se queda o se va? Comenta y sigue a 11 Records, porque Endrick lo dijo sin filtro...",
+  "comentario": "¿Endrick debe irse al Milan o pelear su puesto en el Madrid?",
+  "imagenes": [
+    {"buscar": "Endrick Palmeiras 2024", "debe": ["Endrick"], "wiki": "Endrick", "momento": "Endrick"},
+    {"buscar": "Murallas de Avila", "debe": ["Murallas", "Avila"], "momento": "Ávila"},
+    {"buscar": "Endrick Felipe Palmeiras 2023", "debe": ["Endrick"], "wiki": "Endrick", "momento": "brasileño"},
+    {"buscar": "Estadio Santiago Bernabeu interior 2024", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "Espí"},
+    {"buscar": "Jose Mourinho 2025", "debe": ["Mourinho"], "wiki": "José Mourinho", "momento": "Mourinho"},
+    {"buscar": "Endrick Brazil national team", "debe": ["Endrick"], "wiki": "Endrick", "momento": "quiero"},
+    {"buscar": "Jose Mourinho Fenerbahce", "debe": ["Mourinho"], "wiki": "José Mourinho", "momento": "apuntado"},
+    {"buscar": "San Siro stadium Milan", "debe": ["San", "Siro"], "wiki": "San Siro", "momento": "Milan"},
+    {"buscar": "Santiago Bernabeu stadium", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "soltarlo"}
+  ],
+  "publicacion": {
+    "texto": "¡Endrick lo dijo sin filtro! 😳\n\"Quiero salir, quiero tener minutos\", soltó tras dar una asistencia en el 3-1 del Real Madrid al Real Ávila. El Milan lo quiere, pero según reportes el Madrid no planea dejarlo ir en enero.\n¿Se queda o se va? Te leo 👇\n\nFuente: ESPN\n#futbol #11records #Endrick #RealMadrid #Mourinho",
+    "titulo_youtube": "¡Endrick quiere IRSE del Real Madrid! Esto dijo de Mourinho",
+    "etiquetas": ["Endrick", "Real Madrid", "Mourinho", "AC Milan", "fichajes", "fútbol"]
+  },
+  "fuente": "https://espndeportes.espn.com/futbol/espana/nota/_/id/17652541/real-madrid-endrick-yo-quiero-salir"
+}
