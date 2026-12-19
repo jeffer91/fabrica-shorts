@@ -692,7 +692,8 @@ def tiempos_palabras(wav_path, texto, duracion):
 
 # ---------- 3. Imagenes de la noticia (Wikimedia Commons, licencias libres, sin llaves) ----------
 def limpiar_html(s):
-    return re.sub(r"<[^>]+>", "", s or "").strip()
+    # en una sola linea: un salto de linea en el autor de una foto rompe el dibujo del credito
+    return " ".join(re.sub(r"<[^>]+>", "", s or "").split())
 
 
 PROHIBIDAS = ("logo", "card", "poster", "stamp", "collage", "signature", "autograph", "map ", "flag",
