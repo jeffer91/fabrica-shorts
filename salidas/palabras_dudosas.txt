@@ -88,3 +88,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-18-02: endric
 2026-12-18-02: endric
 2026-12-18-02: endric
+2026-12-19-01: gimenez
