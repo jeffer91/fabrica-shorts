@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-19-01",
+  "titular": "¡Quiñones borra el récord de Hugo Sánchez!",
+  "gancho": "¡Cuarenta y siete goles en un año! Ningún mexicano había hecho eso, ni siquiera Hugo Sánchez.",
+  "desarrollo": "Mira, Julián Quiñones nació en Colombia, juega con México y la rompe en Arabia Saudita. La marca de Hugo era de cuarenta y tres goles, con el Real Madrid, en 1989. ¿Y sabes cómo la superó? ¡Con un golazo acrobático, como los de Hugo! Ni Santi Giménez ni Carlos Vela llegaron a tanto. Esta semana metió un triplete, y este viernes el Balón de Oro lo reconoció.",
+  "cierre": "¿Ya es más grande que Hugo? Comenta y sigue a 11 Records, porque ningún mexicano había hecho eso...",
+  "comentario": "¿Quiñones o Hugo Sánchez: quién es más goleador?",
+  "imagenes": [
+    {"buscar": "Julián Quiñones Mexico 2026", "debe": ["Quiñones", "Juli"], "wiki": "Julián Quiñones", "momento": "Cuarenta"},
+    {"buscar": "Hugo Sánchez Real Madrid", "debe": ["Hugo", "Sanchez"], "wiki": "Hugo Sánchez", "momento": "Hugo"},
+    {"buscar": "Julián Quiñones", "debe": ["Quiñones", "Juli"], "wiki": "Julián Quiñones", "momento": "Julián"},
+    {"buscar": "Santiago Bernabeu stadium", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "Madrid"},
+    {"buscar": "Julián Quiñones América Al-Qadsiah", "debe": ["Quiñones", "Juli"], "wiki": "Julián Quiñones", "momento": "superó"},
+    {"buscar": "Santiago Giménez Mexico 2025", "debe": ["Santiago", "Gimenez"], "wiki": "Santiago Giménez", "momento": "Santi"},
+    {"buscar": "Carlos Vela LAFC", "debe": ["Carlos", "Vela"], "wiki": "Carlos Vela", "momento": "Vela"},
+    {"buscar": "Julián Quiñones 2024", "debe": ["Quiñones", "Juli"], "wiki": "Julián Quiñones", "momento": "triplete"}
+  ],
+  "publicacion": {
+    "texto": "¡47 goles en un año! 🤯\nJulián Quiñones dejó atrás los 43 que Hugo Sánchez metió en 1989: nadie entre los mexicanos había marcado tanto en un año. Y el Balón de Oro ya lo reconoció.\n¿Quiñones o Hugo? Te leo 👇\n\nFuente: Infobae\n#futbol #11records #JulianQuiñones #HugoSanchez #AlQadsiah",
+    "titulo_youtube": "¡47 GOLES en un año! Quiñones borra el récord de Hugo Sánchez",
+    "etiquetas": ["Julián Quiñones", "Al Qadsiah", "Saudi Pro League", "Hugo Sánchez", "Selección Mexicana", "Balón de Oro", "fútbol"]
+  },
+  "fuente": "https://www.infobae.com/mexico/deportes/2026/12/18/el-balon-de-oro-otorga-reconocimiento-especial-a-julian-quinones-tras-superar-el-record-como-goleador-de-hugo-sanchez/"
+}
