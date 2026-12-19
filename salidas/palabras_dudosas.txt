@@ -91,3 +91,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-19-01: gimenez
 2026-12-19-01: gimenez, hugo
 2026-12-19-01: gimenez, hugo
+2026-12-19-02: jal
