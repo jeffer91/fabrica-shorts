@@ -96,3 +96,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-19-03: rafina
 2026-12-20-01: schiavi, tevez, messi, nassr
 2026-12-20-01: schiavi, paul, tevez, messi, buffon, vidal, nassr
+2026-12-20-01: schiavi, buffon, mancini, enfrente, nassr
