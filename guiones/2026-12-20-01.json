@@ -31,14 +31,6 @@
       "momento": "Tevez"
     },
     {
-      "buscar": "Rolando Schiavi Boca Juniors",
-      "debe": [
-        "Schiavi"
-      ],
-      "wiki": "Rolando Schiavi",
-      "momento": "Schiavi"
-    },
-    {
       "buscar": "Rodrigo De Paul Argentina",
       "debe": [
         "Paul"
@@ -47,7 +39,15 @@
       "momento": "Paul"
     },
     {
-      "buscar": "Sergio Agüero Manchester City",
+      "buscar": "Lionel Messi Inter Miami 2025",
+      "debe": [
+        "Messi"
+      ],
+      "wiki": "Lionel Messi",
+      "momento": "dijo"
+    },
+    {
+      "buscar": "",
       "debe": [
         "Aguero"
       ],
@@ -55,7 +55,7 @@
       "momento": "Agüero"
     },
     {
-      "buscar": "Arturo Vidal Chile",
+      "buscar": "",
       "debe": [
         "Vidal"
       ],
