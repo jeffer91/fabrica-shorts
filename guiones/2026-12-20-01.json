@@ -7,15 +7,16 @@
   "comentario": "¿Messi o Tevez: quién se lleva la ovación más grande hoy?",
   "imagenes": [
     {
-      "buscar": "Lionel Messi Argentina 2026",
+      "buscar": "Lionel Messi Argentina v Egypt 7 July 2026",
       "debe": [
-        "Messi"
+        "Messi",
+        "Egypt"
       ],
       "wiki": "Lionel Messi",
       "momento": "Messi"
     },
     {
-      "buscar": "La Bombonera stadium Boca Juniors",
+      "buscar": "",
       "debe": [
         "Bombonera"
       ],
@@ -23,7 +24,7 @@
       "momento": "Bombonera"
     },
     {
-      "buscar": "Carlos Tevez Boca Juniors",
+      "buscar": "",
       "debe": [
         "Tevez"
       ],
@@ -31,7 +32,7 @@
       "momento": "Tevez"
     },
     {
-      "buscar": "Rodrigo De Paul Argentina",
+      "buscar": "",
       "debe": [
         "Paul"
       ],
@@ -47,9 +48,10 @@
       "momento": "dijo"
     },
     {
-      "buscar": "",
+      "buscar": "Sergio Agüero Argentina 2018",
       "debe": [
-        "Aguero"
+        "Aguero",
+        "2018"
       ],
       "wiki": "Sergio Agüero",
       "momento": "Agüero"
@@ -63,7 +65,7 @@
       "momento": "Vidal"
     },
     {
-      "buscar": "Carlos Bianchi Boca Juniors",
+      "buscar": "",
       "debe": [
         "Bianchi"
       ],
@@ -71,7 +73,7 @@
       "momento": "Bianchi"
     },
     {
-      "buscar": "Cristiano Ronaldo Al Nassr",
+      "buscar": "",
       "debe": [
         "Cristiano",
         "Ronaldo"
