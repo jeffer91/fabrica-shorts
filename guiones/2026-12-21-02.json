@@ -7,7 +7,7 @@
   "comentario": "¿Le alcanza al Madrid para pelearle la Liga al Barça?",
   "imagenes": [
     {
-      "buscar": "Kylian Mbappé Real Madrid 2025",
+      "buscar": "Kylian Mbappe",
       "debe": [
         "Mbappe"
       ],
@@ -23,7 +23,7 @@
       "momento": "Riazor"
     },
     {
-      "buscar": "Kylian Mbappé penalty Real Madrid 2025",
+      "buscar": "Mbappe Real Madrid",
       "debe": [
         "Mbappe"
       ],
@@ -31,7 +31,7 @@
       "momento": "penal"
     },
     {
-      "buscar": "Arda Güler Real Madrid 2025",
+      "buscar": "Arda Guler",
       "debe": [
         "Guler"
       ],
@@ -47,7 +47,7 @@
       "momento": "Bellingham"
     },
     {
-      "buscar": "Kylian Mbappé Real Madrid celebration",
+      "buscar": "Mbappe 2024",
       "debe": [
         "Mbappe"
       ],
@@ -63,16 +63,15 @@
       "momento": "Mourinho"
     },
     {
-      "buscar": "Camp Nou stadium Barcelona",
+      "buscar": "Lamine Yamal Barcelona",
       "debe": [
-        "Camp",
-        "Nou"
+        "Yamal"
       ],
-      "wiki": "Camp Nou",
+      "wiki": "Lamine Yamal",
       "momento": "Barcelona"
     },
     {
-      "buscar": "Kylian Mbappé France 2024",
+      "buscar": "Mbappe France",
       "debe": [
         "Mbappe"
       ],
