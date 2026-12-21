@@ -100,3 +100,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-20-02: tsolis, hincapie, fernandes, javerts
 2026-12-21-01: apache
 2026-12-21-01: apache
+2026-12-21-02: embape, guiuler, mourino
