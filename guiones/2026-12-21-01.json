@@ -1,0 +1,97 @@
+{
+  "id": "2026-12-21-01",
+  "titular": "¡Tevez se despide con cuatro goles!",
+  "gancho": "¡Cuatro goles en su despedida, y jugando para los dos equipos! Así se fue Carlos Tevez.",
+  "desarrollo": "Anoche, La Bombonera se llenó para decirle adiós al Apache. En el primer tiempo jugó con Boca, con la camiseta de Maradona. Después se pasó al equipo de sus amigos. ¿Y sabes quién se robó el show? Messi, con tres goles, uno de cabeza tras un centro de Agüero. ¡Y Buffon le atajó dos veces el penal a Palermo, que lo metió al tercer intento!",
+  "cierre": "Se va como jugador, pero se queda como hincha. Comenta y sigue a 11 Records, porque fueron cuatro goles...",
+  "comentario": "¿Quién brilló más en la despedida: Tevez o Messi?",
+  "imagenes": [
+    {
+      "buscar": "Carlos Tevez Boca Juniors",
+      "debe": [
+        "Tevez"
+      ],
+      "wiki": "Carlos Tevez",
+      "momento": "Tevez"
+    },
+    {
+      "buscar": "La Bombonera stadium Boca Juniors",
+      "debe": [
+        "Bombonera"
+      ],
+      "wiki": "La Bombonera",
+      "momento": "Bombonera"
+    },
+    {
+      "buscar": "Carlos Tevez Boca Juniors 2021",
+      "debe": [
+        "Tevez"
+      ],
+      "wiki": "Carlos Tevez",
+      "momento": "Apache"
+    },
+    {
+      "buscar": "Diego Maradona Boca Juniors",
+      "debe": [
+        "Maradona"
+      ],
+      "wiki": "Diego Maradona",
+      "momento": "Maradona"
+    },
+    {
+      "buscar": "Lionel Messi Inter Miami 2025",
+      "debe": [
+        "Messi"
+      ],
+      "wiki": "Lionel Messi",
+      "momento": "Messi"
+    },
+    {
+      "buscar": "Sergio Agüero Argentina 2018",
+      "debe": [
+        "Aguero"
+      ],
+      "wiki": "Sergio Agüero",
+      "momento": "Agüero"
+    },
+    {
+      "buscar": "Gianluigi Buffon Juventus",
+      "debe": [
+        "Buffon"
+      ],
+      "wiki": "Gianluigi Buffon",
+      "momento": "Buffon"
+    },
+    {
+      "buscar": "Martín Palermo Boca Juniors",
+      "debe": [
+        "Martin",
+        "Palermo"
+      ],
+      "wiki": "Martín Palermo",
+      "momento": "Palermo"
+    },
+    {
+      "buscar": "Carlos Tevez Argentina",
+      "debe": [
+        "Tevez"
+      ],
+      "wiki": "Carlos Tevez",
+      "momento": "hincha"
+    }
+  ],
+  "publicacion": {
+    "texto": "¡Póker del Apache en su despedida! 🔥\nCarlos Tevez marcó cuatro goles en La Bombonera, jugando para Boca y para sus amigos, y Messi se lució con un hat-trick.\n¿Quién brilló más? Te leo 👇\n\nFuente: EFE y 442 Perfil\n#futbol #11records #Tevez #Messi #BocaJuniors",
+    "titulo_youtube": "¡Tevez se despidió con CUATRO goles en La Bombonera y Messi metió tres!",
+    "etiquetas": [
+      "Carlos Tevez",
+      "Lionel Messi",
+      "Boca Juniors",
+      "La Bombonera",
+      "Despedida de Tevez",
+      "Martín Palermo",
+      "fútbol"
+    ]
+  },
+  "fuente": "https://442.perfil.com/noticias/futbol/fue-de-invitado-y-se-robo-el-show-messi-regalo-una-noche-inolvidable-en-la-despedida-de-tevez.phtml"
+}
