@@ -199,7 +199,13 @@ legend{font-weight:800;font-stretch:112%;font-size:20px;padding:0 8px 0 0}
 
   <section class="view" id="v-cuentas">
     <h2 style="font-size:34px;margin-bottom:6px">Cuentas conectadas</h2>
-    <p class="muted">Pulsa Conectar, autoriza la cuenta y volverás aquí solo.</p>
+    <p class="muted">Conecta cada red por separado. En Facebook e Instagram, autoriza los activos de 11 Records y selecciona la cuenta correcta al volver.</p>
+    <div class="msg" style="border-color:var(--warn)">
+      <b>¿Meta sigue mostrando CreciAula?</b>
+      <div class="small">CreciAula está excluida de este publicador. En Meta, revisa las páginas y cuentas de Instagram que has autorizado a 11 Records Studio. Si no aparece la correcta, revisa los permisos antes de volver a conectar.</div>
+      <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener noreferrer">Revisar integraciones comerciales de Facebook</a>
+      · <a href="https://business.facebook.com/settings/" target="_blank" rel="noopener noreferrer">Revisar activos de Meta</a>
+    </div>
     <div id="plats"></div>
   </section>
 
@@ -426,16 +432,17 @@ function renderAccounts() {
     const list = S.accounts.filter(a => a.platform === k && a.status !== "disabled");
     const prov = PROV.find(p => p.plat === k);
     const hasCred = S.credentials.some(c => c.provider === prov.id);
+    const meta = k === "facebook" || k === "instagram";
     return `<div class="plat"><h3>${name}</h3><div>
       ${list.length ? list.map(a => `<div class="acc"><span class="dot ${a.status === "active" ? "on" : a.status === "pending" ? "wait" : "bad"}"></span>
         <b>${esc(a.display_name || a.username)}</b>${a.username ? `<span class="muted">@${esc(String(a.username).replace(/^@/, ""))}</span>` : ""}
         <span class="small ${a.status === "active" ? "muted" : "err"}">${a.status === "active" ? "activa" : a.status === "pending" ? "sin confirmar" : "reconecta esta cuenta"}</span>
-        ${a.status === "pending" ? `<div class="pend">Nueva cuenta. No se publicará nada en ella hasta que confirmes que es de 11 Records.<br>
-          <button class="main" data-ok="${esc(a.id)}">Sí, es de 11 Records</button><button data-dis="${esc(a.id)}">No, quitarla</button></div>`
+        ${a.status === "pending" ? `<div class="pend">${meta ? "Cuenta autorizada por Meta, pendiente de seleccionar. Comprueba su identidad antes de activarla." : "Nueva cuenta. No se publicará nada en ella hasta que confirmes que es de 11 Records."}<br>
+          <button class="main" data-ok="${esc(a.id)}">${meta ? "Seleccionar esta cuenta para 11 Records" : "Sí, es de 11 Records"}</button><button data-dis="${esc(a.id)}">No, quitarla</button></div>`
         : `<button data-dis="${esc(a.id)}" style="min-height:36px;border-width:1px;font-size:14px">Desconectar</button>`}
         ${a.last_error && a.status !== "active" ? `<div class="err">${esc(a.last_error)}</div>` : ""}</div>`).join("") : `<span class="muted">Sin cuentas conectadas.</span>`}
       ${hasCred ? "" : `<div class="small err">Primero carga las credenciales de ${esc(prov.name)} en <a href="#ajustes">Ajustes</a>.</div>`}
-      </div><button data-con="${k}" ${hasCred ? "" : "disabled"}>Conectar</button></div>`;
+      </div><button data-con="${k}" ${hasCred ? "" : "disabled"}>${meta ? "Conectar / cambiar cuenta" : "Conectar"}</button></div>`;
   }).join("");
 }
 
@@ -602,7 +609,12 @@ document.addEventListener("click", async ev => {
     catch (e) { flash(e.message); b.disabled = false; }
     return;
   }
-  if (b.dataset.ok) return act("web_confirm_account", {p_account: b.dataset.ok}, "Cuenta confirmada. Ya se puede publicar en ella.");
+  if (b.dataset.ok) {
+    const a = S.accounts.find(x => x.id === b.dataset.ok);
+    if (!a || a.status !== "pending") return flash("Actualiza las cuentas e inténtalo nuevamente.");
+    if (["facebook","instagram"].includes(a.platform) && !window.confirm("¿Confirmas que " + (a.display_name || a.username || "esta cuenta") + " pertenece a 11 Records?")) return;
+    return act("web_confirm_account", {p_account: b.dataset.ok}, "Cuenta confirmada. Ya se puede publicar en ella.");
+  }
   if (b.dataset.dis) {
     if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "¿Seguro?"; return; }
     return act("web_disconnect", {p_account: b.dataset.dis}, "Cuenta desconectada.");
@@ -645,7 +657,13 @@ start();
 
 // result of an account connection
 const q = new URLSearchParams(location.search);
-if (q.get("connected")) flash(`${PLAT[q.get("connected")] || "Cuenta"} conectada.`, true);
+if (q.get("connected")) {
+  const p = q.get("connected");
+  const n = Number(q.get("count")) || 0;
+  flash(["facebook","instagram"].includes(p)
+    ? `Meta autorizó ${n} cuenta(s) de ${PLAT[p]}. Selecciona la de 11 Records si está pendiente; las demás no se activarán.`
+    : `${PLAT[p] || "Cuenta"} conectada.`, true);
+}
 if (q.get("error")) flash("No se pudo conectar: " + q.get("error"));
 if (q.has("connected") || q.has("error")) history.replaceState(null, "", HERE + location.hash);
 }
