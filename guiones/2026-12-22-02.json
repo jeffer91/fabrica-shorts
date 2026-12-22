@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-22-02",
+  "titular": "¡La Lazio le gana la Supercopa al Inter!",
+  "gancho": "¡En San Siro, y con doblete de Isaksen! La Lazio le ganó la Supercopa al Inter.",
+  "desarrollo": "Mira esto. La Lazio de Gennaro Gattuso venció dos a uno al Inter de Cristian Chivu, el campeón de Italia. El danés Gustav Isaksen marcó los dos goles. ¿Y sabes quién le dio el primer pase? Davide Frattesi, ¡un ex del Inter! Lautaro Martínez la mandó al palo, y el Inter descontó muy tarde. Es la primera Supercopa de la Lazio desde 2019.",
+  "cierre": "¿Fue el mejor regalo de Navidad para Gattuso? Comenta y sigue a 11 Records: Isaksen no perdona en San Siro...",
+  "comentario": "¿Gattuso o Chivu: quién es mejor técnico hoy?",
+  "imagenes": [
+    {"buscar": "San Siro stadium Milan", "debe": ["Siro"], "wiki": "San Siro", "momento": "Siro"},
+    {"buscar": "Gustav Isaksen Lazio", "debe": ["Isaksen"], "wiki": "Gustav Isaksen", "momento": "Isaksen"},
+    {"buscar": "Gennaro Gattuso coach 2025", "debe": ["Gattuso"], "wiki": "Gennaro Gattuso", "momento": "Gattuso"},
+    {"buscar": "Cristian Chivu Inter coach 2025", "debe": ["Chivu"], "wiki": "Cristian Chivu", "momento": "Chivu"},
+    {"buscar": "Gustav Isaksen Lazio 2025", "debe": ["Gustav", "Isaksen"], "wiki": "Gustav Isaksen", "momento": "Gustav"},
+    {"buscar": "Davide Frattesi Italy", "debe": ["Frattesi"], "wiki": "Davide Frattesi", "momento": "Frattesi"},
+    {"buscar": "Lautaro Martinez Inter", "debe": ["Lautaro"], "wiki": "Lautaro Martínez", "momento": "Lautaro"},
+    {"buscar": "SS Lazio logo", "debe": ["Lazio"], "wiki": "SS Lazio", "momento": "Supercopa"},
+    {"buscar": "Gennaro Gattuso 2024", "debe": ["Gattuso"], "wiki": "Gennaro Gattuso", "momento": "Gattuso"}
+  ],
+  "publicacion": {
+    "texto": "¡La Lazio fue a San Siro y se llevó la Supercopa! 🏆\nDoblete de Gustav Isaksen y triunfo 2-1 sobre el Inter de Chivu: la Lazio de Gattuso gana su primera Supercopa desde 2019.\n¿Gattuso o Chivu: quién es mejor técnico hoy? Te leo 👇\n\nFuente: ANSA y Football Italia\n#futbol #11records #Lazio #Inter #SupercopaItalia",
+    "titulo_youtube": "¡Doblete de Isaksen en San Siro! La Lazio de Gattuso le gana la Supercopa al Inter",
+    "etiquetas": ["Lazio", "Inter", "Gustav Isaksen", "Gattuso", "Supercopa de Italia", "Lautaro Martínez", "fútbol"]
+  },
+  "fuente": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/22/2-1-allinter-la-lazio-vince-la-supercoppa_4d7196e8-0156-477d-8a04-460280ea44d4.html"
+}
