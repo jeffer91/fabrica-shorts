@@ -2,7 +2,7 @@
   "id": "2026-12-22-01",
   "titular": "¡Alysson, el brasileño que hundió al Chelsea!",
   "gancho": "¡Veinte años, dos goles y en Stamford Bridge! Así un brasileño hundió al Chelsea.",
-  "desarrollo": "Se llama Alysson, llegó desde Grêmio y ayer fue figura del Aston Villa. Ojo, los dos goles nacieron de centros de Manzambi. ¿Y el Chelsea de Xabi Alonso? Le anularon dos goles por fuera de juego. El Villa se quedó con diez por la expulsión de João Gomes, y aun así ganó dos a cero. ¡Ahora el equipo de Unai Emery está séptimo, por encima del Chelsea!",
+  "desarrollo": "Se llama Alysson, llegó desde Grêmio y ayer fue figura del Aston Villa. Ojo, los dos goles nacieron de centros de Manzambi. ¿Y el Chelsea de Xabi Alonso? Le anularon dos goles por fuera de juego. El Villa se quedó con diez por una expulsión, y aun así ganó dos a cero. ¡Ahora el equipo de Unai Emery está séptimo, por encima del Chelsea!",
   "cierre": "¿Será la nueva joya brasileña de la Premier? Comenta y sigue a 11 Records, porque solo tiene veinte años...",
   "comentario": "¿Alysson llegará a la selección de Brasil?",
   "imagenes": [
@@ -13,14 +13,6 @@
       ],
       "wiki": "Stamford Bridge (stadium)",
       "momento": "Stamford"
-    },
-    {
-      "buscar": "Alysson Aston Villa 2026",
-      "debe": [
-        "Alysson"
-      ],
-      "wiki": "Alysson (footballer, born 2006)",
-      "momento": "brasileño"
     },
     {
       "buscar": "Arena do Gremio stadium Porto Alegre",
@@ -40,14 +32,6 @@
       "momento": "Villa"
     },
     {
-      "buscar": "Johan Manzambi footballer",
-      "debe": [
-        "Manzambi"
-      ],
-      "wiki": "Johan Manzambi",
-      "momento": "Manzambi"
-    },
-    {
       "buscar": "Xabi Alonso coach 2025",
       "debe": [
         "Xabi",
@@ -57,12 +41,12 @@
       "momento": "Alonso"
     },
     {
-      "buscar": "Joao Gomes footballer Wolverhampton",
+      "buscar": "Villa Park Aston Villa match",
       "debe": [
-        "Joao",
-        "Gomes"
+        "Villa",
+        "Park"
       ],
-      "momento": "Gomes"
+      "momento": "diez"
     },
     {
       "buscar": "Unai Emery Aston Villa 2025",
@@ -73,11 +57,11 @@
       "momento": "Emery"
     },
     {
-      "buscar": "Alysson Gremio footballer 2025",
+      "buscar": "Stamford Bridge Chelsea match",
       "debe": [
-        "Alysson"
+        "Stamford",
+        "Bridge"
       ],
-      "wiki": "Alysson (footballer, born 2006)",
       "momento": "joya"
     }
   ],
