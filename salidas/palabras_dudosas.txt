@@ -107,3 +107,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-22-01: alison, aston, villa, chabi, unai
 2026-12-22-02: isaksen, gennaro, kivu, frattesi, lazio, gattuso
 2026-12-22-02: isaksen, kivu, davide, frattesi, lazio, gattuso
+2026-12-22-02: isaksen, kivu, frattesi, lazio, gattuso
