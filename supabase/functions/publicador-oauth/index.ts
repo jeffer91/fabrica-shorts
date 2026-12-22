@@ -11,6 +11,13 @@ const db = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: fal
 const FN_BASE = `${SUPABASE_URL}/functions/v1/oauth`;
 const GRAPH = "https://graph.facebook.com/v25.0";
 
+// Explicit exclusions for this single-brand publisher: these are the previously
+// rejected CreciAula assets, not the user's 11 Records accounts.
+const REJECTED_META_IDS = new Set(["17841464652208846", "146409205219148"]);
+const allowedMeta = (id: unknown) => Boolean(id) && !REJECTED_META_IDS.has(String(id));
+const metaNoAccount = (network: string) =>
+  new Error("Meta no devolvió ninguna cuenta de " + network + " disponible para 11 Records. CreciAula está excluida. Revisa los activos autorizados en Integraciones comerciales de Facebook y vuelve a conectar.");
+
 type Platform = "youtube" | "instagram" | "facebook" | "tiktok";
 const PROVIDER: Record<Platform, string> = {
   youtube: "google",
@@ -74,7 +81,7 @@ function authorizeUrl(p: Platform, clientId: string, state: string, configId?: s
       const u = new URL("https://www.facebook.com/v25.0/dialog/oauth");
       const q: Record<string, string> = { client_id: clientId, redirect_uri: r, response_type: "code", state };
       if (configId) { q.config_id = configId; q.override_default_response_type = "true"; }
-      else q.scope = "instagram_basic,instagram_content_publish,instagram_manage_comments,pages_show_list,pages_read_engagement,business_management";
+      else { q.scope = "instagram_basic,instagram_content_publish,instagram_manage_comments,pages_show_list,pages_read_engagement,business_management"; q.auth_type = "rerequest"; }
       u.search = new URLSearchParams(q).toString();
       return u.toString();
     }
@@ -103,6 +110,7 @@ async function upsert(p: Platform, a: {
   external_id: string; username?: string | null; display_name?: string | null; avatar_url?: string | null;
   access_token: string; refresh_token?: string | null; expires_at?: string | null; scopes?: string | null; extra?: unknown;
 }) {
+  if ((p === "instagram" || p === "facebook") && !allowedMeta(a.external_id)) throw metaNoAccount(p);
   const { error } = await db.rpc("svc_upsert_account", {
     p_platform: p, p_external_id: a.external_id, p_username: a.username ?? null,
     p_display_name: a.display_name ?? null, p_avatar_url: a.avatar_url ?? null,
@@ -150,19 +158,8 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
     const pages = await jsonOrThrow(await fetch(
       `${GRAPH}/me/accounts?fields=id,name,access_token,instagram_business_account{id,username,name,profile_picture_url}&limit=100&access_token=${encodeURIComponent(long.access_token)}`,
     ), "Meta pages");
-    // the same Meta connection also brings the Facebook pages (if the page permissions were granted)
-    let fbPages = 0;
-    for (const pg of pages.data ?? []) {
-      if (!pg.access_token) continue;
-      try {
-        await upsert("facebook", {
-          external_id: String(pg.id), username: null, display_name: pg.name,
-          avatar_url: null, access_token: pg.access_token, expires_at: null,
-        });
-        fbPages++;
-      } catch (_) { /* optional */ }
-    }
-    const igs = (pages.data ?? []).filter((pg: any) => pg.instagram_business_account?.id);
+    // Only discover Instagram candidates. Never attach Facebook pages as a side effect.
+    const igs = (pages.data ?? []).filter((pg: any) => pg.access_token && allowedMeta(pg.id) && allowedMeta(pg.instagram_business_account?.id));
     if (!igs.length) {
       // business login without a page: the Instagram accounts granted to the app are in the token's granular scopes
       const dbg = await jsonOrThrow(await fetch(
@@ -170,7 +167,7 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
       ), "Meta debug_token");
       const ids = new Set<string>();
       for (const g of dbg.data?.granular_scopes ?? []) {
-        if (/^instagram_/.test(g.scope)) for (const t of g.target_ids ?? []) ids.add(String(t));
+        if (/^instagram_/.test(g.scope)) for (const t of g.target_ids ?? []) if (allowedMeta(t)) ids.add(String(t));
       }
       if (!ids.size) {
         // also look in the business portfolios the user shared
@@ -179,32 +176,35 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
             `${GRAPH}/me/businesses?fields=id,owned_instagram_accounts{id},instagram_accounts{id}&limit=50&access_token=${encodeURIComponent(long.access_token)}`,
           ), "Meta businesses");
           for (const b of biz.data ?? []) for (const k of ["owned_instagram_accounts", "instagram_accounts"])
-            for (const x of b[k]?.data ?? []) ids.add(String(x.id));
+            for (const x of b[k]?.data ?? []) if (allowedMeta(x.id)) ids.add(String(x.id));
         } catch (_) { /* optional */ }
       }
       if (!ids.size) {
         try {
           const me = await jsonOrThrow(await fetch(`${GRAPH}/me/instagram_accounts?fields=id&access_token=${encodeURIComponent(long.access_token)}`), "me/instagram_accounts");
-          for (const x of me.data ?? []) ids.add(String(x.id));
+          for (const x of me.data ?? []) if (allowedMeta(x.id)) ids.add(String(x.id));
         } catch (_) { /* optional */ }
       }
-      if (!ids.size && fbPages) return fbPages;
       if (!ids.size) {
         const sc = (dbg.data?.granular_scopes ?? []).map((g: any) => `${g.scope}${g.target_ids ? "[" + g.target_ids.length + "]" : ""}`).join(", ");
-        throw new Error(`No recibí ninguna cuenta de Instagram (permisos: ${sc || (dbg.data?.scopes ?? []).join(", ")}).`);
+        throw new Error(`${metaNoAccount("Instagram").message} Permisos: ${sc || (dbg.data?.scopes ?? []).join(", ")}.`);
       }
       const exp = long.expires_in ? inSeconds(long.expires_in) : (dbg.data?.expires_at ? new Date(dbg.data.expires_at * 1000).toISOString() : null);
+      let found = 0;
       for (const id of ids) {
         const ig = await jsonOrThrow(await fetch(
           `${GRAPH}/${id}?fields=id,username,name,profile_picture_url&access_token=${encodeURIComponent(long.access_token)}`,
         ), "Instagram profile");
+        if (!allowedMeta(ig.id)) continue;
         await upsert(p, {
           external_id: String(ig.id), username: ig.username ?? null, display_name: ig.name ?? ig.username,
           avatar_url: ig.profile_picture_url ?? null, access_token: long.access_token,
           expires_at: exp && !exp.startsWith("1970") ? exp : null, extra: { api: "fb", token: "user" },
         });
+        found++;
       }
-      return ids.size + fbPages;
+      if (!found) throw metaNoAccount("Instagram");
+      return found;
     }
     for (const pg of igs) {
       const ig = pg.instagram_business_account;
@@ -214,7 +214,7 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
         extra: { api: "fb", page_id: pg.id },
       });
     }
-    return igs.length + fbPages;
+    return igs.length;
   }
 
   if (p === "facebook") {
@@ -227,8 +227,8 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
     const pages = await jsonOrThrow(await fetch(
       `${GRAPH}/me/accounts?fields=id,name,access_token,username,picture{url}&limit=100&access_token=${encodeURIComponent(long.access_token)}`,
     ), "Facebook pages");
-    const list = pages.data ?? [];
-    if (!list.length) throw new Error("No se encontró ninguna página de Facebook. Selecciona tu página al autorizar.");
+    const list = (pages.data ?? []).filter((pg: any) => pg.access_token && allowedMeta(pg.id));
+    if (!list.length) throw metaNoAccount("Facebook");
     for (const pg of list) {
       // Page tokens obtained from a long-lived user token do not expire.
       await upsert(p, {
