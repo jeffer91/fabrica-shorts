@@ -261,25 +261,124 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
   }
 
   if (p === "facebook") {
+    // Facebook Login for Business can issue a business-scoped system user
+    // token; /me/accounts alone (after a legacy exchange) can miss its assets.
     const short = await jsonOrThrow(await fetch(
       `${GRAPH}/oauth/access_token?client_id=${c.client_id}&redirect_uri=${encodeURIComponent(r)}&client_secret=${encodeURIComponent(c.client_secret)}&code=${encodeURIComponent(code)}`,
     ), "Facebook token");
-    const long = await jsonOrThrow(await fetch(
-      `${GRAPH}/oauth/access_token?grant_type=fb_exchange_token&client_id=${c.client_id}&client_secret=${encodeURIComponent(c.client_secret)}&fb_exchange_token=${encodeURIComponent(short.access_token)}`,
-    ), "Facebook long-lived token");
-    const pages = await jsonOrThrow(await fetch(
-      `${GRAPH}/me/accounts?fields=id,name,access_token,username,picture{url}&limit=100&access_token=${encodeURIComponent(long.access_token)}`,
-    ), "Facebook pages");
-    const list = (pages.data ?? []).filter((pg: any) => pg.access_token && allowedMeta(pg.id));
-    if (!list.length) throw metaNoAccount("Facebook");
-    for (const pg of list) {
-      // Page tokens obtained from a long-lived user token do not expire.
-      await upsert(p, {
-        external_id: pg.id, username: pg.username ?? null, display_name: pg.name,
+    const diagnostics: string[] = [];
+    const found = new Map<string, any>();
+    const eligible = (pg: any) => allowedMeta(pg?.id) && /^\d+$/.test(String(pg.id)) &&
+      ![pg.name, pg.username].some(v => String(v ?? "").normalize("NFKD").replace(/[^a-z0-9]/gi, "").toLowerCase().includes("creciaula"));
+    const get = async (path: string, token: string, fields: string) => {
+      const u = new URL(GRAPH + "/" + path);
+      u.searchParams.set("fields", fields);
+      u.searchParams.set("access_token", token);
+      return jsonOrThrow(await fetch(u.toString(), { signal: AbortSignal.timeout(8000) }), "Facebook " + path);
+    };
+    const list = async (path: string, token: string, fields: string) => {
+      const u = new URL(GRAPH + "/" + path);
+      u.searchParams.set("fields", fields);
+      u.searchParams.set("limit", "100");
+      u.searchParams.set("access_token", token);
+      const items: any[] = [];
+      let next: string | null = u.toString();
+      for (let i = 0; next && i < 10; i++) {
+        const url = new URL(next);
+        if (url.origin !== new URL(GRAPH).origin) break;
+        const result = await jsonOrThrow(await fetch(url.toString(), { signal: AbortSignal.timeout(8000) }), "Facebook " + path);
+        items.push(...(result.data ?? []));
+        next = result.paging?.next ?? null;
+      }
+      return items;
+    };
+    async function candidate(pg: any, token: string, source: string) {
+      if (!eligible(pg) || found.has(String(pg.id))) return;
+      const id = String(pg.id);
+      let page = pg;
+      if (!page.access_token) {
+        try { page = await get(id, token, "id,name,access_token"); }
+        catch (_) { diagnostics.push("página sin token"); return; }
+      }
+      if (!eligible(page) || String(page.id) !== id || !page.access_token) {
+        diagnostics.push("página sin token válido"); return;
+      }
+      // Confirm the credential actually identifies this Page, not a user or
+      // a different Page. Do not persist the original user token as a Page token.
+      try {
+        const identity = await get("me", page.access_token, "id,name");
+        if (!eligible(identity) || String(identity.id) !== id) {
+          diagnostics.push("identidad de página no coincide"); return;
+        }
+        page = { ...page, name: identity.name || page.name };
+      } catch (_) { diagnostics.push("token de página no verificable"); return; }
+      if (!page.name) return;
+      try {
+        const profile = await get(id, page.access_token, "id,name,username,picture{url}");
+        if (String(profile.id) === id && eligible(profile)) page = { ...page, ...profile };
+        else if (String(profile.id) === id) return;
+      } catch (_) { /* optional profile */ }
+      found.set(id, { ...page, source });
+    }
+    async function discover(path: string, token: string, fields: string) {
+      if (!token) return;
+      let pages: any[];
+      try { pages = await list(path, token, fields); }
+      catch (_) { diagnostics.push(path + ": no disponible"); return; }
+      diagnostics.push(path + ": " + pages.length);
+      for (const pg of pages) await candidate(pg, token, path);
+    }
+    await discover("me/assigned_pages", short.access_token, "id,name");
+    if (!found.size) {
+      // Traditional login: prefer a long-lived credential when supported,
+      // but never let a failed exchange block the original business token.
+      let long: any;
+      try {
+        long = await jsonOrThrow(await fetch(
+          `${GRAPH}/oauth/access_token?grant_type=fb_exchange_token&client_id=${c.client_id}&client_secret=${encodeURIComponent(c.client_secret)}&fb_exchange_token=${encodeURIComponent(short.access_token)}`,
+          { signal: AbortSignal.timeout(8000) },
+        ), "Facebook long-lived token");
+      } catch (_) { diagnostics.push("intercambio:no disponible"); }
+      if (long?.access_token && long.access_token !== short.access_token) {
+        await discover("me/accounts", long.access_token, "id,name,access_token");
+        if (!found.size) await discover("me/assigned_pages", long.access_token, "id,name");
+      }
+      if (!found.size) await discover("me/accounts", short.access_token, "id,name,access_token");
+    }
+    // Report whether this Login for Business configuration really granted
+    // Facebook publishing permissions. Granular Page IDs are a final discovery
+    // route, but still must resolve to a verified Page token.
+    let scopes: string[] | undefined;
+    try {
+      const u = new URL(GRAPH + "/debug_token");
+      u.searchParams.set("input_token", short.access_token);
+      u.searchParams.set("access_token", c.client_id + "|" + c.client_secret);
+      const debug = await jsonOrThrow(await fetch(u.toString(), { signal: AbortSignal.timeout(8000) }), "Facebook debug_token");
+      if (Array.isArray(debug.data?.scopes)) scopes = debug.data.scopes;
+      if (!found.size) {
+        const targets = new Set<string>();
+        for (const scope of debug.data?.granular_scopes ?? []) {
+          if (!["pages_manage_posts", "pages_read_engagement", "pages_show_list"].includes(scope.scope)) continue;
+          for (const id of scope.target_ids ?? []) if (eligible({ id })) targets.add(String(id));
+        }
+        diagnostics.push("activos por permiso: " + targets.size);
+        for (const id of targets) await candidate({ id }, short.access_token, "granular_scopes");
+      }
+    } catch (_) { diagnostics.push("permisos:no disponibles"); }
+    if (scopes && !scopes.includes("pages_manage_posts")) {
+      throw new Error("La configuración de Meta no concedió pages_manage_posts para Facebook. Configura Facebook Login for Business para compartir Páginas y conceder pages_manage_posts y pages_read_engagement. No se guardó ninguna cuenta de Facebook.");
+    }
+    if (!found.size) throw new Error("Meta autorizó la sesión, pero no devolvió una página de Facebook con un token verificable. CreciAula está excluida. Diagnóstico: " +
+      diagnostics.join("; ") + ". Comparte la PÁGINA de Facebook de 11 Records (no solo la cuenta de Instagram) y habilita pages_read_engagement y pages_manage_posts.");
+    for (const pg of found.values()) {
+      // The existing RPC stores new Meta accounts pending explicit activation.
+      await upsert("facebook", {
+        external_id: String(pg.id), username: pg.username ?? null, display_name: pg.name,
         avatar_url: pg.picture?.data?.url ?? null, access_token: pg.access_token, expires_at: null,
+        extra: { discovery: pg.source },
       });
     }
-    return list.length;
+    return found.size;
   }
 
   // tiktok
