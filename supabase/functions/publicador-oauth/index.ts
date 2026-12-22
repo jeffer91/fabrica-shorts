@@ -97,7 +97,7 @@ function authorizeUrl(p: Platform, clientId: string, state: string, configId?: s
       const u = new URL("https://www.tiktok.com/v2/auth/authorize/");
       u.search = new URLSearchParams({
         client_key: clientId, redirect_uri: r, response_type: "code", state,
-        scope: "user.info.basic,video.upload,video.publish",
+        scope: "user.info.basic,video.upload,video.publish,video.list",
       }).toString();
       return u.toString();
     }

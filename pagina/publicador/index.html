@@ -142,7 +142,7 @@ legend{font-weight:800;font-stretch:112%;font-size:20px;padding:0 8px 0 0}
     <h2 style="font-size:34px;margin-bottom:6px">Noticias</h2>
     <p class="muted">Lo más viral del fútbol mundial ahora mismo: el radar lee más de 15 medios internacionales cada 30 minutos y sube las noticias que más medios publican. Pulsa un formato y el guion y el vídeo se hacen solos.</p>
     <h3 class="sec-h">Tus pedidos</h3><div class="reqs" id="reqs"><span class="muted">Aún no has pedido ningún vídeo.</span></div>
-    <h3 class="sec-h">Agenda editorial diaria</h3><div id="dailyPlan" class="muted">Cargando agenda…</div><h3 class="sec-h">Lo más viral</h3><div id="newsList"><p class="muted">Cargando noticias…</p></div>
+    <h3 class="sec-h">Agenda editorial diaria</h3><div id="dailyPlan" class="muted">Cargando agenda…</div><details><summary>Registrar vídeo publicado fuera de la app</summary><p class="muted">Úsalo si la red no permite la lectura automática. No sube ni publica otro vídeo.</p><label>Cuenta</label><select id="manualAccount"></select><label>ID del vídeo en la red</label><input id="manualId" placeholder="Identificador del vídeo"><label>Fecha y hora real (Ecuador)</label><input id="manualAt" type="datetime-local"><label>Texto exacto de la publicación (si lo tienes)</label><textarea id="manualCaption" rows="2"></textarea><button id="manualSave">Registrar como publicado</button></details><h3 class="sec-h">Lo más viral</h3><div id="newsList"><p class="muted">Cargando noticias…</p></div>
     <h3 class="sec-h">Efemérides de hoy</h3><div id="efeList"></div>
     <p class="small muted" id="srcStatus" style="margin-top:24px"></p>
   </section>
@@ -308,13 +308,16 @@ async function act(fn, args, okMsg) {
 
 /* ---------- news ---------- */
 const FMT = {corto: "🎬 Corto ~30 s", largo: "📺 Largo ~3 min", efemeride: "📺 Efeméride ~3 min"};
-const RST = {hecho: "Vídeo listo en la Cola ✓", pendiente: "En espera del guionista", escribiendo: "Escribiendo el guion…", listo: "Guion listo, va a la Fábrica", en_fabrica: "La Fábrica está haciendo el vídeo", error: "Error"};
+const RST = {cancelado:"Franja cubierta", hecho: "Vídeo listo en la Cola ✓", pendiente: "En espera del guionista", escribiendo: "Escribiendo el guion…", listo: "Guion listo, va a la Fábrica", en_fabrica: "La Fábrica está haciendo el vídeo", error: "Error"};
 async function loadNews() {
   try { N = await rpc("web_news"); renderNews(); } catch (e) { $("newsList").innerHTML = `<p class="err">${esc(e.message || "No se pudieron cargar las noticias")}</p>`; }
 }
 function renderNews() {
   if (!N) return;
   const daily = N.daily;
+  const selectedManual = $("manualAccount").value;
+  $("manualAccount").innerHTML = S.accounts.filter(a=>a.status==="active").map(a=>'<option value="'+esc(a.id)+'">'+esc(a.platform+" · "+(a.username||a.display_name||""))+'</option>').join("");
+  if(selectedManual) $("manualAccount").value=selectedManual;
   const labels = {morning:"08:00 · Mundial",clubs:"12:00 · Barça / Real Madrid",night:"20:00 · Mundial"};
   $("dailyPlan").innerHTML = !daily ? "Agenda no disponible" : '<p>'+esc(daily.mode==="off"?"Desactivada":!daily.writer_ready?"Guionista IA pendiente de clave; vídeos existentes pueden programarse":daily.mode==="publish"?"Publicación autónoma habilitada":"Generación autónoma de borradores")+'</p>' + (daily.slots || []).map(x => `<div class="req"><b>${esc(labels[x.slot] || x.slot)}</b><span>${esc(x.covered ? "Franja ya cubierta" : x.title || x.preview?.title || "Sin noticia elegible")}</span><span class="muted">${x.covered ? "No se generará otro vídeo" : x.title ? esc(RST[x.request_status] || x.request_status || "Seleccionada") : "Candidata provisional"}${x.score!=null||x.preview?.score!=null ? " · "+esc(x.score ?? x.preview.score)+"/100" : ""}</span></div>`).join("");
   $("reqs").innerHTML = N.pedidos.length ? N.pedidos.map(r => `<div class="req"><b>${esc(r.title || "Noticia")}</b>
@@ -587,6 +590,15 @@ document.addEventListener("click", async ev => {
   if (b.dataset.disN) {
     if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "¿Descartar?"; return; }
     try { await rpc("web_discard", {p_cluster: b.dataset.disN}); await loadNews(); } catch (e) { flash(e.message); }
+    return;
+  }
+  if(b.id==="manualSave"){
+    if(!$("manualAccount").value||!$("manualId").value.trim()||!$("manualAt").value) return flash("Completa cuenta, identificador y hora.");
+    b.disabled=true;
+    try{
+      await rpc("web_record_manual",{p_account:$("manualAccount").value,p_external_id:$("manualId").value.trim(),p_at:new Date($("manualAt").value+"-05:00").toISOString(),p_caption:$("manualCaption").value.trim()});
+      $("manualId").value=""; $("manualCaption").value=""; flash("Publicación registrada. Se verificará la franja.",true); await loadNews();
+    }catch(e){flash(e.message);} finally{b.disabled=false;}
     return;
   }
   if (b.dataset.rr) { try { await rpc("web_retry_request", {p_request: b.dataset.rr}); await loadNews(); } catch (e) { flash(e.message); } return; }
