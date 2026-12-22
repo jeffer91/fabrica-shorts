@@ -13,7 +13,7 @@ const GRAPH = "https://graph.facebook.com/v25.0";
 
 // Explicit exclusions for this single-brand publisher: these are the previously
 // rejected CreciAula assets, not the user's 11 Records accounts.
-const REJECTED_META_IDS = new Set(["17841464652208846", "146409205219148"]);
+const REJECTED_META_IDS = new Set(["17841464652208846", "146409205219148", "254295197760236"]);
 const allowedMeta = (id: unknown) => Boolean(id) && !REJECTED_META_IDS.has(String(id));
 const metaNoAccount = (network: string) =>
   new Error("Meta no devolvió ninguna cuenta de " + network + " disponible para 11 Records. CreciAula está excluida. Revisa los activos autorizados en Integraciones comerciales de Facebook y vuelve a conectar.");
@@ -148,73 +148,116 @@ async function handleCallback(p: Platform, code: string): Promise<number> {
   }
 
   if (p === "instagram") {
-    // unified login: Facebook user token -> pages -> linked Instagram professional accounts
+    // Unified Login may issue a business/system-user token directly. Discover
+    // the assigned IGUser before attempting the legacy long-lived exchange.
     const short = await jsonOrThrow(await fetch(
       `${GRAPH}/oauth/access_token?client_id=${c.client_id}&redirect_uri=${encodeURIComponent(r)}&client_secret=${encodeURIComponent(c.client_secret)}&code=${encodeURIComponent(code)}`,
     ), "Meta token");
-    const long = await jsonOrThrow(await fetch(
-      `${GRAPH}/oauth/access_token?grant_type=fb_exchange_token&client_id=${c.client_id}&client_secret=${encodeURIComponent(c.client_secret)}&fb_exchange_token=${encodeURIComponent(short.access_token)}`,
-    ), "Meta long-lived token");
-    const pages = await jsonOrThrow(await fetch(
-      `${GRAPH}/me/accounts?fields=id,name,access_token,instagram_business_account{id,username,name,profile_picture_url}&limit=100&access_token=${encodeURIComponent(long.access_token)}`,
-    ), "Meta pages");
-    // Only discover Instagram candidates. Never attach Facebook pages as a side effect.
-    const igs = (pages.data ?? []).filter((pg: any) => pg.access_token && allowedMeta(pg.id) && allowedMeta(pg.instagram_business_account?.id));
-    if (!igs.length) {
-      // business login without a page: the Instagram accounts granted to the app are in the token's granular scopes
-      const dbg = await jsonOrThrow(await fetch(
-        `${GRAPH}/debug_token?input_token=${encodeURIComponent(long.access_token)}&access_token=${encodeURIComponent(c.client_id + "|" + c.client_secret)}`,
-      ), "Meta debug_token");
-      const ids = new Set<string>();
-      for (const g of dbg.data?.granular_scopes ?? []) {
-        if (/^instagram_/.test(g.scope)) for (const t of g.target_ids ?? []) if (allowedMeta(t)) ids.add(String(t));
+    const expected = "11records11";
+    // This is the Business Portfolio asset ID shown in the owner's Meta dialog,
+    // not assumed to be the Graph IGUser ID used for publishing.
+    const selectedAsset = "1510847855437407";
+    const matches = (ig: any) => allowedMeta(ig?.id) &&
+      String(ig?.username ?? "").replace(/^@/, "").toLowerCase() === expected;
+    const diagnostics: string[] = [];
+    const get = async (path: string, token: string, fields: string) => {
+      const u = new URL(GRAPH + "/" + path);
+      u.searchParams.set("fields", fields);
+      u.searchParams.set("access_token", token);
+      return jsonOrThrow(await fetch(u.toString(), { signal: AbortSignal.timeout(8000) }), "Meta " + path);
+    };
+    const list = async (path: string, token: string, fields: string) => {
+      const items: any[] = [];
+      const u = new URL(GRAPH + "/" + path);
+      u.searchParams.set("fields", fields);
+      u.searchParams.set("limit", "100");
+      u.searchParams.set("access_token", token);
+      let next: string | null = u.toString();
+      for (let i = 0; next && i < 10; i++) {
+        const url = new URL(next);
+        if (url.origin !== new URL(GRAPH).origin) break;
+        const result = await jsonOrThrow(await fetch(url.toString(), { signal: AbortSignal.timeout(8000) }), "Meta " + path);
+        items.push(...(result.data ?? []));
+        next = result.paging?.next ?? null;
       }
-      if (!ids.size) {
-        // also look in the business portfolios the user shared
+      return items;
+    };
+    async function commit(ig: any, token: string, tokenInfo: any, source: string, pageId?: string) {
+      if (!matches(ig)) return false;
+      let expires = inSeconds(Number(tokenInfo.expires_in) || undefined);
+      // A Unified Login system-user token can be non-expiring. If Meta provides
+      // an absolute expiry, use it; never invent a duration.
+      if (!expires && !pageId) {
         try {
-          const biz = await jsonOrThrow(await fetch(
-            `${GRAPH}/me/businesses?fields=id,owned_instagram_accounts{id},instagram_accounts{id}&limit=50&access_token=${encodeURIComponent(long.access_token)}`,
-          ), "Meta businesses");
-          for (const b of biz.data ?? []) for (const k of ["owned_instagram_accounts", "instagram_accounts"])
-            for (const x of b[k]?.data ?? []) if (allowedMeta(x.id)) ids.add(String(x.id));
-        } catch (_) { /* optional */ }
+          const u = new URL(GRAPH + "/debug_token");
+          u.searchParams.set("input_token", token);
+          u.searchParams.set("access_token", c.client_id + "|" + c.client_secret);
+          const d = await jsonOrThrow(await fetch(u.toString(), { signal: AbortSignal.timeout(8000) }), "Meta debug_token");
+          if (d.data?.is_valid === false) return false;
+          if (Number(d.data?.expires_at) > 0) expires = new Date(Number(d.data.expires_at) * 1000).toISOString();
+        } catch (_) { /* optional token expiry discovery */ }
       }
-      if (!ids.size) {
-        try {
-          const me = await jsonOrThrow(await fetch(`${GRAPH}/me/instagram_accounts?fields=id&access_token=${encodeURIComponent(long.access_token)}`), "me/instagram_accounts");
-          for (const x of me.data ?? []) if (allowedMeta(x.id)) ids.add(String(x.id));
-        } catch (_) { /* optional */ }
-      }
-      if (!ids.size) {
-        const sc = (dbg.data?.granular_scopes ?? []).map((g: any) => `${g.scope}${g.target_ids ? "[" + g.target_ids.length + "]" : ""}`).join(", ");
-        throw new Error(`${metaNoAccount("Instagram").message} Permisos: ${sc || (dbg.data?.scopes ?? []).join(", ")}.`);
-      }
-      const exp = long.expires_in ? inSeconds(long.expires_in) : (dbg.data?.expires_at ? new Date(dbg.data.expires_at * 1000).toISOString() : null);
-      let found = 0;
-      for (const id of ids) {
-        const ig = await jsonOrThrow(await fetch(
-          `${GRAPH}/${id}?fields=id,username,name,profile_picture_url&access_token=${encodeURIComponent(long.access_token)}`,
-        ), "Instagram profile");
-        if (!allowedMeta(ig.id)) continue;
-        await upsert(p, {
-          external_id: String(ig.id), username: ig.username ?? null, display_name: ig.name ?? ig.username,
-          avatar_url: ig.profile_picture_url ?? null, access_token: long.access_token,
-          expires_at: exp && !exp.startsWith("1970") ? exp : null, extra: { api: "fb", token: "user" },
-        });
-        found++;
-      }
-      if (!found) throw metaNoAccount("Instagram");
-      return found;
-    }
-    for (const pg of igs) {
-      const ig = pg.instagram_business_account;
-      await upsert(p, {
-        external_id: String(ig.id), username: ig.username ?? null, display_name: ig.name ?? ig.username,
-        avatar_url: ig.profile_picture_url ?? null, access_token: pg.access_token, expires_at: null,
-        extra: { api: "fb", page_id: pg.id },
+      await upsert("instagram", {
+        external_id: String(ig.id), username: ig.username, display_name: ig.name || ig.username,
+        avatar_url: ig.profile_picture_url ?? null, access_token: token,
+        expires_at: pageId ? null : expires,
+        extra: { api: "fb", token: pageId ? "page" : "user", discovery: source, ...(pageId ? {page_id: pageId} : {}) },
       });
+      return true;
     }
-    return igs.length;
+    async function discover(tokenInfo: any) {
+      const token = tokenInfo.access_token;
+      if (!token) return false;
+      // Correct discovery endpoint for Unified Login (not /me/accounts).
+      let assigned: any[] = [];
+      try {
+        assigned = await list("me/assigned_instagram_accounts", token, "id,username");
+        diagnostics.push("asignadas:" + assigned.length);
+      } catch (_) { diagnostics.push("asignadas:no disponible"); }
+      for (let ig of assigned) {
+        if (!allowedMeta(ig.id)) continue;
+        if (!ig.username) {
+          try { ig = await get(String(ig.id), token, "id,username"); } catch (_) { continue; }
+        }
+        if (!matches(ig)) continue;
+        try { const profile = await get(String(ig.id), token, "id,username,name,profile_picture_url"); if (matches(profile)) ig = profile; } catch (_) { /* basic identity is sufficient */ }
+        if (await commit(ig, token, tokenInfo, "assigned_instagram_accounts")) return true;
+      }
+      // Older Facebook Login flow: keep the page-token route, but only for
+      // the explicitly requested Instagram username.
+      let pages: any[] = [];
+      try {
+        pages = await list("me/accounts", token, "id,name,access_token,instagram_business_account{id,username,name,profile_picture_url}");
+        diagnostics.push("páginas:" + pages.length);
+      } catch (_) { diagnostics.push("páginas:no disponible"); }
+      for (const pg of pages) {
+        if (pg.access_token && allowedMeta(pg.id) && matches(pg.instagram_business_account) &&
+            await commit(pg.instagram_business_account, pg.access_token, {}, "linked_page", String(pg.id))) return true;
+      }
+      // Fallback for a portfolio asset: do not treat its ID as an IGUser
+      // unless Meta resolves the exact username and permits reading /media.
+      try {
+        const ig = await get(selectedAsset, token, "id,username");
+        if (matches(ig)) {
+          await get(String(ig.id) + "/media", token, "id");
+          if (await commit(ig, token, tokenInfo, "verified_asset")) return true;
+        }
+        diagnostics.push("activo:no coincide");
+      } catch (_) { diagnostics.push("activo:no disponible"); }
+      return false;
+    }
+    if (await discover(short)) return 1;
+    // Legacy tokens sometimes need the exchange, but it must not prevent
+    // discovery with the original Unified Login token.
+    let long: any;
+    try {
+      long = await jsonOrThrow(await fetch(
+        `${GRAPH}/oauth/access_token?grant_type=fb_exchange_token&client_id=${c.client_id}&client_secret=${encodeURIComponent(c.client_secret)}&fb_exchange_token=${encodeURIComponent(short.access_token)}`,
+      ), "Meta long-lived token");
+    } catch (_) { diagnostics.push("intercambio:no disponible"); }
+    if (long?.access_token && long.access_token !== short.access_token && await discover(long)) return 1;
+    throw new Error("Meta autorizó la sesión, pero no devolvió @11records11 como cuenta accesible. Diagnóstico: " +
+      diagnostics.join("; ") + ". No se guardó ninguna cuenta. Revisa que @11records11 esté compartida con 11 Records Studio.");
   }
 
   if (p === "facebook") {
