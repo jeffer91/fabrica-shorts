@@ -105,7 +105,7 @@ Deno.serve(async (req) => {
       if ((day === today || reqShort.has(id)) && slot) {
         when = zonedToUtc(day, slot, tz);
         const soon = new Date(now.getTime() + 10 * 60000);
-        if (when < soon) when = soon;
+        if (when < soon && (reqShort.has(id) || day !== today)) when = soon;
       }
       const daily = reqShort.get(id)?.daily_slot ? reqShort.get(id) : undefined;
       let quality = {pass:false,reason:"No es pedido editorial automático"};
@@ -115,8 +115,8 @@ Deno.serve(async (req) => {
           quality = await reviewDaily(cfg.import_repo,id,g);
         else quality = {pass:false,reason:"Guion o datos editoriales incompletos"};
       }
-      const exactAccounts = ["youtube","instagram","tiktok"].every(p => accounts.filter(a=>a.platform===p).length===1);
-      const canScheduleDaily = !!(daily && cfg.auto_news_mode==="publish" && exactAccounts && quality.pass && when && when.getTime()>Date.now()+10*60000);
+      const exactAccounts = accounts.length > 0 && new Set(accounts.map(a=>a.platform)).size === accounts.length;
+      const canScheduleDaily = !!(daily && cfg.auto_news_mode==="publish" && exactAccounts && quality.pass && when && when.getTime()>Date.now()-3*60*60000);
       const title = String(pub.titulo_youtube ?? g.titular ?? "").slice(0, 100);
       const tags = Array.isArray(pub.etiquetas) ? pub.etiquetas : [];
       const isAi = cfg.is_ai !== false;
@@ -131,14 +131,15 @@ Deno.serve(async (req) => {
         video_url: out.url,
         file_name: `${id}.mp4`,
         publish_at: when ? when.toISOString() : null,
-        schedule: daily ? canScheduleDaily : !!(cfg.auto_schedule && when),
+        schedule: daily ? canScheduleDaily : !!(cfg.auto_schedule && when && day === today && ["01","02","03"].includes(nn) && !reqShort.has(id)),
         targets: accounts.map((a) => ({ account_id: a.id, settings: settingsFor(a.platform) })),
-        source: { id, via: "fabrica-shorts", guion: `guiones/${id}.json`, fuente: g.fuente ?? null, ...(daily ? {daily_slot:daily.daily_slot, daily_score:daily.daily_score, quality, scheduled_automatically:canScheduleDaily} : {}) },
+        source: { id, via: "fabrica-shorts", slot_guard: !!(daily || (day === today && ["01","02","03"].includes(nn) && !reqShort.has(id))), guion: `guiones/${id}.json`, fuente: g.fuente ?? null, ...(daily ? {daily_slot:daily.daily_slot, daily_score:daily.daily_score, quality, scheduled_automatically:canScheduleDaily} : {}) },
       };
       const { data: postId, error } = await db.rpc("svc_import_post", { p: payload });
-      if (!error && postId) imported.push(id);
+      if (error) { console.error("Import failed", id, error.message); continue; }
+      if (postId) { imported.push(id); known.add(id); }
       const req = reqShort.get(id);
-      if (!error && req) await db.rpc("svc_request_status", { p_request: req.id, p_status: "hecho" });
+      if (postId && req) await db.rpc("svc_request_status", { p_request: req.id, p_status: "hecho" });
     }
   }
 

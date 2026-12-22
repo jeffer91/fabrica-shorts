@@ -1,0 +1,17 @@
+name: Validar publicación (sin publicar)
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/**', 'tests/**', 'pagina/publicador/**', '.github/workflows/publication-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/publication-guard.test.cjs

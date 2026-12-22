@@ -81,3 +81,15 @@ público en `publicar/<nombre>.json`, listo para programarlo en Metricool.
 - **Traer guiones del Publicador** (workflow, cada 10 min): baja los guiones que escribió la app y lanza la fábrica.
 - Numeración: los shorts pedidos usan `AAAA-MM-DD-11` en adelante (01-04 quedan para los escritos a mano);
   los largos `AAAA-MM-DD-tema`.
+
+### Bloque 1: publicación autónoma
+- Agenda editorial: 08:00, 12:00 y 20:00 (Ecuador). Los horarios de importación
+  numerada configurados se conservan como alternativa si el guionista no está disponible.
+- La sincronización consulta vídeos recientes de cuentas activas; cuando coincide el
+  texto completo se vincula la publicación existente. Si la franja ya tiene otro vídeo,
+  la automatización no debe publicar uno distinto. Para distribuir un vídeo externo sin
+  coincidencia es necesario tener el archivo original.
+- TikTok requiere permiso `video.list` para detectar vídeos externos. La entrega
+  a bandeja de entrada no es publicación. Si no hay confirmación de un envío,
+  se conserva el estado y se evita repetir una operación potencialmente efectiva.
+- Las comprobaciones locales son simuladas y no invocan APIs de publicación.

@@ -98,6 +98,11 @@ async function refresh(account: any, t: any): Promise<string> {
 }
 
 // ---------------------------------------------------------- platforms
+async function checkpoint(job: any, state: Record<string, unknown>) {
+  const {data,error} = await db.from("publications").update({state}).eq("id",job.pub.id).eq("locked_at",job.pub.locked_at).select("id");
+  if (error || data?.length!==1) throw new PubError("No se pudo guardar el estado remoto", true);
+  job.pub.state = state;
+}
 async function youtube(job: any, token: string): Promise<Result> {
   const { pub, post, media } = job;
   const s = pub.settings ?? {};
@@ -124,6 +129,7 @@ async function youtube(job: any, token: string): Promise<Result> {
   if (!init.ok) await call(init, "YouTube init");
   const loc = init.headers.get("location");
   if (!loc) throw new PubError("YouTube no devolvió URL de subida");
+  await checkpoint(job, {submission_uncertain:true});
   const up = await call(await fetch(loc, { method: "PUT", headers: { "Content-Type": mime, "Content-Length": String(bytes.length) }, body: bytes }), "YouTube upload");
   const id = up.id as string;
   if (post.first_comment) {
@@ -157,6 +163,7 @@ async function instagram(job: any, token: string): Promise<Result> {
     if (Date.now() - (st.created ?? 0) > 60 * 60 * 1000) throw new PubError("Instagram tardó más de 1 hora en procesar el vídeo", false);
     return { kind: "pending", state: st, waitSec: 45 };
   }
+  await checkpoint(job, {...st, submission_uncertain:true});
   const pubd = await call(await fetch(`${IG_GRAPH}/${ig}/media_publish`, {
     method: "POST", body: new URLSearchParams({ creation_id: st.container_id, access_token: token }),
   }), "Instagram publish");
@@ -246,6 +253,7 @@ async function tiktok(job: any, token: string): Promise<Result> {
       init = await inbox(); mode = "inbox";
     }
     const d = init.data;
+    await checkpoint(job, {publish_id:d.publish_id,created:Date.now(),mode});
     await call(await fetch(d.upload_url, {
       method: "PUT",
       headers: { "Content-Type": media.mime_type || "video/mp4", "Content-Length": String(bytes.length),
@@ -263,7 +271,7 @@ async function tiktok(job: any, token: string): Promise<Result> {
     const vid = d.publicaly_available_post_id?.[0];
     return { kind: "done", external_id: String(vid ?? st.publish_id), url: vid ? `https://www.tiktok.com/video/${vid}` : undefined };
   }
-  if (d.status === "SEND_TO_USER_INBOX") return { kind: "done", external_id: `inbox:${st.publish_id}`, url: undefined };
+  if (d.status === "SEND_TO_USER_INBOX") throw new PubError("TikTok: enviado a bandeja, falta publicación manual. No se volverá a enviar.", false);
   if (Date.now() - (st.created ?? 0) > 60 * 60 * 1000) throw new PubError("TikTok tardó más de 1 hora en procesar", false);
   return { kind: "pending", state: st, waitSec: 40 };
 }
@@ -279,12 +287,26 @@ async function processJob(job: any) {
     if (!media.storage_path) throw new PubError("El vídeo aún no está listo");
     if (account.status !== "active") throw new PubError("La cuenta está desconectada. Reconéctala.", false, true);
     const token = await getToken(account);
+    try { if(!Object.keys(pub.state??{}).length) await syncAccount(account); } catch(e) { console.warn("Sin lectura de "+account.platform); }
+    const {data:guard,error:guardError}=await db.rpc("svc_publication_guard",{p_id:pub.id});
+    if (guardError) throw new PubError("No se pudo verificar duplicados: "+guardError.message);
+    if (guard?.action==="published") {
+      const {error}=await db.from("publications").update({status:"published",external_id:guard.external_id,published_at:guard.at,locked_at:null,last_error:null,next_attempt_at:null}).eq("id",pub.id);
+      if(error) throw new PubError(error.message);
+      await log(pub.id,"info","Publicación externa detectada",guard); return;
+    }
+    if (guard?.action==="covered" && !Object.keys(pub.state??{}).length) {
+      await db.from("publications").update({status:"cancelled",locked_at:null,last_error:"Franja cubierta por otro vídeo",next_attempt_at:null}).eq("id",pub.id);
+      await log(pub.id,"info","Cancelada: franja cubierta"); return;
+    }
+    if(pub.state?.submission_uncertain) throw new PubError("Envío anterior sin confirmación: revisar en la red. No se repite automáticamente.",false);
     const r = await HANDLERS[pub.platform](job, token);
     if (r.kind === "done") {
-      await db.from("publications").update({
+      const {error:saveError}=await db.from("publications").update({
         status: "published", external_id: r.external_id, external_url: r.url ?? null,
         published_at: new Date().toISOString(), locked_at: null, last_error: null, next_attempt_at: null,
       }).eq("id", pub.id);
+      if(saveError) throw new PubError("No se pudo guardar confirmación: "+saveError.message,false);
       await log(pub.id, "info", "Publicado", { url: r.url });
     } else {
       await db.from("publications").update({
@@ -296,11 +318,11 @@ async function processJob(job: any) {
   } catch (e) {
     const err = e instanceof PubError ? e : new PubError(String((e as Error)?.message ?? e));
     const attempts = (pub.attempts ?? 0) + 1;
-    const giveUp = !err.retryable || attempts >= (pub.max_attempts ?? 5);
+    const giveUp = !!pub.state?.submission_uncertain || !err.retryable || attempts >= (pub.max_attempts ?? 5);
     await db.from("publications").update({
       status: giveUp ? "failed" : "scheduled", attempts, last_error: err.message.slice(0, 1000), locked_at: null,
       next_attempt_at: giveUp ? null : new Date(Date.now() + Math.min(60, 2 ** attempts) * 60 * 1000).toISOString(),
-      state: giveUp ? {} : pub.state,
+      state: pub.state ?? {},
     }).eq("id", pub.id);
     if (err.authExpired) {
       await db.from("social_accounts").update({ status: "expired", last_error: err.message.slice(0, 500) }).eq("id", account.id);
@@ -309,6 +331,42 @@ async function processJob(job: any) {
   }
 }
 
+// Read-only reconciliation, isolated per platform. A missing scope never blocks other accounts.
+async function syncAccount(a:any) {
+  const t=await getToken(a), H={Authorization:`Bearer ${t}`};
+  const get=async(u:string)=>call(await fetch(u,{headers:H,signal:AbortSignal.timeout(12000)}),"Sincronización "+a.platform);
+  let items:any[]=[];
+  if(a.platform==="youtube"){
+    const base="https://www.googleapis.com/youtube/v3/";
+    const ch=await get(base+"channels?part=contentDetails&mine=true");
+    const playlist=ch.items?.find((x:any)=>x.id===a.external_id)?.contentDetails?.relatedPlaylists?.uploads;
+    if(!playlist) throw new Error("Canal no verificable");
+    const pl=await get(base+"playlistItems?part=contentDetails&maxResults=25&playlistId="+encodeURIComponent(playlist));
+    const ids=(pl.items??[]).map((x:any)=>x.contentDetails.videoId);
+    if(ids.length){
+      const vs=await get(base+"videos?part=snippet,contentDetails,status&id="+ids.join(","));
+      items=(vs.items??[]).filter((x:any)=>{
+        const m=/^PT(?:(\d+)M)?(?:(\d+)S)?$/.exec(x.contentDetails?.duration??"");
+        return x.status?.privacyStatus==="public" && m && (+ (m[1]||0)*60 + +(m[2]||0))<=180;
+      }).map((x:any)=>({id:x.id,at:x.snippet.publishedAt,caption:x.snippet.description}));
+    }
+  }else if(a.platform==="instagram"){
+    const {data:tok}=await db.rpc("svc_get_token",{p_account:a.id});
+    const graph=tok?.extra?.api==="fb"?GRAPH:IG_GRAPH_LEGACY;
+    const j=await get(graph+"/"+a.external_id+"/media?fields=id,caption,timestamp,media_product_type&limit=25");
+    items=(j.data??[]).filter((x:any)=>x.media_product_type==="REELS").map((x:any)=>({id:x.id,at:x.timestamp,caption:x.caption}));
+  }else if(a.platform==="tiktok"){
+    const j=await call(await fetch("https://open.tiktokapis.com/v2/video/list/?fields=id,create_time,video_description,duration",{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({max_count:20}),signal:AbortSignal.timeout(12000)}),"TikTok lista");
+    items=(j.data?.videos??[]).filter((x:any)=>x.duration<=180).map((x:any)=>({id:x.id,at:new Date(x.create_time*1000).toISOString(),caption:x.video_description}));
+  }
+  const {error}=await db.rpc("svc_record_remote",{p_account:a.id,p_items:items});
+  if(error) throw new Error(error.message);
+}
+async function syncRecent(){
+  const {data,error}=await db.from("social_accounts").select("id,platform,external_id,status").eq("status","active").in("platform",["youtube","instagram","tiktok"]);
+  if(error){console.error("No se pudo consultar cuentas");return;}
+  await Promise.all((data??[]).map(async(a:any)=>{try{await syncAccount(a);}catch(e){console.warn("Lectura no disponible",a.platform,String((e as Error).message).slice(0,180));}}));
+}
 function directUrl(u: string) {
   const g = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=download&)?id=)([\w-]+)/);
   if (g) return `https://drive.usercontent.google.com/download?id=${g[1]}&export=download&confirm=t`;
@@ -357,6 +415,7 @@ Deno.serve(async (req) => {
 
   const started = Date.now();
   let handled = 0;
+  if(new Date().getUTCMinutes()%5===0) await syncRecent();
   await ingestMedia();
   // keep well under the edge function time limit
   while (Date.now() - started < 100_000) {
