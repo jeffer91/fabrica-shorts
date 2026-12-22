@@ -41,20 +41,12 @@
       "momento": "Alonso"
     },
     {
-      "buscar": "Villa Park Aston Villa match",
-      "debe": [
-        "Villa",
-        "Park"
-      ],
-      "momento": "diez"
-    },
-    {
       "buscar": "Unai Emery Aston Villa 2025",
       "debe": [
         "Emery"
       ],
       "wiki": "Unai Emery",
-      "momento": "Emery"
+      "momento": "quedó"
     },
     {
       "buscar": "Stamford Bridge Chelsea match",
