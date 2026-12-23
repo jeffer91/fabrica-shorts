@@ -2,23 +2,88 @@
   "id": "2026-12-23-01",
   "titular": "¡Santiago Baños se va del América!",
   "gancho": "¡Casi diez años y cuatro ligas! Santiago Baños ya no es presidente deportivo del América.",
-  "desarrollo": "Lo confirmó el propio club, con un comunicado oficial. Baños llegó en 2017, y ojo, en su etapa llegó el famoso tricampeonato, con Henry Martín en la cancha y André Jardine en el banquillo. Pero el club vive una reestructuración, y él había perdido poder en las decisiones. ¿Y sabes qué le quedó pendiente? ¡La Concachampions, su gran deuda!",
+  "desarrollo": "Lo confirmó el propio club, con un comunicado oficial. Baños llegó en 2017, y ojo, en su etapa llegó el famoso tricampeonato, con Henry Martín, Álvaro Fidalgo y Luis Malagón. Pero el club vive una reestructuración, y él había perdido poder en las decisiones. ¿Y sabes qué le quedó pendiente? ¡La Concachampions, su gran deuda!",
   "cierre": "¿Fue el mejor directivo del América? Comenta y sigue a 11 Records, porque cuatro ligas no se olvidan.",
   "comentario": "¿Baños fue el mejor directivo del América?",
   "imagenes": [
-    {"buscar": "Estadio Azteca Club América", "debe": ["Estadio", "Azteca"], "wiki": "Estadio Azteca", "momento": "Casi"},
-    {"buscar": "Santiago Baños Club América", "debe": ["Santiago", "Baños"], "momento": "Santiago"},
-    {"buscar": "Club América team 2024", "debe": ["America"], "wiki": "Club América", "momento": "comunicado"},
-    {"buscar": "Henry Martín Club América 2024", "debe": ["Henry", "Martin"], "wiki": "Henry Martín", "momento": "Henry"},
-    {"buscar": "André Jardine Club América 2024", "debe": ["Jardine"], "wiki": "André Jardine", "momento": "Jardine"},
-    {"buscar": "Club América fans Estadio Azteca", "debe": ["America"], "momento": "reestructuración"},
-    {"buscar": "CONCACAF Champions Cup trophy", "debe": ["Concacaf"], "wiki": "CONCACAF Champions Cup", "momento": "Concachampions"},
-    {"buscar": "Santiago Baños América 2024", "debe": ["Santiago", "Baños"], "momento": "directivo"}
+    {
+      "buscar": "Estadio Azteca",
+      "debe": [
+        "Estadio",
+        "Azteca"
+      ],
+      "wiki": "Estadio Azteca",
+      "momento": "Casi"
+    },
+    {
+      "buscar": "Santiago Baños",
+      "debe": [
+        "Santiago",
+        "Baños"
+      ],
+      "momento": "Santiago"
+    },
+    {
+      "buscar": "Estadio Ciudad de los Deportes",
+      "debe": [
+        "Ciudad",
+        "Deportes"
+      ],
+      "wiki": "Estadio Ciudad de los Deportes",
+      "momento": "comunicado"
+    },
+    {
+      "buscar": "Henry Martín América",
+      "debe": [
+        "Henry",
+        "Martin"
+      ],
+      "wiki": "Henry Martín",
+      "momento": "Henry"
+    },
+    {
+      "buscar": "Álvaro Fidalgo",
+      "debe": [
+        "Fidalgo"
+      ],
+      "wiki": "Álvaro Fidalgo",
+      "momento": "Fidalgo"
+    },
+    {
+      "buscar": "Luis Malagón",
+      "debe": [
+        "Malagon"
+      ],
+      "wiki": "Luis Malagón",
+      "momento": "Malagón"
+    },
+    {
+      "buscar": "Estadio Azteca interior",
+      "debe": [
+        "Azteca"
+      ],
+      "momento": "reestructuración"
+    },
+    {
+      "buscar": "Concacaf Champions Cup",
+      "debe": [
+        "Concacaf"
+      ],
+      "momento": "Concachampions"
+    }
   ],
   "publicacion": {
     "texto": "¡Se acabó una era en el América! 🦅\nSantiago Baños deja la presidencia deportiva tras casi diez años, cuatro ligas y el tricampeonato. La Concachampions quedó como su gran deuda.\n¿Fue el mejor directivo en la historia del club? Te leo 👇\n\nFuente: ESPN y N+\n#futbol #11records #ClubAmerica #LigaMX #SantiagoBaños",
     "titulo_youtube": "¡Santiago Baños se va del América tras casi 10 años y cuatro ligas!",
-    "etiquetas": ["Club América", "Santiago Baños", "Liga MX", "tricampeonato", "Henry Martín", "André Jardine", "fútbol"]
+    "etiquetas": [
+      "Club América",
+      "Santiago Baños",
+      "Liga MX",
+      "tricampeonato",
+      "Henry Martín",
+      "Álvaro Fidalgo",
+      "fútbol"
+    ]
   },
   "fuente": "https://www.espn.com.mx/futbol/mexico/nota/_/id/17666443/america-santiago-banos-queda-fuera-liga-mx"
 }
