@@ -55,7 +55,7 @@
       "momento": "Toney"
     },
     {
-      "buscar": "Cristiano Ronaldo 2024",
+      "buscar": "Cristiano Ronaldo 2023",
       "debe": [
         "Cristiano",
         "Ronaldo"
@@ -63,7 +63,7 @@
       "momento": "Cristiano,"
     },
     {
-      "buscar": "Sadio Mané Al Nassr",
+      "buscar": "",
       "debe": [
         "Mane"
       ],
