@@ -113,3 +113,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-23-01: anri
 2026-12-23-02: kuweit, nasser, ajli, gamdi, yoao, felix, touni
 2026-12-23-02: kuweit, ajli, gamdi, yoao, felix, touni, mane
+2026-12-23-02: nasser, ajli, gamdi, yoao, felix, touni
