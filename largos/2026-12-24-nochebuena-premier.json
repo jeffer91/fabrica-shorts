@@ -1,0 +1,334 @@
+{
+ "id": "2026-12-24-nochebuena-premier",
+ "voz": "voces/2026-12-24-nochebuena-premier.json",
+ "fecha_corta": "24 DIC",
+ "titulo": "Perdió en Nochebuena… y mira dónde está hoy Pochettino",
+ "miniatura": {
+  "imagen": {
+   "buscar": "",
+   "debe": [],
+   "wiki": "Mauricio Pochettino"
+  },
+  "lineas": [
+   "PERDIÓ EN",
+   "NOCHEBUENA"
+  ],
+  "linea_dorada": "¿Y HOY?"
+ },
+ "escenas": [
+  {
+   "rotulo": "UN DÍA COMO HOY · 24 DE DICIEMBRE",
+   "imagenes": [
+    {
+     "buscar": "Molineux Stadium",
+     "debe": [
+      "Molineux"
+     ],
+     "wiki": "Molineux Stadium"
+    },
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Mauricio Pochettino"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "dato",
+    "numero": 2,
+    "texto": "PARTIDOS DE PREMIER EN NOCHEBUENA",
+    "sub": "EN TODA LA HISTORIA",
+    "en": [
+     0.3,
+     0.75
+    ]
+   }
+  },
+  {
+   "rotulo": "MOLINEUX · NOCHEBUENA DE 2023",
+   "imagenes": [
+    {
+     "buscar": "Molineux Stadium",
+     "debe": [
+      "Molineux"
+     ],
+     "wiki": "Molineux Stadium"
+    },
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Mauricio Pochettino"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "versus",
+    "a": "WOLVES",
+    "b": "CHELSEA",
+    "detalle": "PREMIER LEAGUE · 24 DIC 2023",
+    "en": [
+     0.2,
+     0.6
+    ]
+   }
+  },
+  {
+   "rotulo": "LA OTRA NOCHEBUENA · 1995",
+   "imagenes": [
+    {
+     "buscar": "Elland Road stadium",
+     "debe": [
+      "Elland"
+     ],
+     "wiki": "Elland Road"
+    },
+    {
+     "buscar": "Old Trafford stadium",
+     "debe": [
+      "Trafford"
+     ],
+     "wiki": "Old Trafford"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "LEEDS",
+    "visita": "MAN. UNITED",
+    "gl": 3,
+    "gv": 1,
+    "goles": [],
+    "detalle": "24 DE DICIEMBRE DE 1995",
+    "en": [
+     0.3,
+     0.8
+    ]
+   }
+  },
+  {
+   "rotulo": "STERLING, MANO A MANO",
+   "imagenes": [
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Raheem Sterling"
+    },
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "José Sá"
+    }
+   ]
+  },
+  {
+   "rotulo": "MINUTO 51 · GOL DE LEMINA",
+   "imagenes": [
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Pablo Sarabia"
+    },
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Mario Lemina"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "WOLVES",
+    "visita": "CHELSEA",
+    "gl": 1,
+    "gv": 0,
+    "goles": [
+     {
+      "min": "51",
+      "jugador": "LEMINA",
+      "lado": "L",
+      "dice": "uno a cero"
+     }
+    ],
+    "detalle": "MINUTO 51",
+    "en": [
+     0.6,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "DEBUTA NKUNKU EN LA PREMIER",
+   "imagenes": [
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Christopher Nkunku"
+    },
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Toti Gomes"
+    }
+   ]
+  },
+  {
+   "rotulo": "LOCURA EN EL DESCUENTO",
+   "imagenes": [
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Matt Doherty"
+    },
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Raheem Sterling"
+    },
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Christopher Nkunku"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "marcador",
+    "local": "WOLVES",
+    "visita": "CHELSEA",
+    "gl": 2,
+    "gv": 1,
+    "goles": [
+     {
+      "min": "51",
+      "jugador": "LEMINA",
+      "lado": "L"
+     },
+     {
+      "min": "90+3",
+      "jugador": "DOHERTY",
+      "lado": "L",
+      "dice": "dos a cero"
+     },
+     {
+      "min": "90+6",
+      "jugador": "NKUNKU",
+      "lado": "V",
+      "dice": "dos a uno"
+     }
+    ],
+    "detalle": "TIEMPO AÑADIDO",
+    "en": [
+     0.3,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "LA NAVIDAD MÁS AMARGA",
+   "imagenes": [
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Mauricio Pochettino"
+    },
+    {
+     "buscar": "Stamford Bridge stadium",
+     "debe": [
+      "Stamford"
+     ],
+     "wiki": "Stamford Bridge (stadium)"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "dato",
+    "numero": 19,
+    "texto": "DERROTAS DEL CHELSEA EN 2023",
+    "sub": "NADIE PERDIÓ MÁS EN LA PREMIER",
+    "en": [
+     0.5,
+     1.0
+    ]
+   }
+  },
+  {
+   "rotulo": "EL FÚTBOL DA VUELTAS",
+   "imagenes": [
+    {
+     "buscar": "Cole Palmer Chelsea",
+     "debe": [
+      "Palmer",
+      "Chelsea"
+     ],
+     "wiki": "Cole Palmer"
+    },
+    {
+     "buscar": "Molineux Stadium",
+     "debe": [
+      "Molineux"
+     ],
+     "wiki": "Molineux Stadium"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "titulo",
+    "texto": "CAMPEÓN DEL MUNDO",
+    "sub": "CHELSEA · MUNDIAL DE CLUBES 2025",
+    "en": [
+     0.15,
+     0.5
+    ]
+   }
+  },
+  {
+   "rotulo": "Y HOY…",
+   "imagenes": [
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Christopher Nkunku"
+    },
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Mauricio Pochettino"
+    },
+    {
+     "buscar": "Old Trafford stadium",
+     "debe": [
+      "Trafford"
+     ],
+     "wiki": "Old Trafford"
+    },
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Matheus Cunha"
+    }
+   ]
+  },
+  {
+   "rotulo": "¿FÚTBOL EN NOCHEBUENA?",
+   "imagenes": [
+    {
+     "buscar": "Molineux Stadium",
+     "debe": [
+      "Molineux"
+     ],
+     "wiki": "Molineux Stadium"
+    },
+    {
+     "buscar": "",
+     "debe": [],
+     "wiki": "Mauricio Pochettino"
+    }
+   ],
+   "tarjeta": {
+    "tipo": "encuesta",
+    "titulo": "¿FÚTBOL EN NOCHEBUENA?",
+    "opciones": [
+     "SÍ, QUE SE JUEGUE",
+     "NO, ES DE LA FAMILIA"
+    ],
+    "en": [
+     0.1,
+     0.7
+    ]
+   }
+  }
+ ]
+}
