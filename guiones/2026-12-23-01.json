@@ -2,7 +2,7 @@
   "id": "2026-12-23-01",
   "titular": "¡Santiago Baños se va del América!",
   "gancho": "¡Casi diez años y cuatro ligas! Santiago Baños ya no es presidente deportivo del América.",
-  "desarrollo": "Lo confirmó el propio club, con un comunicado oficial. Baños llegó en 2017, y ojo, en su etapa llegó el famoso tricampeonato, con Henry Martín, Álvaro Fidalgo y Luis Malagón. Pero el club vive una reestructuración, y él había perdido poder en las decisiones. ¿Y sabes qué le quedó pendiente? ¡La Concachampions, su gran deuda!",
+  "desarrollo": "Lo confirmó el propio club, con un comunicado oficial. Baños llegó en 2017, y ojo, en su etapa llegó el famoso tricampeonato, con figuras como Henry Martín y Julián Quiñones. Pero el club vive una reestructuración, y él había perdido poder en las decisiones. ¿Y sabes qué le quedó pendiente? ¡La Concachampions, su gran deuda!",
   "cierre": "¿Fue el mejor directivo del América? Comenta y sigue a 11 Records, porque cuatro ligas no se olvidan.",
   "comentario": "¿Baños fue el mejor directivo del América?",
   "imagenes": [
@@ -12,7 +12,6 @@
         "Estadio",
         "Azteca"
       ],
-      "wiki": "Estadio Azteca",
       "momento": "Casi"
     },
     {
@@ -24,16 +23,15 @@
       "momento": "Santiago"
     },
     {
-      "buscar": "Estadio Ciudad de los Deportes",
+      "buscar": "",
       "debe": [
-        "Ciudad",
-        "Deportes"
+        "Azteca"
       ],
-      "wiki": "Estadio Ciudad de los Deportes",
+      "wiki": "Estadio Azteca",
       "momento": "comunicado"
     },
     {
-      "buscar": "Henry Martín América",
+      "buscar": "",
       "debe": [
         "Henry",
         "Martin"
@@ -42,34 +40,38 @@
       "momento": "Henry"
     },
     {
-      "buscar": "Álvaro Fidalgo",
+      "buscar": "",
       "debe": [
-        "Fidalgo"
+        "Quiñones"
       ],
-      "wiki": "Álvaro Fidalgo",
-      "momento": "Fidalgo"
+      "wiki": "Julián Quiñones",
+      "momento": "Quiñones"
     },
     {
-      "buscar": "Luis Malagón",
+      "buscar": "",
       "debe": [
-        "Malagon"
+        "Ciudad",
+        "Deportes"
       ],
-      "wiki": "Luis Malagón",
-      "momento": "Malagón"
-    },
-    {
-      "buscar": "Estadio Azteca interior",
-      "debe": [
-        "Azteca"
-      ],
+      "wiki": "Estadio Ciudad de los Deportes",
       "momento": "reestructuración"
     },
     {
-      "buscar": "Concacaf Champions Cup",
+      "buscar": "",
       "debe": [
         "Concacaf"
       ],
+      "wiki": "CONCACAF Champions Cup",
       "momento": "Concachampions"
+    },
+    {
+      "buscar": "Henry Martín Club América",
+      "debe": [
+        "Henry",
+        "Martin",
+        "America"
+      ],
+      "momento": "directivo"
     }
   ],
   "publicacion": {
@@ -81,7 +83,7 @@
       "Liga MX",
       "tricampeonato",
       "Henry Martín",
-      "Álvaro Fidalgo",
+      "Julián Quiñones",
       "fútbol"
     ]
   },
