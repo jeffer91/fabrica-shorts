@@ -22,18 +22,11 @@
       "momento": "Diego"
     },
     {
-      "buscar": "Diego Simeone Atlético Madrid 2024",
+      "buscar": "Vicente Calderon stadium",
       "debe": [
-        "Simeone"
+        "Calderon"
       ],
-      "momento": "Simeone"
-    },
-    {
-      "buscar": "Metropolitano Stadium Madrid",
-      "debe": [
-        "Metropolitano"
-      ],
-      "wiki": "Metropolitano Stadium",
+      "wiki": "Vicente Calderón Stadium",
       "momento": "Atlético"
     },
     {
@@ -69,7 +62,7 @@
       "momento": "Camp"
     },
     {
-      "buscar": "Estadio Metropolitano Atlético de Madrid",
+      "buscar": "Metropolitano Stadium Madrid",
       "debe": [
         "Metropolitano"
       ],
