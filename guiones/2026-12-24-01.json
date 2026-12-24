@@ -53,18 +53,18 @@
       "momento": "Bernabéu"
     },
     {
-      "buscar": "Camp Nou stadium Barcelona",
+      "buscar": "Camp Nou stadium interior",
       "debe": [
         "Camp",
         "Nou"
       ],
-      "wiki": "Camp Nou",
       "momento": "Camp"
     },
     {
-      "buscar": "Metropolitano Stadium Madrid",
+      "buscar": "Estadio Metropolitano Atlético de Madrid 2022",
       "debe": [
-        "Metropolitano"
+        "Metropolitano",
+        "2022"
       ],
       "wiki": "Metropolitano Stadium",
       "momento": "ochocientos"
