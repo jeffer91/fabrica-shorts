@@ -16,12 +16,11 @@
       "momento": "Quinientos"
     },
     {
-      "buscar": "Camp Nou stadium Barcelona",
+      "buscar": "Estadi Olimpic Lluis Companys Barcelona stadium",
       "debe": [
-        "Camp",
-        "Nou"
+        "Olimpic"
       ],
-      "wiki": "Camp Nou",
+      "wiki": "Estadi Olímpic Lluís Companys",
       "momento": "Barça"
     },
     {
