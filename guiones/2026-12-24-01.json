@@ -2,7 +2,7 @@
   "id": "2026-12-24-01",
   "titular": "¡Simeone cumple quince años en el Atlético!",
   "gancho": "¡Quince años en el mismo banquillo! En el fútbol de hoy, eso es casi imposible.",
-  "desarrollo": "Un 23 de diciembre de 2011, Diego Simeone llegó al Atlético de Madrid. Debutó con un cero a cero en Málaga. ¿Y sabes qué vino después? Ocho títulos: dos Ligas, dos Europa League, una Copa del Rey, dos Supercopas de Europa y una de España. Suma ochocientos veinticinco partidos y cuatrocientas ochenta y cinco victorias, récords del club. Ojo, su contrato vence en junio de 2027.",
+  "desarrollo": "Un 23 de diciembre de 2011, Diego Simeone llegó al Atlético de Madrid. ¿Y sabes qué vino después? Ocho títulos. Ganó la Europa League en Bucarest, la Copa del Rey en el Bernabéu y una Liga en el Camp Nou. Suma ochocientos veinticinco partidos y cuatrocientas ochenta y cinco victorias, récords del club. Ojo, su contrato vence en junio de 2027.",
   "cierre": "¿Habrá Cholo para rato? Comenta y sigue a 11 Records, porque quince años no se cumplen todos los días.",
   "comentario": "¿Simeone debe renovar o ya es hora de un cambio en el Atlético?",
   "imagenes": [
@@ -15,7 +15,7 @@
       "momento": "Quince"
     },
     {
-      "buscar": "Cholo Simeone",
+      "buscar": "Simeone Laureus",
       "debe": [
         "Simeone"
       ],
@@ -30,49 +30,43 @@
       "momento": "Atlético"
     },
     {
-      "buscar": "La Rosaleda stadium Malaga",
+      "buscar": "",
       "debe": [
-        "Rosaleda"
+        "Arena"
       ],
-      "wiki": "La Rosaleda Stadium",
-      "momento": "Málaga"
-    },
-    {
-      "buscar": "Diego Simeone",
-      "debe": [
-        "Diego",
-        "Simeone"
-      ],
-      "momento": "Ocho"
+      "wiki": "Arena Națională",
+      "momento": "Bucarest"
     },
     {
       "buscar": "",
       "debe": [
-        "Europa"
+        "Bernabeu"
       ],
-      "wiki": "UEFA Europa League",
-      "momento": "Europa"
+      "wiki": "Santiago Bernabéu Stadium",
+      "momento": "Bernabéu"
     },
     {
-      "buscar": "Simeone Atlético de Madrid",
+      "buscar": "",
       "debe": [
-        "Simeone"
+        "Camp",
+        "Nou"
+      ],
+      "wiki": "Camp Nou",
+      "momento": "Camp"
+    },
+    {
+      "buscar": "Metropolitano Stadium Atletico Madrid",
+      "debe": [
+        "Metropolitano"
       ],
       "momento": "ochocientos"
     },
     {
-      "buscar": "Simeone Laureus",
+      "buscar": "Diego Simeone Atlético Madrid 2024",
       "debe": [
         "Simeone"
       ],
       "momento": "contrato"
-    },
-    {
-      "buscar": "Cholo Simeone Laureus",
-      "debe": [
-        "Simeone"
-      ],
-      "momento": "Habrá"
     }
   ],
   "publicacion": {
