@@ -46,7 +46,7 @@
       "momento": "Bernabéu"
     },
     {
-      "buscar": "",
+      "buscar": "Camp Nou stadium Barcelona",
       "debe": [
         "Camp",
         "Nou"
@@ -62,7 +62,7 @@
       "momento": "ochocientos"
     },
     {
-      "buscar": "Diego Simeone Atlético Madrid 2024",
+      "buscar": "Simeone Laureus 2024",
       "debe": [
         "Simeone"
       ],
