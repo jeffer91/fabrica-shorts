@@ -22,6 +22,13 @@
       "momento": "Diego"
     },
     {
+      "buscar": "Diego Simeone Atlético Madrid 2024",
+      "debe": [
+        "Simeone"
+      ],
+      "momento": "Simeone"
+    },
+    {
       "buscar": "Metropolitano Stadium Madrid",
       "debe": [
         "Metropolitano"
@@ -30,15 +37,22 @@
       "momento": "Atlético"
     },
     {
-      "buscar": "",
+      "buscar": "Arena Nationala Bucharest",
       "debe": [
         "Arena"
       ],
       "wiki": "Arena Națională",
+      "momento": "Europa"
+    },
+    {
+      "buscar": "Arena Nationala stadium",
+      "debe": [
+        "Nationala"
+      ],
       "momento": "Bucarest"
     },
     {
-      "buscar": "",
+      "buscar": "Santiago Bernabeu stadium",
       "debe": [
         "Bernabeu"
       ],
@@ -55,18 +69,12 @@
       "momento": "Camp"
     },
     {
-      "buscar": "Metropolitano Stadium Atletico Madrid",
+      "buscar": "Estadio Metropolitano Atlético de Madrid",
       "debe": [
         "Metropolitano"
       ],
+      "wiki": "Metropolitano Stadium",
       "momento": "ochocientos"
-    },
-    {
-      "buscar": "Simeone Laureus 2024",
-      "debe": [
-        "Simeone"
-      ],
-      "momento": "contrato"
     }
   ],
   "publicacion": {
