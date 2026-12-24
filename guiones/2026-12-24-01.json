@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-24-01",
+  "titular": "¡Simeone cumple quince años en el Atlético!",
+  "gancho": "¡Quince años en el mismo banquillo! En el fútbol de hoy, eso es casi imposible.",
+  "desarrollo": "Un 23 de diciembre de 2011, Diego Simeone llegó al Atlético de Madrid. Debutó con un cero a cero en Málaga. ¿Y sabes qué vino después? Ocho títulos: dos Ligas, dos Europa League, una Copa del Rey, dos Supercopas de Europa y una de España. Suma ochocientos veinticinco partidos y cuatrocientas ochenta y cinco victorias, récords del club. Ojo, su contrato vence en junio de 2027.",
+  "cierre": "¿Habrá Cholo para rato? Comenta y sigue a 11 Records, porque quince años no se cumplen todos los días.",
+  "comentario": "¿Simeone debe renovar o ya es hora de un cambio en el Atlético?",
+  "imagenes": [
+    {"buscar": "Diego Simeone Atlético Madrid 2025", "debe": ["Simeone"], "wiki": "Diego Simeone", "momento": "Quince"},
+    {"buscar": "Metropolitano Stadium Madrid", "debe": ["Metropolitano"], "wiki": "Metropolitano Stadium", "momento": "Atlético"},
+    {"buscar": "Diego Simeone Atlético Madrid 2012", "debe": ["Simeone"], "momento": "Diego"},
+    {"buscar": "La Rosaleda stadium Malaga", "debe": ["Rosaleda"], "wiki": "La Rosaleda Stadium", "momento": "Málaga"},
+    {"buscar": "Diego Simeone 2014", "debe": ["Simeone"], "momento": "Ocho"},
+    {"buscar": "Atlético Madrid Europa League 2018 final", "debe": ["Atletico", "2018"], "momento": "Europa"},
+    {"buscar": "Diego Simeone 2019", "debe": ["Simeone"], "momento": "ochocientos"},
+    {"buscar": "Diego Simeone 2023", "debe": ["Simeone"], "momento": "contrato"},
+    {"buscar": "Diego Simeone Atlético Madrid 2024", "debe": ["Simeone"], "momento": "Habrá"}
+  ],
+  "publicacion": {
+    "texto": "¡Quince años del Cholo en el Atlético! 🔴⚪\nDiego Simeone llegó un 23 de diciembre de 2011 y ya suma 825 partidos, 485 victorias y 8 títulos, todos récords del club.\n¿Renueva o se va en 2027? Te leo 👇\n\nFuente: Atlético de Madrid e Infobae\n#futbol #11records #Simeone #AtleticoDeMadrid #LaLiga",
+    "titulo_youtube": "¡15 años del Cholo Simeone en el Atlético! 8 títulos y 825 partidos",
+    "etiquetas": ["Diego Simeone", "Atlético de Madrid", "LaLiga", "Cholo Simeone", "Europa League", "fútbol"]
+  },
+  "fuente": "https://www.atleticodemadrid.com/noticias/se-cumplen-15-anos-de-simeone-al-frente-del-banquillo-rojiblanco"
+}
