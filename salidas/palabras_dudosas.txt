@@ -120,3 +120,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-24-01: bucarest
 2026-12-24-01: bucarest
 2026-12-24-01: bucarest
+2026-12-24-01: bucarest
