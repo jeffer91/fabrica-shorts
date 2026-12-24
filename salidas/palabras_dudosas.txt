@@ -116,3 +116,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-23-02: nasser, ajli, gamdi, yoao, felix, touni
 2026-12-24-01: cholo
 2026-12-24-01: cholo
+2026-12-24-01: bucarest
