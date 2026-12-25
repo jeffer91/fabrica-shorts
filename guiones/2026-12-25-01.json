@@ -32,11 +32,10 @@
       "momento": "Tottenham"
     },
     {
-      "buscar": "Senol Gunes Stadium Trabzon",
+      "buscar": "Trabzonspor",
       "debe": [
-        "Trabzon"
+        "Trabzonspor"
       ],
-      "wiki": "Şenol Güneş Sports Complex",
       "momento": "Trabzonspor"
     },
     {
@@ -56,28 +55,24 @@
       "momento": "Londres"
     },
     {
-      "buscar": "Richarlison Brazil national team",
-      "debe": [
-        "Richarlison",
-        "Brazil"
-      ],
-      "wiki": "Richarlison",
-      "momento": "Brasil"
-    },
-    {
-      "buscar": "Trabzonspor fans stadium",
-      "debe": [
-        "Trabzonspor"
-      ],
-      "wiki": "Trabzonspor",
-      "momento": "tercero"
-    },
-    {
-      "buscar": "Richarlison footballer",
+      "buscar": "Richarlison",
       "debe": [
         "Richarlison"
       ],
-      "wiki": "Richarlison",
+      "momento": "Brasil"
+    },
+    {
+      "buscar": "Mohamed Salah",
+      "debe": [
+        "Salah"
+      ],
+      "momento": "turca"
+    },
+    {
+      "buscar": "Richarlison Brasil",
+      "debe": [
+        "Richarlison"
+      ],
       "momento": "dupla"
     }
   ],
