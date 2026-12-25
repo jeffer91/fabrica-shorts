@@ -124,3 +124,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-24-02: masia
 2026-12-24-02: masia
 2026-12-25-01: trabzonspor, zerbi, richarlison
+2026-12-25-01: trabzonspor, zerbi, richarlison
