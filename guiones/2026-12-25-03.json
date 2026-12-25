@@ -6,20 +6,84 @@
   "cierre": "¿Será el técnico que le devuelva la gloria al Ídolo? Comenta y sigue a 11 Records.",
   "comentario": "¿Larriera saca campeón a Barcelona en 2027?",
   "imagenes": [
-    {"buscar": "Estadio Monumental Isidro Romero Carbo Guayaquil", "debe": ["Monumental"], "wiki": "Estadio Monumental Isidro Romero Carbo", "momento": "Ídolo"},
-    {"buscar": "Mauricio Larriera coach", "debe": ["Larriera"], "wiki": "Mauricio Larriera", "momento": "uruguayo"},
-    {"buscar": "Mauricio Larriera", "debe": ["Larriera"], "wiki": "Mauricio Larriera", "momento": "Larriera"},
-    {"buscar": "Pablo Trobbiani coach", "debe": ["Pablo", "Trobbiani"], "momento": "Trobbiani"},
-    {"buscar": "Estadio Campeón del Siglo Peñarol", "debe": ["Campeon", "Siglo"], "wiki": "Estadio Campeón del Siglo", "momento": "Peñarol"},
-    {"buscar": "Mauricio Larriera Peñarol 2021", "debe": ["Larriera"], "wiki": "Mauricio Larriera", "momento": "Sudamericana"},
-    {"buscar": "Estadio Alejandro Villanueva Alianza Lima", "debe": ["Villanueva"], "wiki": "Estadio Alejandro Villanueva", "momento": "Alianza"},
-    {"buscar": "Estadio Marcelo Bielsa Newell's Old Boys", "debe": ["Estadio", "Bielsa"], "wiki": "Estadio Marcelo Bielsa", "momento": "Newell's"},
-    {"buscar": "Estadio Monumental Isidro Romero Carbo Barcelona SC", "debe": ["Monumental"], "wiki": "Estadio Monumental Isidro Romero Carbo", "momento": "ojo"}
+    {
+      "buscar": "Estadio Monumental Guayaquil",
+      "debe": [
+        "Monumental"
+      ],
+      "wiki": "Estadio Monumental Isidro Romero Carbo",
+      "momento": "Ídolo"
+    },
+    {
+      "buscar": "Mauricio Larriera coach",
+      "debe": [
+        "Larriera"
+      ],
+      "wiki": "Mauricio Larriera",
+      "momento": "uruguayo"
+    },
+    {
+      "buscar": "Mauricio Larriera",
+      "debe": [
+        "Larriera"
+      ],
+      "wiki": "Mauricio Larriera",
+      "momento": "Larriera"
+    },
+    {
+      "buscar": "Estadio Campeón del Siglo Peñarol",
+      "debe": [
+        "Campeon",
+        "Siglo"
+      ],
+      "wiki": "Estadio Campeón del Siglo",
+      "momento": "Peñarol"
+    },
+    {
+      "buscar": "Mauricio Larriera Peñarol 2021",
+      "debe": [
+        "Larriera"
+      ],
+      "wiki": "Mauricio Larriera",
+      "momento": "Sudamericana"
+    },
+    {
+      "buscar": "Estadio Alejandro Villanueva Alianza Lima",
+      "debe": [
+        "Villanueva"
+      ],
+      "wiki": "Estadio Alejandro Villanueva",
+      "momento": "Alianza"
+    },
+    {
+      "buscar": "Estadio Marcelo Bielsa Newell's Old Boys",
+      "debe": [
+        "Estadio",
+        "Bielsa"
+      ],
+      "wiki": "Estadio Marcelo Bielsa",
+      "momento": "Newell's"
+    },
+    {
+      "buscar": "Estadio Monumental Banco Pichincha Barcelona Sporting Club",
+      "debe": [
+        "Monumental"
+      ],
+      "wiki": "Estadio Monumental Isidro Romero Carbo",
+      "momento": "ojo"
+    }
   ],
   "publicacion": {
     "texto": "¡Barcelona SC ya tiene nuevo DT! 🟡⚫\nEs oficial: el uruguayo Mauricio Larriera, campeón con Peñarol en 2021, dirigirá al Ídolo en 2027.\n¿Le devolverá la gloria? Te leo 👇\n\nFuente: Barcelona SC y Primicias\n#futbol #11records #BarcelonaSC #Larriera #LigaPro",
     "titulo_youtube": "¡Mauricio Larriera es el nuevo técnico de Barcelona SC! ¿Devolverá la gloria al Ídolo?",
-    "etiquetas": ["Barcelona SC", "Mauricio Larriera", "LigaPro", "Peñarol", "Ecuador", "fútbol"]
+    "etiquetas": [
+      "Barcelona SC",
+      "Mauricio Larriera",
+      "LigaPro",
+      "Peñarol",
+      "Ecuador",
+      "fútbol"
+    ]
   },
   "fuente": "https://www.barcelonasc.com.ec/2026/12/25/mauricio-larriera-nuevo-director-tecnico/"
 }
