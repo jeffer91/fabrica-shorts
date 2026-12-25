@@ -127,3 +127,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-25-01: trabzonspor, zerbi, richarlison
 2026-12-25-01: trabzonspor, zerbi, richarlison
 2026-12-25-02: olis
+2026-12-25-03: trobbiani, penarol
