@@ -137,3 +137,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-26-02: jal, iraola, soboslai, mac, alister, iguen, dei
 2026-12-26-02: jal, iraola, soboslai, mac, alister, iguen, dei
 2026-12-26-03: boxing, dei, everton, nilson
+2026-12-26-03: boxing, dei, everton, nilson
