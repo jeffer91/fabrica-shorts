@@ -15,14 +15,6 @@
       "momento": "Valía"
     },
     {
-      "buscar": "Kendry Paez Independiente del Valle",
-      "debe": [
-        "Kendry"
-      ],
-      "wiki": "Kendry Páez",
-      "momento": "Independiente"
-    },
-    {
       "buscar": "Stamford Bridge stadium Chelsea",
       "debe": [
         "Stamford"
@@ -47,12 +39,12 @@
       "momento": "River"
     },
     {
-      "buscar": "Kendry Paez Chelsea",
+      "buscar": "Cobham Training Centre Chelsea",
       "debe": [
-        "Kendry"
+        "Cobham"
       ],
-      "wiki": "Kendry Páez",
-      "momento": "diecinueve"
+      "wiki": "Cobham Training Centre",
+      "momento": "veintiuno"
     },
     {
       "buscar": "Xabi Alonso coach",
@@ -64,20 +56,12 @@
       "momento": "Xabi"
     },
     {
-      "buscar": "Kendry Paez Ecuador national team",
+      "buscar": "Kendry Paez Independiente del Valle",
       "debe": [
         "Kendry"
       ],
       "wiki": "Kendry Páez",
-      "momento": "enero"
-    },
-    {
-      "buscar": "Kendry Paez",
-      "debe": [
-        "Kendry"
-      ],
-      "wiki": "Kendry Páez",
-      "momento": "Comenta"
+      "momento": "cederlo"
     }
   ],
   "publicacion": {
