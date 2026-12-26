@@ -6,19 +6,87 @@
   "cierre": "¿Buen regalo o se quedó corto? Comenta y sigue a 11 Records, porque este argentino nació un 25 de diciembre.",
   "comentario": "¿Buendía merece volver a la Selección Argentina?",
   "imagenes": [
-    {"buscar": "Emiliano Buendia Aston Villa", "debe": ["Buendia"], "wiki": "Emiliano Buendía", "momento": "Nació"},
-    {"buscar": "Villa Park stadium Aston Villa", "debe": ["Villa", "Park"], "wiki": "Villa Park", "momento": "Aston"},
-    {"buscar": "Emiliano Buendia Aston Villa 2025", "debe": ["Buendia"], "wiki": "Emiliano Buendía", "momento": "Emiliano"},
-    {"buscar": "Emiliano Buendia Argentina national team", "debe": ["Buendia"], "wiki": "Emiliano Buendía", "momento": "argentino"},
-    {"buscar": "Carrow Road stadium Norwich", "debe": ["Carrow"], "wiki": "Carrow Road", "momento": "Norwich"},
-    {"buscar": "Emiliano Buendia Aston Villa goal celebration", "debe": ["Buendia"], "wiki": "Emiliano Buendía", "momento": "temporada"},
-    {"buscar": "Unai Emery Aston Villa", "debe": ["Emery"], "wiki": "Unai Emery", "momento": "Emery"},
-    {"buscar": "Emiliano Buendia Aston Villa 2026", "debe": ["Buendia"], "wiki": "Emiliano Buendía", "momento": "Comenta"}
+    {
+      "buscar": "Emiliano Buendia Aston Villa",
+      "debe": [
+        "Buendia"
+      ],
+      "wiki": "Emiliano Buendía",
+      "momento": "Nació"
+    },
+    {
+      "buscar": "Villa Park stadium Aston Villa",
+      "debe": [
+        "Villa",
+        "Park"
+      ],
+      "wiki": "Villa Park",
+      "momento": "Aston"
+    },
+    {
+      "buscar": "Emiliano Buendia",
+      "debe": [
+        "Buendia"
+      ],
+      "wiki": "Emiliano Buendía",
+      "momento": "Emiliano"
+    },
+    {
+      "buscar": "Emiliano Buendia Argentina 2021",
+      "debe": [
+        "Buendia"
+      ],
+      "momento": "argentino"
+    },
+    {
+      "buscar": "Emiliano Buendia Norwich City",
+      "debe": [
+        "Buendia"
+      ],
+      "momento": "Norwich"
+    },
+    {
+      "buscar": "Emilano Buendia April 2026",
+      "debe": [
+        "Buendia"
+      ],
+      "momento": "temporada"
+    },
+    {
+      "buscar": "Aston Villa Europa League Freiburg final 2026",
+      "debe": [
+        "Villa"
+      ],
+      "momento": "Europa"
+    },
+    {
+      "buscar": "Unai Emery Aston Villa",
+      "debe": [
+        "Emery"
+      ],
+      "wiki": "Unai Emery",
+      "momento": "Emery"
+    },
+    {
+      "buscar": "Emiliano Buendia Aston Villa",
+      "debe": [
+        "Buendia"
+      ],
+      "wiki": "Emiliano Buendía",
+      "momento": "Comenta"
+    }
   ],
   "publicacion": {
     "texto": "¡El mejor regalo de cumpleaños! 🎁\nEmiliano Buendía cumplió 30 años en Navidad y renovó con el Aston Villa hasta 2029.\n¿Buen regalo o se quedó corto? Te leo 👇\n\nFuente: ESPN y La Nación\n#futbol #11records #AstonVilla #Buendia #PremierLeague",
     "titulo_youtube": "¡Buendía cumplió 30 en Navidad y el Aston Villa le regaló una renovación hasta 2029!",
-    "etiquetas": ["Aston Villa", "Emiliano Buendía", "Premier League", "Argentina", "Unai Emery", "fútbol"]
+    "etiquetas": [
+      "Aston Villa",
+      "Emiliano Buendía",
+      "Premier League",
+      "Argentina",
+      "Unai Emery",
+      "fútbol"
+    ]
   },
   "fuente": "https://www.espn.com.uy/futbol/inglaterra/nota/_/id/17675629/buendia-aston-villa-renovacion-contrato-2029-premier-league"
 }
