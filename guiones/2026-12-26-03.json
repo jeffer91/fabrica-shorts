@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-26-03",
+  "titular": "¡Nilson Angulo tumba al Everton en Boxing Day!",
+  "gancho": "¡Un ecuatoriano le arruinó el Boxing Day al Everton! Se llama Nilson Angulo.",
+  "desarrollo": "Mira lo que pasó. El Sunderland visitó al Everton de David Moyes, en Liverpool. Minuto cuarenta y uno, saque de banda, la pelota queda cerca del área, y Angulo le pega de primera, con la derecha. ¡Golazo! En el segundo tiempo, Noah Sadiki sentenció con un remate desde fuera del área. Dos a cero, y tres puntos de oro para el Sunderland.",
+  "cierre": "Sigue a 11 Records para no perderte nada. Ahora dime, ¿quién fue el héroe del Boxing Day?",
+  "comentario": "¿Nilson Angulo será figura de Ecuador en la Premier?",
+  "imagenes": [
+    {"buscar": "Nilson Angulo Sunderland", "debe": ["Angulo"], "wiki": "Nilson Angulo", "momento": "ecuatoriano"},
+    {"buscar": "Everton FC crest stadium", "debe": ["Everton"], "wiki": "Everton F.C.", "momento": "Everton"},
+    {"buscar": "Nilson Angulo Ecuador national team", "debe": ["Nilson", "Angulo"], "wiki": "Nilson Angulo", "momento": "Nilson"},
+    {"buscar": "Stadium of Light Sunderland", "debe": ["Stadium", "Light"], "wiki": "Stadium of Light", "momento": "Sunderland"},
+    {"buscar": "David Moyes manager Everton 2025", "debe": ["Moyes"], "wiki": "David Moyes", "momento": "Moyes"},
+    {"buscar": "Nilson Angulo Anderlecht", "debe": ["Angulo"], "wiki": "Nilson Angulo", "momento": "Angulo"},
+    {"buscar": "Noah Sadiki footballer Sunderland", "debe": ["Sadiki"], "wiki": "Noah Sadiki", "momento": "Sadiki"},
+    {"buscar": "Sunderland AFC Stadium of Light", "debe": ["Sunderland"], "wiki": "Sunderland A.F.C.", "momento": "oro"}
+  ],
+  "publicacion": {
+    "texto": "¡Golazo ecuatoriano en el Boxing Day! 🇪🇨⚽\nNilson Angulo abrió el marcador de primera y el Sunderland le ganó 2-0 al Everton de David Moyes. Noah Sadiki sentenció desde fuera del área.\n¿Angulo será figura de Ecuador en la Premier? Te leo 👇\n\nFuente: El Comercio y El Universo\n#futbol #11records #NilsonAngulo #Sunderland #PremierLeague",
+    "titulo_youtube": "¡Un ecuatoriano le arruinó el Boxing Day al Everton! Golazo de Nilson Angulo",
+    "etiquetas": ["Nilson Angulo", "Sunderland", "Everton", "Premier League", "Boxing Day", "Ecuador", "Noah Sadiki", "fútbol"]
+  },
+  "fuente": "https://www.elcomercio.com/deportes/futbol/nilson-angulo-sunderland-everton-boxing-gol/"
+}
