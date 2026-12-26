@@ -134,3 +134,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-26-04: paez, transfermarkt, chelsi, chabi, kendry
 2026-12-26-04: transfermarkt, chelsi, chabi, kendry
 2026-12-26-04: paez, transfermarkt, chelsi, chabi
+2026-12-26-02: jal, iraola, soboslai, mac, alister, iguen, dei
