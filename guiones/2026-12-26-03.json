@@ -15,14 +15,6 @@
       "momento": "ecuatoriano"
     },
     {
-      "buscar": "Everton Stadium Bramley-Moore Dock",
-      "debe": [
-        "Bramley"
-      ],
-      "wiki": "Hill Dickinson Stadium",
-      "momento": "Everton"
-    },
-    {
       "buscar": "Stadium of Light Sunderland",
       "debe": [
         "Stadium",
@@ -40,8 +32,9 @@
       "momento": "Moyes"
     },
     {
-      "buscar": "Nilson Angulo Anderlecht",
+      "buscar": "Nilson Angulo",
       "debe": [
+        "Nilson",
         "Angulo"
       ],
       "wiki": "Nilson Angulo",
