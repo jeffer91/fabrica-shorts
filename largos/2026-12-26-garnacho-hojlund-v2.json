@@ -1,0 +1,431 @@
+{
+  "id": "2026-12-26-garnacho-hojlund-v2",
+  "voz": "voces/2026-12-26-garnacho-hojlund-v2.json",
+  "titulo": "De 0-2 a 3-2: la remontada de Garnacho… que hoy juega en el Villa",
+  "escenas": [
+    {
+      "rotulo": "UN DÍA COMO HOY · 26 DE DICIEMBRE",
+      "tarjeta": {
+        "en": [
+          0.25,
+          0.7
+        ],
+        "sub": "RASMUS HØJLUND",
+        "tipo": "dato",
+        "texto": "PARTIDOS DE PREMIER SIN MARCAR",
+        "numero": 14
+      },
+      "imagenes": [
+        {
+          "debe": [
+            "Trafford"
+          ],
+          "wiki": "Old Trafford",
+          "buscar": "Old Trafford stadium"
+        },
+        {
+          "debe": [
+            "Hojlund"
+          ],
+          "wiki": "Rasmus Højlund",
+          "buscar": "Rasmus Hojlund Manchester United"
+        }
+      ]
+    },
+    {
+      "rotulo": "BOXING DAY · OLD TRAFFORD 2023",
+      "tarjeta": {
+        "a": "MAN. UNITED",
+        "b": "ASTON VILLA",
+        "en": [
+          0.2,
+          0.6
+        ],
+        "tipo": "versus",
+        "detalle": "PREMIER LEAGUE · 26 DIC 2023"
+      },
+      "imagenes": [
+        {
+          "debe": [
+            "Trafford"
+          ],
+          "wiki": "Old Trafford",
+          "buscar": "Old Trafford stadium"
+        },
+        {
+          "debe": [
+            "Hag"
+          ],
+          "wiki": "Erik ten Hag",
+          "buscar": "Erik ten Hag Manchester United"
+        },
+        {
+          "debe": [
+            "Emery"
+          ],
+          "wiki": "Unai Emery",
+          "buscar": "Unai Emery Aston Villa"
+        }
+      ]
+    },
+    {
+      "rotulo": "EL NUEVE QUE NO MARCABA",
+      "tarjeta": {
+        "en": [
+          0.35,
+          0.9
+        ],
+        "nota": "ANTES DE ESTE PARTIDO",
+        "tipo": "tabla",
+        "filas": [
+          [
+            "CHAMPIONS",
+            "5 GOLES",
+            ""
+          ],
+          [
+            "PREMIER",
+            "0 GOLES",
+            "14 PARTIDOS"
+          ]
+        ],
+        "titulo": "HØJLUND 2023-24 (HASTA EL 26 DIC)"
+      },
+      "imagenes": [
+        {
+          "debe": [
+            "Hojlund"
+          ],
+          "wiki": "Rasmus Højlund",
+          "buscar": "Rasmus Hojlund Manchester United"
+        },
+        {
+          "debe": [
+            "Hojlund"
+          ],
+          "buscar": "Rasmus Hojlund Atalanta"
+        }
+      ]
+    },
+    {
+      "rotulo": "EL VILLA GOLPEA PRIMERO",
+      "tarjeta": {
+        "en": [
+          0.4,
+          1.0
+        ],
+        "gl": 0,
+        "gv": 2,
+        "tipo": "marcador",
+        "goles": [
+          {
+            "min": "1T",
+            "lado": "V",
+            "jugador": "MCGINN"
+          },
+          {
+            "min": "1T",
+            "dice": "dos a cero",
+            "lado": "V",
+            "jugador": "DENDONCKER"
+          }
+        ],
+        "local": "MAN. UNITED",
+        "visita": "ASTON VILLA",
+        "detalle": "DESCANSO"
+      },
+      "imagenes": [
+        {
+          "debe": [
+            "McGinn"
+          ],
+          "wiki": "John McGinn",
+          "buscar": "John McGinn Aston Villa"
+        },
+        {
+          "debe": [
+            "Dendoncker"
+          ],
+          "wiki": "Leander Dendoncker",
+          "buscar": "Leander Dendoncker"
+        }
+      ]
+    },
+    {
+      "rotulo": "MINUTO 59 · APARECE GARNACHO",
+      "tarjeta": {
+        "en": [
+          0.55,
+          1.0
+        ],
+        "gl": 1,
+        "gv": 2,
+        "tipo": "marcador",
+        "goles": [
+          {
+            "min": "59",
+            "dice": "dos a uno",
+            "lado": "L",
+            "jugador": "GARNACHO"
+          }
+        ],
+        "local": "MAN. UNITED",
+        "visita": "ASTON VILLA",
+        "detalle": "MINUTO 59"
+      },
+      "imagenes": [
+        {
+          "debe": [
+            "Garnacho"
+          ],
+          "wiki": "Alejandro Garnacho",
+          "buscar": "Alejandro Garnacho Manchester United"
+        },
+        {
+          "debe": [
+            "Rashford"
+          ],
+          "wiki": "Marcus Rashford",
+          "buscar": "Marcus Rashford Manchester United"
+        }
+      ]
+    },
+    {
+      "rotulo": "MINUTO 71 · DOBLETE",
+      "tarjeta": {
+        "en": [
+          0.4,
+          1.0
+        ],
+        "gl": 2,
+        "gv": 2,
+        "tipo": "marcador",
+        "goles": [
+          {
+            "min": "59",
+            "lado": "L",
+            "jugador": "GARNACHO"
+          },
+          {
+            "min": "71",
+            "dice": "dos a dos",
+            "lado": "L",
+            "jugador": "GARNACHO"
+          }
+        ],
+        "local": "MAN. UNITED",
+        "visita": "ASTON VILLA",
+        "detalle": "MINUTO 71"
+      },
+      "imagenes": [
+        {
+          "debe": [
+            "Garnacho"
+          ],
+          "wiki": "Alejandro Garnacho",
+          "buscar": "Alejandro Garnacho Manchester United"
+        },
+        {
+          "debe": [
+            "Martinez"
+          ],
+          "wiki": "Emiliano Martínez",
+          "buscar": "Emiliano Martinez Aston Villa goalkeeper"
+        }
+      ]
+    },
+    {
+      "rotulo": "MINUTO 82 · ¡POR FIN, HØJLUND!",
+      "tarjeta": {
+        "en": [
+          0.35,
+          1.0
+        ],
+        "gl": 3,
+        "gv": 2,
+        "tipo": "marcador",
+        "goles": [
+          {
+            "min": "59",
+            "lado": "L",
+            "jugador": "GARNACHO"
+          },
+          {
+            "min": "71",
+            "lado": "L",
+            "jugador": "GARNACHO"
+          },
+          {
+            "min": "82",
+            "dice": "tres a dos",
+            "lado": "L",
+            "jugador": "HØJLUND"
+          }
+        ],
+        "local": "MAN. UNITED",
+        "visita": "ASTON VILLA",
+        "detalle": "FINAL"
+      },
+      "imagenes": [
+        {
+          "debe": [
+            "Hojlund"
+          ],
+          "wiki": "Rasmus Højlund",
+          "buscar": "Rasmus Hojlund Manchester United"
+        },
+        {
+          "debe": [
+            "Trafford"
+          ],
+          "wiki": "Old Trafford",
+          "buscar": "Old Trafford stadium"
+        }
+      ]
+    },
+    {
+      "rotulo": "REMONTADA COMPLETA",
+      "tarjeta": {
+        "en": [
+          0.1,
+          0.5
+        ],
+        "sub": "DEL 0-2 AL 3-2",
+        "tipo": "dato",
+        "texto": "MINUTOS PARA TRES GOLES",
+        "numero": 23
+      },
+      "imagenes": [
+        {
+          "debe": [
+            "Trafford"
+          ],
+          "wiki": "Old Trafford",
+          "buscar": "Old Trafford stadium"
+        },
+        {
+          "debe": [
+            "Hojlund"
+          ],
+          "wiki": "Rasmus Højlund",
+          "buscar": "Rasmus Hojlund Manchester United"
+        }
+      ]
+    },
+    {
+      "rotulo": "LOS TRES DEL FUTURO",
+      "imagenes": [
+        {
+          "debe": [
+            "Hojlund"
+          ],
+          "wiki": "Rasmus Højlund",
+          "buscar": "Rasmus Hojlund Manchester United"
+        },
+        {
+          "debe": [
+            "Garnacho"
+          ],
+          "wiki": "Alejandro Garnacho",
+          "buscar": "Alejandro Garnacho Manchester United"
+        },
+        {
+          "debe": [
+            "Mainoo"
+          ],
+          "wiki": "Kobbie Mainoo",
+          "buscar": "Kobbie Mainoo Manchester United"
+        }
+      ]
+    },
+    {
+      "rotulo": "Y HOY…",
+      "tarjeta": {
+        "en": [
+          0.55,
+          0.95
+        ],
+        "sub": "CEDIDO POR EL CHELSEA · 2026-27",
+        "tipo": "titulo",
+        "texto": "GARNACHO, AL ASTON VILLA"
+      },
+      "imagenes": [
+        {
+          "debe": [
+            "Hojlund"
+          ],
+          "wiki": "Rasmus Højlund",
+          "buscar": "Rasmus Hojlund Napoli"
+        },
+        {
+          "debe": [
+            "Maradona"
+          ],
+          "wiki": "Stadio Diego Armando Maradona",
+          "buscar": "Stadio Diego Armando Maradona"
+        },
+        {
+          "debe": [
+            "Garnacho"
+          ],
+          "wiki": "Alejandro Garnacho",
+          "buscar": "Alejandro Garnacho Manchester United"
+        },
+        {
+          "debe": [
+            "Villa",
+            "Park"
+          ],
+          "wiki": "Villa Park",
+          "buscar": "Villa Park stadium"
+        }
+      ]
+    },
+    {
+      "rotulo": "¿TÚ QUÉ DICES?",
+      "tarjeta": {
+        "en": [
+          0.1,
+          0.7
+        ],
+        "tipo": "encuesta",
+        "titulo": "¿QUÉ FUE MEJOR?",
+        "opciones": [
+          "EL DOBLETE DE GARNACHO",
+          "EL PRIMER GOL DE HØJLUND"
+        ]
+      },
+      "imagenes": [
+        {
+          "debe": [
+            "Garnacho"
+          ],
+          "wiki": "Alejandro Garnacho",
+          "buscar": "Alejandro Garnacho Manchester United"
+        },
+        {
+          "debe": [
+            "Hojlund"
+          ],
+          "wiki": "Rasmus Højlund",
+          "buscar": "Rasmus Hojlund Manchester United"
+        }
+      ]
+    }
+  ],
+  "miniatura": {
+    "imagen": {
+      "debe": [
+        "Garnacho"
+      ],
+      "wiki": "Alejandro Garnacho",
+      "buscar": "Alejandro Garnacho Manchester United"
+    },
+    "lineas": [
+      "DE 0-2",
+      "A 3-2"
+    ],
+    "linea_dorada": "¿Y HOY?"
+  },
+  "fecha_corta": "26 DIC"
+}
