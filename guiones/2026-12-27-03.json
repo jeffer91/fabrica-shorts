@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-27-03",
+  "titular": "¡Disasi frena al Arsenal en Selhurst Park!",
+  "gancho": "¡Un cabezazo al minuto ochenta le quitó dos puntos al líder Arsenal!",
+  "desarrollo": "En Selhurst Park, el Arsenal de Mikel Arteta dominó ante un Crystal Palace que pelea abajo. Al minuto setenta y uno, Odegaard filtró un pase y Kai Havertz definió. El VAR lo revisó, ¡y el gol valió! Pero diez minutos después, Kamada metió el balón al área y Axel Disasi empató de cabeza. Uno a uno. El Arsenal sigue líder, con cuatro puntos sobre el City.",
+  "cierre": "¿Le alcanza al Arsenal para ser campeón? Comenta y sigue a 11 Records. Todo cambió por un cabezazo.",
+  "comentario": "¿El Arsenal será campeón de la Premier esta temporada?",
+  "imagenes": [
+    {"buscar": "Axel Disasi Crystal Palace", "debe": ["Disasi"], "wiki": "Axel Disasi", "momento": "cabezazo"},
+    {"buscar": "Selhurst Park stadium Crystal Palace", "debe": ["Selhurst"], "wiki": "Selhurst Park", "momento": "Selhurst"},
+    {"buscar": "Mikel Arteta Arsenal manager 2025", "debe": ["Arteta"], "wiki": "Mikel Arteta", "momento": "Arteta"},
+    {"buscar": "Martin Odegaard Arsenal", "debe": ["Odegaard"], "wiki": "Martin Ødegaard", "momento": "Odegaard"},
+    {"buscar": "Kai Havertz Arsenal", "debe": ["Havertz"], "wiki": "Kai Havertz", "momento": "Havertz"},
+    {"buscar": "Daichi Kamada Crystal Palace", "debe": ["Kamada"], "wiki": "Daichi Kamada", "momento": "Kamada"},
+    {"buscar": "Axel Disasi Crystal Palace", "debe": ["Disasi"], "wiki": "Axel Disasi", "momento": "Disasi"},
+    {"buscar": "Emirates Stadium Arsenal", "debe": ["Emirates"], "wiki": "Emirates Stadium", "momento": "cuatro"},
+    {"buscar": "Mikel Arteta Arsenal", "debe": ["Arteta"], "wiki": "Mikel Arteta", "momento": "campeón"}
+  ],
+  "publicacion": {
+    "texto": "¡El líder dejó escapar dos puntos en Selhurst Park! ⚽🔴\nHavertz marcó para el Arsenal tras revisión del VAR, pero Axel Disasi empató de cabeza al minuto 80: Crystal Palace 1-1 Arsenal.\n¿Le alcanza al Arsenal para ser campeón? Te leo 👇\n\nFuente: 101 Great Goals y YSscores\n#futbol #11records #Arsenal #Havertz #PremierLeague",
+    "titulo_youtube": "¡Un cabezazo de Disasi frena al líder! Crystal Palace 1-1 Arsenal en la Premier",
+    "etiquetas": ["Arsenal", "Crystal Palace", "Kai Havertz", "Axel Disasi", "Mikel Arteta", "Premier League", "fútbol"]
+  },
+  "fuente": "https://www.101greatgoals.com/match-reports/crystal-palace-1-1-arsenal-report-result-goals/"
+}
