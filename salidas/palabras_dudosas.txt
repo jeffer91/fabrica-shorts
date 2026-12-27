@@ -141,3 +141,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-26-03: boxing, dei, everton, nilson
 2026-12-27-01: jalan, premier, donaruma, merfi, doku, maresca, siti
 2026-12-27-01: jalan, premier, donaruma, merfi, maresca, siti, records
+2026-12-27-02: old, traford, rashford, premier
