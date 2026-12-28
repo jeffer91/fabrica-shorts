@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-28-01",
+  "titular": "¡João Pedro vuelve con triplete ante Lampard!",
+  "gancho": "¡Dos meses sin ser titular, y volvió con tres goles!",
+  "desarrollo": "El brasileño João Pedro volvió tras su lesión, y en casa del Coventry de Frank Lampard, ídolo del Chelsea, hizo un triplete. Primero, al minuto siete. Luego, con pase de Cole Palmer. Y el tercero, servido por Morgan Rogers. Pero ojo, poco después salió tocado de la rodilla. ¿Y sabes qué dijo Xabi Alonso? Que es uno de los mejores delanteros del mundo. ¡Tres a uno, y el Chelsea sube al octavo lugar!",
+  "cierre": "¿Llegará sano al próximo partido? Comenta y sigue a 11 Records. Dos meses fuera, y tres goles.",
+  "comentario": "¿João Pedro es el mejor delantero de la Premier ahora mismo?",
+  "imagenes": [
+    {"buscar": "João Pedro Chelsea 2025", "debe": ["Pedro"], "wiki": "João Pedro (footballer, born 2001)", "momento": "goles"},
+    {"buscar": "João Pedro Chelsea forward", "debe": ["Pedro"], "wiki": "João Pedro (footballer, born 2001)", "momento": "João"},
+    {"buscar": "Frank Lampard Coventry City manager", "debe": ["Lampard"], "wiki": "Frank Lampard", "momento": "Lampard"},
+    {"buscar": "Coventry Building Society Arena stadium", "debe": ["Arena"], "wiki": "Coventry Building Society Arena", "momento": "triplete"},
+    {"buscar": "Cole Palmer Chelsea", "debe": ["Palmer"], "wiki": "Cole Palmer", "momento": "Palmer"},
+    {"buscar": "Morgan Rogers footballer", "debe": ["Morgan", "Rogers"], "wiki": "Morgan Rogers", "momento": "Rogers"},
+    {"buscar": "João Pedro Chelsea", "debe": ["Pedro"], "wiki": "João Pedro (footballer, born 2001)", "momento": "rodilla"},
+    {"buscar": "Xabi Alonso manager 2025", "debe": ["Alonso"], "wiki": "Xabi Alonso", "momento": "Xabi"},
+    {"buscar": "Stamford Bridge stadium Chelsea", "debe": ["Stamford"], "wiki": "Stamford Bridge (stadium)", "momento": "octavo"}
+  ],
+  "publicacion": {
+    "texto": "¡Volvió y la rompió! ⚽🔥\nJoão Pedro hizo triplete en su regreso como titular y el Chelsea de Xabi Alonso le ganó 3-1 al Coventry de Frank Lampard. Salió tocado de la rodilla.\n¿Es el mejor delantero de la Premier ahora mismo? Te leo 👇\n\nFuente: Sky Sports y Reuters\n#futbol #11records #Chelsea #JoaoPedro #PremierLeague",
+    "titulo_youtube": "¡Triplete de João Pedro en su regreso! Coventry 1-3 Chelsea ante Lampard",
+    "etiquetas": ["Chelsea", "João Pedro", "Coventry City", "Frank Lampard", "Xabi Alonso", "Premier League", "fútbol"]
+  },
+  "fuente": "https://www.skysports.com/football/news/13626808/coventry-1-3-chelsea-joao-pedro-marked-his-return-with-a-hat-trick-as-cole-palmer-also-starred-for-the-blues"
+}
