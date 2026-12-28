@@ -145,3 +145,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-27-03: selhurst, arteta, crystal, odegaard, kai, var
 2026-12-28-01: col, palmer, royers, chabi
 2026-12-28-01: col, palmer, royers, chabi
+2026-12-28-02: kilian, glob, soquer, auords, laliga, yamal, embape
