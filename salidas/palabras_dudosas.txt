@@ -147,3 +147,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-28-01: col, palmer, royers, chabi
 2026-12-28-02: kilian, glob, soquer, auords, laliga, yamal, embape
 2026-12-28-03: rayados, bournemouth
+2026-12-28-03: rayados, bournemouth, tri
