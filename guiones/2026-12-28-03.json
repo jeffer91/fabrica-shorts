@@ -6,20 +6,97 @@
   "cierre": "¿Será la figura de Rayados? Comenta y sigue a 11 Records, porque a este mexicano...",
   "comentario": "¿Julián Araujo triunfará en Rayados?",
   "imagenes": [
-    {"buscar": "Julian Araujo Barcelona 2023", "debe": ["Julian", "Araujo"], "wiki": "Julián Araujo", "momento": "Barcelona"},
-    {"buscar": "Celtic Park stadium Glasgow", "debe": ["Celtic", "Park"], "wiki": "Celtic Park", "momento": "Celtic"},
-    {"buscar": "Julian Araujo Mexico national team", "debe": ["Julian", "Araujo"], "wiki": "Julián Araujo", "momento": "Rayados"},
-    {"buscar": "Estadio BBVA Monterrey stadium", "debe": ["BBVA"], "wiki": "Estadio BBVA", "momento": "Monterrey"},
-    {"buscar": "Vitality Stadium Bournemouth Dean Court", "debe": ["Vitality"], "wiki": "Dean Court", "momento": "Bournemouth"},
-    {"buscar": "Julian Araujo Mexico 2023", "debe": ["Julian", "Araujo"], "wiki": "Julián Araujo", "momento": "Tri"},
-    {"buscar": "Julian Araujo LA Galaxy", "debe": ["Araujo", "Galaxy"], "wiki": "Julián Araujo", "momento": "Galaxy"},
-    {"buscar": "Estadio Gran Canaria Las Palmas stadium", "debe": ["Gran", "Canaria"], "wiki": "Estadio de Gran Canaria", "momento": "Palmas"},
-    {"buscar": "Estadio Hidalgo Pachuca stadium", "debe": ["Hidalgo"], "wiki": "Estadio Hidalgo", "momento": "Pachuca"}
+    {
+      "buscar": "Julian Araujo Barcelona 2023",
+      "debe": [
+        "Julian",
+        "Araujo"
+      ],
+      "wiki": "Julián Araujo",
+      "momento": "Barcelona"
+    },
+    {
+      "buscar": "Celtic Park stadium Glasgow",
+      "debe": [
+        "Celtic",
+        "Park"
+      ],
+      "wiki": "Celtic Park",
+      "momento": "Celtic"
+    },
+    {
+      "buscar": "Estadio BBVA Monterrey stadium",
+      "debe": [
+        "BBVA"
+      ],
+      "wiki": "Estadio BBVA",
+      "momento": "Rayados"
+    },
+    {
+      "buscar": "Dean Court Bournemouth stadium",
+      "debe": [
+        "Dean",
+        "Court"
+      ],
+      "wiki": "Dean Court",
+      "momento": "Bournemouth"
+    },
+    {
+      "buscar": "Estadio Azteca Mexico City stadium",
+      "debe": [
+        "Azteca"
+      ],
+      "wiki": "Estadio Azteca",
+      "momento": "Tri"
+    },
+    {
+      "buscar": "Dignity Health Sports Park LA Galaxy stadium",
+      "debe": [
+        "Dignity",
+        "Health"
+      ],
+      "wiki": "Dignity Health Sports Park",
+      "momento": "Galaxy"
+    },
+    {
+      "buscar": "Camp Nou stadium Barcelona",
+      "debe": [
+        "Camp",
+        "Nou"
+      ],
+      "wiki": "Camp Nou",
+      "momento": "Barça"
+    },
+    {
+      "buscar": "Estadio Gran Canaria Las Palmas stadium",
+      "debe": [
+        "Gran",
+        "Canaria"
+      ],
+      "wiki": "Estadio de Gran Canaria",
+      "momento": "Palmas"
+    },
+    {
+      "buscar": "Estadio Hidalgo Pachuca stadium",
+      "debe": [
+        "Hidalgo"
+      ],
+      "wiki": "Estadio Hidalgo",
+      "momento": "Pachuca"
+    }
   ],
   "publicacion": {
     "texto": "¡Lo fichó el Barcelona y ahora juega en Rayados! 🔥\nJulián Araujo llega cedido seis meses por el Bournemouth, con opción de compra, para el Clausura 2027.\n¿Triunfará en Monterrey? Te leo 👇\n\nFuente: ClaroSports\n#futbol #11records #Rayados #JulianAraujo #LigaMX",
     "titulo_youtube": "¡Lo fichó el Barcelona y ahora llega a Rayados! Julián Araujo, nuevo refuerzo de Monterrey",
-    "etiquetas": ["Julián Araujo", "Rayados", "Monterrey", "Liga MX", "Clausura 2027", "Bournemouth", "fútbol"]
+    "etiquetas": [
+      "Julián Araujo",
+      "Rayados",
+      "Monterrey",
+      "Liga MX",
+      "Clausura 2027",
+      "Bournemouth",
+      "fútbol"
+    ]
   },
   "fuente": "https://www.clarosports.com/futbol/liga-mx/rayados-hace-oficial-el-fichaje-de-julian-araujo/"
 }
