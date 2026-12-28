@@ -7,12 +7,11 @@
   "comentario": "¿João Pedro es el mejor delantero de la Premier ahora mismo?",
   "imagenes": [
     {"buscar": "João Pedro Chelsea 2025", "debe": ["Pedro"], "wiki": "João Pedro (footballer, born 2001)", "momento": "goles"},
-    {"buscar": "João Pedro Chelsea forward", "debe": ["Pedro"], "wiki": "João Pedro (footballer, born 2001)", "momento": "João"},
     {"buscar": "Frank Lampard Coventry City manager", "debe": ["Lampard"], "wiki": "Frank Lampard", "momento": "Lampard"},
     {"buscar": "Coventry Building Society Arena stadium", "debe": ["Arena"], "wiki": "Coventry Building Society Arena", "momento": "triplete"},
     {"buscar": "Cole Palmer Chelsea", "debe": ["Palmer"], "wiki": "Cole Palmer", "momento": "Palmer"},
     {"buscar": "Morgan Rogers footballer", "debe": ["Morgan", "Rogers"], "wiki": "Morgan Rogers", "momento": "Rogers"},
-    {"buscar": "João Pedro Chelsea", "debe": ["Pedro"], "wiki": "João Pedro (footballer, born 2001)", "momento": "rodilla"},
+    {"buscar": "Ricoh Arena Coventry stadium", "debe": ["Arena"], "momento": "poco"},
     {"buscar": "Xabi Alonso manager 2025", "debe": ["Alonso"], "wiki": "Xabi Alonso", "momento": "Xabi"},
     {"buscar": "Stamford Bridge stadium Chelsea", "debe": ["Stamford"], "wiki": "Stamford Bridge (stadium)", "momento": "octavo"}
   ],
