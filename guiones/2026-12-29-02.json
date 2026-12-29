@@ -9,10 +9,10 @@
     {
       "buscar": "Kenan Yildiz Juventus",
       "debe": [
-        "Kenan Y",
-        "ld"
+        "Kenan Yıldız"
       ],
-      "wiki": "Kenan Yıldız"
+      "wiki": "Kenan Yıldız",
+      "momento": "Cien"
     },
     {
       "buscar": "Parc des Princes stadium Paris Saint-Germain",
@@ -24,14 +24,6 @@
       "momento": "PSG"
     },
     {
-      "buscar": "Kenan Yıldız Juventus 2024",
-      "debe": [
-        "Kenan Y",
-        "ld"
-      ],
-      "momento": "Yildiz"
-    },
-    {
       "buscar": "Allianz Stadium Turin Juventus",
       "debe": [
         "Allianz"
@@ -40,25 +32,34 @@
       "momento": "Juventus"
     },
     {
-      "buscar": "Kenan Yıldız Turkey national team",
+      "buscar": "Juventus Stadium Turin interior",
       "debe": [
-        "Kenan Y",
-        "ld"
+        "Juventus",
+        "Stadium"
+      ],
+      "momento": "Juve"
+    },
+    {
+      "buscar": "Turkish flag waving",
+      "debe": [
+        "flag",
+        "Turk"
       ],
       "momento": "turco"
     },
     {
-      "buscar": "Paris Saint-Germain Parc des Princes",
+      "buscar": "Parc des Princes Paris night",
       "debe": [
-        "Parc"
+        "Parc",
+        "Princes"
       ],
       "momento": "enero"
     },
     {
-      "buscar": "Kenan Yildiz footballer",
+      "buscar": "Allianz Stadium Torino",
       "debe": [
-        "Kenan Y",
-        "ld"
+        "Allianz",
+        "Stadium"
       ],
       "momento": "rumor"
     }
