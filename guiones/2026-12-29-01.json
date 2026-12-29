@@ -8,11 +8,11 @@
   "imagenes": [
     {"buscar": "Estádio do Dragão FC Porto stadium", "debe": ["Dragao"], "wiki": "Estádio do Dragão", "momento": "Porto"},
     {"buscar": "Francesco Farioli Porto coach 2025", "debe": ["Farioli"], "wiki": "Francesco Farioli", "momento": "Farioli"},
-    {"buscar": "C.D. Nacional Madeira football club", "debe": ["Nacional"], "wiki": "C.D. Nacional", "momento": "Nacional"},
+    {"buscar": "Estadio da Madeira Choupana", "debe": ["Madeira"], "wiki": "Estádio da Madeira", "momento": "Nacional"},
     {"buscar": "Samu Aghehowa FC Porto 2025", "debe": ["Samu"], "wiki": "Samu Aghehowa", "momento": "Samu"},
-    {"buscar": "Borja Sainz FC Porto", "debe": ["Sainz"], "wiki": "Borja Sainz", "momento": "Sainz"},
+    {"buscar": "Borja Sainz", "debe": ["Borja", "Sainz"], "wiki": "Borja Sainz", "momento": "Sainz"},
     {"buscar": "Jan Bednarek FC Porto", "debe": ["Bednarek"], "wiki": "Jan Bednarek", "momento": "Bednarek"},
-    {"buscar": "Gabri Veiga FC Porto 2025", "debe": ["Veiga"], "wiki": "Gabri Veiga", "momento": "Veiga"},
+    {"buscar": "Gabri Veiga", "debe": ["Veiga"], "wiki": "Gabri Veiga", "momento": "Veiga"},
     {"buscar": "Estádio da Luz Benfica stadium", "debe": ["Luz"], "wiki": "Estádio da Luz", "momento": "Benfica"}
   ],
   "publicacion": {
