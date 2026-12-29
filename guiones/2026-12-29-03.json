@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-29-03",
+  "titular": "¡Marmoush le responde a De Zerbi con gol!",
+  "gancho": "¡Su técnico dijo que no era suficiente, y a los cuatro minutos le respondió con gol!",
+  "desarrollo": "Es Omar Marmoush, el egipcio que el Manchester City le prestó al Tottenham. Antes del partido, Roberto De Zerbi lo criticó en público: dijo que lo que ofrecía no alcanzaba. ¿Y sabes qué? Hoy, contra el Brighton, Marmoush abrió el marcador al minuto cuatro. Pero ojo, Kostoulas empató al treinta y tres. El Tottenham pegó en el palo y en el travesaño, y terminó uno a uno.",
+  "cierre": "¿Marmoush le cerró la boca a su técnico? Comenta y sigue a 11 Records.",
+  "comentario": "¿De Zerbi fue injusto con Marmoush, sí o no?",
+  "imagenes": [
+    {"buscar": "Omar Marmoush Tottenham 2026", "debe": ["Marmoush"], "wiki": "Omar Marmoush", "momento": "técnico"},
+    {"buscar": "Omar Marmoush Manchester City", "debe": ["Marmoush"], "wiki": "Omar Marmoush", "momento": "egipcio"},
+    {"buscar": "Etihad Stadium Manchester City", "debe": ["Etihad"], "wiki": "City of Manchester Stadium", "momento": "City"},
+    {"buscar": "Tottenham Hotspur Stadium", "debe": ["Tottenham", "Stadium"], "wiki": "Tottenham Hotspur Stadium", "momento": "Tottenham"},
+    {"buscar": "Roberto De Zerbi manager", "debe": ["Zerbi"], "wiki": "Roberto De Zerbi", "momento": "Zerbi"},
+    {"buscar": "Brighton Amex Stadium Falmer", "debe": ["Amex"], "wiki": "Falmer Stadium", "momento": "Brighton"},
+    {"buscar": "Omar Marmoush goal celebration", "debe": ["Marmoush"], "wiki": "Omar Marmoush", "momento": "marcador"},
+    {"buscar": "Charalampos Kostoulas Brighton", "debe": ["Kostoulas"], "wiki": "Charalampos Kostoulas", "momento": "Kostoulas"},
+    {"buscar": "Tottenham Hotspur Stadium interior pitch", "debe": ["Tottenham"], "momento": "travesaño"}
+  ],
+  "publicacion": {
+    "texto": "¡De Zerbi lo criticó y Marmoush respondió con gol! ⚽🔥\nEl egipcio, prestado por el Manchester City, marcó al minuto 4 ante el Brighton, pero Kostoulas empató y el Tottenham no pasó del 1-1.\n¿Marmoush le cerró la boca a su técnico? Te leo 👇\n\nFuente: ESPN\n#futbol #11records #Marmoush #Tottenham #PremierLeague",
+    "titulo_youtube": "De Zerbi dijo que no era suficiente… y Marmoush le respondió con gol al minuto 4",
+    "etiquetas": ["Omar Marmoush", "Tottenham", "Roberto De Zerbi", "Brighton", "Premier League", "Manchester City", "fútbol"]
+  },
+  "fuente": "https://africa.espn.com/football/match/_/gameId/401879186"
+}
