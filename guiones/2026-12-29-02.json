@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-29-02",
+  "titular": "¿Cien millones del PSG por Kenan Yildiz?",
+  "gancho": "¿Cien millones por un jugador que casi no ha jugado esta temporada?",
+  "desarrollo": "Según La Gazzetta dello Sport, el PSG va por Kenan Yildiz, el diez de la Juventus. Se habla de una primera oferta de ochenta millones de euros. Pero la Juve no lo soltaría por menos de cien. Ojo: el turco de veintiún años se fracturó el pie al inicio de la temporada y apenas ha vuelto. ¡Y aun así, el PSG lo quiere en enero! Por ahora es solo un rumor: no hay nada oficial.",
+  "cierre": "¿Tú pagarías cien millones por Yildiz? Comenta y sigue a 11 Records.",
+  "comentario": "¿Yildiz vale cien millones, sí o no?",
+  "imagenes": [
+    {"buscar": "Kenan Yildiz Juventus 2025", "debe": ["Yildiz"], "wiki": "Kenan Yıldız"},
+    {"buscar": "La Gazzetta dello Sport newspaper", "debe": ["Gazzetta"], "wiki": "La Gazzetta dello Sport", "momento": "Gazzetta"},
+    {"buscar": "Parc des Princes stadium Paris Saint-Germain", "debe": ["Parc", "Princes"], "wiki": "Parc des Princes", "momento": "PSG"},
+    {"buscar": "Kenan Yildiz Juventus number 10", "debe": ["Yildiz"], "wiki": "Kenan Yıldız", "momento": "Yildiz"},
+    {"buscar": "Allianz Stadium Turin Juventus", "debe": ["Allianz"], "wiki": "Juventus Stadium", "momento": "Juventus"},
+    {"buscar": "Kenan Yildiz Turkey national team", "debe": ["Yildiz"], "momento": "turco"},
+    {"buscar": "Paris Saint-Germain Parc des Princes", "debe": ["Parc"], "wiki": "Parc des Princes", "momento": "enero"},
+    {"buscar": "Kenan Yildiz Juventus 2026", "debe": ["Yildiz"], "wiki": "Kenan Yıldız", "momento": "rumor"}
+  ],
+  "publicacion": {
+    "texto": "¡El PSG va por el 10 de la Juventus! 💰🔥\nSegún La Gazzetta dello Sport, el PSG prepara una oferta por Kenan Yildiz: se habla de 80 millones de euros y la Juve pediría al menos 100. Es un rumor, no hay nada oficial.\n¿Yildiz vale 100 millones? Te leo 👇\n\nFuente: La Gazzetta dello Sport vía Goal y Get French Football News\n#futbol #11records #Yildiz #Juventus #PSG",
+    "titulo_youtube": "¿100 millones por Kenan Yildiz? El PSG va por el 10 de la Juventus",
+    "etiquetas": ["Kenan Yildiz", "Juventus", "PSG", "Paris Saint-Germain", "fichajes", "Serie A", "fútbol"]
+  },
+  "fuente": "https://www.goal.com/es-mx/noticias/el-psg-prepara-una-oferta-de-100-millones-por-kenan-yildiz-negocia-con-una-juventus-necesitada-de-dinero-mientras-arsenal-y-chelsea-estan-al-acecho/blt7bebbcbfd893db2e"
+}
