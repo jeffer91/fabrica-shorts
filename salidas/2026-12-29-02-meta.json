@@ -1,17 +1,17 @@
 {
  "id": "2026-12-29-02",
- "fecha": "2026-12-29 20:12",
+ "fecha": "2026-12-29 20:47",
  "voz": {
   "generada": {
-   "duracion_s": 29.2,
-   "hablado_s": 24.43,
-   "pausa_mediana": 0.37,
+   "duracion_s": 29.16,
+   "hablado_s": 24.41,
+   "pausa_mediana": 0.36,
    "pausas_min": 26.7,
-   "rango_st": 3.06,
-   "f0_hz": 182.3,
-   "dinamica_db": 6.73,
+   "rango_st": 3.07,
+   "f0_hz": 181.7,
+   "dinamica_db": 6.82,
    "palabras": 99,
-   "palabras_seg": 4.05
+   "palabras_seg": 4.06
   },
   "perfil": {
    "palabras_seg": 3.395,
@@ -64,12 +64,12 @@
   [
    "pregunta",
    24.9,
-   27.79
+   27.48
   ],
   [
    "sonrisa",
-   27.79,
-   29.74
+   27.48,
+   29.68
   ]
  ],
  "ajustes": {
