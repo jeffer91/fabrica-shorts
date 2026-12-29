@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-29-01",
+  "titular": "¡El Porto cierra 2026 invicto en la liga!",
+  "gancho": "¡Dieciséis partidos y ni una sola derrota! Así cierra el Porto su 2026.",
+  "desarrollo": "Mira lo que pasó en el Dragão. El Porto de Francesco Farioli le ganó tres a uno al Nacional. Abrió Samu, pero el Nacional empató de córner. Borja Sainz volvió a poner arriba al Porto. Y en el segundo tiempo, Bednarek marcó tras un tiro libre de Gabri Veiga. ¿El balance? Quince victorias, un empate y cero derrotas. ¡Cuarenta y seis puntos, y seis de ventaja sobre el Benfica!",
+  "cierre": "¿Alguien lo frenará en 2027? Comenta y sigue a 11 Records. Dieciséis partidos, y ni una derrota.",
+  "comentario": "¿El Porto de Farioli será campeón invicto?",
+  "imagenes": [
+    {"buscar": "Estádio do Dragão FC Porto stadium", "debe": ["Dragao"], "wiki": "Estádio do Dragão", "momento": "Porto"},
+    {"buscar": "Francesco Farioli Porto coach 2025", "debe": ["Farioli"], "wiki": "Francesco Farioli", "momento": "Farioli"},
+    {"buscar": "C.D. Nacional Madeira football club", "debe": ["Nacional"], "wiki": "C.D. Nacional", "momento": "Nacional"},
+    {"buscar": "Samu Aghehowa FC Porto 2025", "debe": ["Samu"], "wiki": "Samu Aghehowa", "momento": "Samu"},
+    {"buscar": "Borja Sainz FC Porto", "debe": ["Sainz"], "wiki": "Borja Sainz", "momento": "Sainz"},
+    {"buscar": "Jan Bednarek FC Porto", "debe": ["Bednarek"], "wiki": "Jan Bednarek", "momento": "Bednarek"},
+    {"buscar": "Gabri Veiga FC Porto 2025", "debe": ["Veiga"], "wiki": "Gabri Veiga", "momento": "Veiga"},
+    {"buscar": "Estádio da Luz Benfica stadium", "debe": ["Luz"], "wiki": "Estádio da Luz", "momento": "Benfica"}
+  ],
+  "publicacion": {
+    "texto": "¡El Porto no sabe perder! 🐉🔥\nEl Porto de Francesco Farioli le ganó 3-1 al Nacional y cierra 2026 invicto en la liga: 15 victorias, 1 empate y 0 derrotas, con 46 puntos y seis de ventaja sobre el Benfica.\n¿Será campeón invicto? Te leo 👇\n\nFuente: Futebol 365 y Okay News\n#futbol #11records #FCPorto #Samu #LigaPortugal",
+    "titulo_youtube": "¡El Porto cierra 2026 invicto! 3-1 al Nacional y seis puntos sobre el Benfica",
+    "etiquetas": ["FC Porto", "Samu Aghehowa", "Francesco Farioli", "Gabri Veiga", "Liga Portugal", "Benfica", "fútbol"]
+  },
+  "fuente": "https://futebol365.pt/artigo/gabri-veiga-assiste-duas-vezes-e-fc-porto-vence-o-nacional-no-dragao/"
+}
