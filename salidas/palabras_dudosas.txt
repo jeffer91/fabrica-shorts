@@ -149,3 +149,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-28-03: rayados, bournemouth
 2026-12-28-03: rayados, bournemouth, tri
 2026-12-29-01: dragao, bednarek, veiga
+2026-12-29-01: dragao, bednarek, veiga
