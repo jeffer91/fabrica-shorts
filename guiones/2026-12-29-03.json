@@ -48,9 +48,10 @@
       "momento": "Zerbi"
     },
     {
-      "buscar": "Brighton Amex Stadium Falmer",
+      "buscar": "Falmer Stadium aerial view",
       "debe": [
-        "Amex"
+        "Falmer",
+        "aerial"
       ],
       "wiki": "Falmer Stadium",
       "momento": "Brighton"
@@ -71,11 +72,11 @@
       "momento": "Kostoulas"
     },
     {
-      "buscar": "Tottenham Hotspur Stadium match",
+      "buscar": "Omar Marmoush 2024",
       "debe": [
-        "Tottenham"
+        "Marmoush"
       ],
-      "momento": "travesaño"
+      "momento": "palo"
     }
   ],
   "publicacion": {
