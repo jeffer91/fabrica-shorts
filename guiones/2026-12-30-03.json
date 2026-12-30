@@ -6,20 +6,93 @@
   "cierre": "¿El Arsenal ya es candidato al título? Comenta, sigue a 11 Records y aplaude al ecuatoriano.",
   "comentario": "¿El Arsenal será campeón de la Premier esta temporada?",
   "imagenes": [
-    {"buscar": "Piero Hincapié Arsenal 2025", "debe": ["Hincapie"], "wiki": "Piero Hincapié", "momento": "ecuatoriano"},
-    {"buscar": "Craven Cottage stadium Fulham", "debe": ["Craven", "Cottage"], "wiki": "Craven Cottage", "momento": "Craven"},
-    {"buscar": "Calvin Bassey Fulham", "debe": ["Bassey"], "wiki": "Calvin Bassey", "momento": "Bassey"},
-    {"buscar": "Piero Hincapié Ecuador footballer", "debe": ["Hincapie"], "wiki": "Piero Hincapié", "momento": "palo"},
-    {"buscar": "Noni Madueke Arsenal", "debe": ["Madueke"], "wiki": "Noni Madueke", "momento": "Madueke"},
-    {"buscar": "Kai Havertz Arsenal", "debe": ["Havertz"], "wiki": "Kai Havertz", "momento": "Havertz"},
-    {"buscar": "Christos Tzolis footballer", "debe": ["Tzolis"], "wiki": "Christos Tzolis", "momento": "Tzolis"},
-    {"buscar": "Mikel Arteta Arsenal manager", "debe": ["Arteta"], "wiki": "Mikel Arteta", "momento": "líder"},
-    {"buscar": "Etihad Stadium Manchester City", "debe": ["Etihad"], "wiki": "City of Manchester Stadium", "momento": "City"}
+    {
+      "buscar": "Piero Hincapié Arsenal 2025",
+      "debe": [
+        "Hincapie"
+      ],
+      "wiki": "Piero Hincapié",
+      "momento": "ecuatoriano"
+    },
+    {
+      "buscar": "Craven Cottage Fulham stadium pitch stands",
+      "debe": [
+        "Craven",
+        "Cottage"
+      ],
+      "wiki": "Craven Cottage",
+      "momento": "Craven"
+    },
+    {
+      "buscar": "Calvin Bassey Fulham 2024",
+      "debe": [
+        "Calvin",
+        "Bassey"
+      ],
+      "wiki": "Calvin Bassey",
+      "momento": "Bassey"
+    },
+    {
+      "buscar": "Piero Hincapié Ecuador footballer",
+      "debe": [
+        "Hincapie"
+      ],
+      "wiki": "Piero Hincapié",
+      "momento": "apareció"
+    },
+    {
+      "buscar": "Noni Madueke Arsenal",
+      "debe": [
+        "Madueke"
+      ],
+      "wiki": "Noni Madueke",
+      "momento": "Madueke"
+    },
+    {
+      "buscar": "Kai Havertz Arsenal",
+      "debe": [
+        "Havertz"
+      ],
+      "wiki": "Kai Havertz",
+      "momento": "Havertz"
+    },
+    {
+      "buscar": "Christos Tzolis footballer",
+      "debe": [
+        "Tzolis"
+      ],
+      "wiki": "Christos Tzolis",
+      "momento": "Tzolis"
+    },
+    {
+      "buscar": "Mikel Arteta Arsenal manager",
+      "debe": [
+        "Arteta"
+      ],
+      "wiki": "Mikel Arteta",
+      "momento": "líder"
+    },
+    {
+      "buscar": "Etihad Stadium Manchester City",
+      "debe": [
+        "Etihad"
+      ],
+      "wiki": "City of Manchester Stadium",
+      "momento": "City"
+    }
   ],
   "publicacion": {
     "texto": "¡Un ecuatoriano rescató al líder! 🇪🇨🔥\nFulham 1-2 Arsenal: Hincapié empató tras el gol de Bassey y Tzolis firmó la remontada antes del descanso. El Arsenal cierra 2026 seis puntos arriba del City.\n¿Ya es candidato al título? Te leo 👇\n\nFuente: Claro Sports\n#futbol #11records #Arsenal #Hincapie #PremierLeague",
     "titulo_youtube": "Hincapié rescata al Arsenal: Fulham 1-2 Arsenal y el líder se va seis puntos arriba",
-    "etiquetas": ["Arsenal", "Piero Hincapié", "Fulham", "Christos Tzolis", "Premier League", "Ecuador", "fútbol"]
+    "etiquetas": [
+      "Arsenal",
+      "Piero Hincapié",
+      "Fulham",
+      "Christos Tzolis",
+      "Premier League",
+      "Ecuador",
+      "fútbol"
+    ]
   },
   "fuente": "https://clarosports.com/futbol/premier-league/fulham-vs-arsenal-en-vivo-la-premier-league-2026-resultado-y-goles-de-la-jornada-18"
 }
