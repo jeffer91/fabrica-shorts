@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-03",
+  "titular": "¡Hincapié rescata al Arsenal en Craven Cottage!",
+  "gancho": "¡Un ecuatoriano rescató al Arsenal en Londres! Se llama Piero Hincapié.",
+  "desarrollo": "Mira lo que pasó en Craven Cottage. Calvin Bassey adelantó al Fulham al minuto doce. Pero ocho minutos después apareció Hincapié, solito en el segundo palo, tras un centro de Noni Madueke. ¿Y sabes qué? Antes del descanso, Kai Havertz lanzó el contragolpe y Christos Tzolis firmó la remontada. ¡Dos a uno! El Arsenal cierra el año como líder, seis puntos por encima del Manchester City.",
+  "cierre": "¿El Arsenal ya es candidato al título? Comenta, sigue a 11 Records y aplaude al ecuatoriano.",
+  "comentario": "¿El Arsenal será campeón de la Premier esta temporada?",
+  "imagenes": [
+    {"buscar": "Piero Hincapié Arsenal 2025", "debe": ["Hincapie"], "wiki": "Piero Hincapié", "momento": "ecuatoriano"},
+    {"buscar": "Craven Cottage stadium Fulham", "debe": ["Craven", "Cottage"], "wiki": "Craven Cottage", "momento": "Craven"},
+    {"buscar": "Calvin Bassey Fulham", "debe": ["Bassey"], "wiki": "Calvin Bassey", "momento": "Bassey"},
+    {"buscar": "Piero Hincapié Ecuador footballer", "debe": ["Hincapie"], "wiki": "Piero Hincapié", "momento": "palo"},
+    {"buscar": "Noni Madueke Arsenal", "debe": ["Madueke"], "wiki": "Noni Madueke", "momento": "Madueke"},
+    {"buscar": "Kai Havertz Arsenal", "debe": ["Havertz"], "wiki": "Kai Havertz", "momento": "Havertz"},
+    {"buscar": "Christos Tzolis footballer", "debe": ["Tzolis"], "wiki": "Christos Tzolis", "momento": "Tzolis"},
+    {"buscar": "Mikel Arteta Arsenal manager", "debe": ["Arteta"], "wiki": "Mikel Arteta", "momento": "líder"},
+    {"buscar": "Etihad Stadium Manchester City", "debe": ["Etihad"], "wiki": "City of Manchester Stadium", "momento": "City"}
+  ],
+  "publicacion": {
+    "texto": "¡Un ecuatoriano rescató al líder! 🇪🇨🔥\nFulham 1-2 Arsenal: Hincapié empató tras el gol de Bassey y Tzolis firmó la remontada antes del descanso. El Arsenal cierra 2026 seis puntos arriba del City.\n¿Ya es candidato al título? Te leo 👇\n\nFuente: Claro Sports\n#futbol #11records #Arsenal #Hincapie #PremierLeague",
+    "titulo_youtube": "Hincapié rescata al Arsenal: Fulham 1-2 Arsenal y el líder se va seis puntos arriba",
+    "etiquetas": ["Arsenal", "Piero Hincapié", "Fulham", "Christos Tzolis", "Premier League", "Ecuador", "fútbol"]
+  },
+  "fuente": "https://clarosports.com/futbol/premier-league/fulham-vs-arsenal-en-vivo-la-premier-league-2026-resultado-y-goles-de-la-jornada-18"
+}
