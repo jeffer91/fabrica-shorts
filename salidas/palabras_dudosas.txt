@@ -159,3 +159,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-30-01: elvedi, records
 2026-12-30-01: elvedi, records
 2026-12-30-02: maresca, donaruma, geronimo, premier, diusberi, jol, jalan, tarkovski, ruli
+2026-12-30-03: arsenal, hincapie, bassey, noni, madueke, kai, tsolis
