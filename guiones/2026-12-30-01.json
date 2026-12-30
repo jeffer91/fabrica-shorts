@@ -6,20 +6,94 @@
   "cierre": "¿Puede el Leeds aguantar en zona de Champions? Comenta y sigue a 11 Records.",
   "comentario": "¿El Leeds termina la temporada en el top cuatro, sí o no?",
   "imagenes": [
-    {"buscar": "Elland Road Leeds United stadium", "debe": ["Elland"], "wiki": "Elland Road", "momento": "Leeds"},
-    {"buscar": "MKM Stadium Hull City", "debe": ["MKM"], "wiki": "MKM Stadium", "momento": "Hull"},
-    {"buscar": "Daniel Farke Leeds United manager", "debe": ["Farke"], "wiki": "Daniel Farke", "momento": "Farke"},
-    {"buscar": "Dominic Calvert-Lewin footballer", "debe": ["Calvert"], "wiki": "Dominic Calvert-Lewin", "momento": "Calvert"},
-    {"buscar": "James Justin footballer Leeds", "debe": ["James", "Justin"], "wiki": "James Justin", "momento": "Justin"},
-    {"buscar": "Nico Elvedi footballer", "debe": ["Elvedi"], "wiki": "Nico Elvedi", "momento": "Elvedi"},
-    {"buscar": "Anton Stach footballer", "debe": ["Stach"], "wiki": "Anton Stach", "momento": "Stach"},
-    {"buscar": "MKM Stadium Hull", "debe": ["MKM"], "wiki": "MKM Stadium", "momento": "casa"},
-    {"buscar": "Elland Road stadium Leeds", "debe": ["Elland"], "wiki": "Elland Road", "momento": "aguantar"}
+    {
+      "buscar": "Elland Road Leeds United stadium",
+      "debe": [
+        "Elland"
+      ],
+      "wiki": "Elland Road",
+      "momento": "Leeds"
+    },
+    {
+      "buscar": "MKM Stadium North Stand Hull",
+      "debe": [
+        "MKM",
+        "Stand"
+      ],
+      "wiki": "MKM Stadium",
+      "momento": "Hull"
+    },
+    {
+      "buscar": "Daniel Farke Leeds United manager",
+      "debe": [
+        "Farke"
+      ],
+      "wiki": "Daniel Farke",
+      "momento": "Farke"
+    },
+    {
+      "buscar": "Dominic Calvert-Lewin footballer",
+      "debe": [
+        "Calvert"
+      ],
+      "wiki": "Dominic Calvert-Lewin",
+      "momento": "Calvert"
+    },
+    {
+      "buscar": "James Justin footballer Leeds",
+      "debe": [
+        "James",
+        "Justin"
+      ],
+      "wiki": "James Justin",
+      "momento": "Justin"
+    },
+    {
+      "buscar": "Nico Elvedi footballer",
+      "debe": [
+        "Elvedi"
+      ],
+      "wiki": "Nico Elvedi",
+      "momento": "Elvedi"
+    },
+    {
+      "buscar": "Anton Stach footballer",
+      "debe": [
+        "Stach"
+      ],
+      "wiki": "Anton Stach",
+      "momento": "Stach"
+    },
+    {
+      "buscar": "MKM Stadium North Stand Hull",
+      "debe": [
+        "MKM",
+        "Stand"
+      ],
+      "wiki": "MKM Stadium",
+      "momento": "casa"
+    },
+    {
+      "buscar": "Elland Road stadium Leeds",
+      "debe": [
+        "Elland"
+      ],
+      "wiki": "Elland Road",
+      "momento": "aguantar"
+    }
   ],
   "publicacion": {
     "texto": "¡El Leeds golea 5-0 al Hull y se mete en el top cuatro! 🔥⚽\nCalvert-Lewin, Justin, Elvedi y un doblete de Anton Stach: primera derrota en casa del Hull en la liga y el equipo de Farke cuarto en la Premier, por ahora.\n¿Puede el Leeds aguantar en zona de Champions? Te leo 👇\n\nFuente: Sharjah24\n#futbol #11records #Leeds #PremierLeague #Stach",
     "titulo_youtube": "El Leeds golea 5-0 al Hull y se mete cuarto en la Premier League",
-    "etiquetas": ["Leeds United", "Anton Stach", "Calvert-Lewin", "Daniel Farke", "Hull City", "Premier League", "fútbol"]
+    "etiquetas": [
+      "Leeds United",
+      "Anton Stach",
+      "Calvert-Lewin",
+      "Daniel Farke",
+      "Hull City",
+      "Premier League",
+      "fútbol"
+    ]
   },
   "fuente": "https://sharjah24.ae/en/Articles/2026/12/30/KMR3"
 }
