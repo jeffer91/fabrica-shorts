@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-31-03",
+  "titular": "¡Doblete de Caicedo y el Chelsea golea!",
+  "gancho": "¡Moisés Caicedo hizo dos goles y el Chelsea aplastó cuatro a cero al Ipswich!",
+  "desarrollo": "Mira cómo fue. Primero, de cabeza, tras un córner de Malo Gusto. Y apenas arrancó el segundo tiempo, ¡volea tras un pase de Morgan Rogers! Después Rogers marcó el suyo, y João Pedro cerró la goleada saliendo desde el banco. Ojo, el arquero Christian Walton hizo nueve atajadas, y aun así no alcanzó. El equipo de Xabi Alonso cierra el año sonriendo, y el Ipswich termina último.",
+  "cierre": "¿El mejor volante de la Premier? Sigue a 11 Records y comenta, porque esta vez...",
+  "comentario": "¿Caicedo es hoy el mejor volante de la Premier League?",
+  "imagenes": [
+    {"buscar": "Moisés Caicedo Chelsea 2025", "debe": ["Caicedo"], "wiki": "Moisés Caicedo", "momento": "Caicedo"},
+    {"buscar": "Portman Road stadium Ipswich", "debe": ["Portman"], "wiki": "Portman Road", "momento": "Ipswich"},
+    {"buscar": "Malo Gusto Chelsea", "debe": ["Gusto"], "wiki": "Malo Gusto", "momento": "Gusto"},
+    {"buscar": "Morgan Rogers footballer 2025", "debe": ["Morgan", "Rogers"], "wiki": "Morgan Rogers", "momento": "Rogers"},
+    {"buscar": "João Pedro Chelsea 2025", "debe": ["Pedro"], "wiki": "João Pedro (footballer, born 2001)", "momento": "Pedro"},
+    {"buscar": "Christian Walton goalkeeper Ipswich", "debe": ["Walton"], "wiki": "Christian Walton", "momento": "Walton"},
+    {"buscar": "Xabi Alonso coach 2025", "debe": ["Xabi", "Alonso"], "wiki": "Xabi Alonso", "momento": "Xabi"},
+    {"buscar": "Moises Caicedo Ecuador national team", "debe": ["Caicedo"], "wiki": "Moisés Caicedo", "momento": "volante"}
+  ],
+  "publicacion": {
+    "texto": "¡Doblete de Moisés Caicedo! 🇪🇨🔥\nEl ecuatoriano marcó de cabeza y de volea, y el Chelsea de Xabi Alonso goleó cuatro a cero al Ipswich en la Premier.\n¿Es el mejor volante de la liga? Te leo 👇\n\nFuente: Sky Sports\n#futbol #11records #Caicedo #Chelsea #PremierLeague",
+    "titulo_youtube": "¡Doblete de Moisés Caicedo! El Chelsea aplasta 4-0 al Ipswich en la Premier",
+    "etiquetas": ["Moisés Caicedo", "Chelsea", "Ipswich Town", "Premier League", "Xabi Alonso", "Ecuador", "fútbol"]
+  },
+  "fuente": "https://www.skysports.com/football/ipswich-town-vs-chelsea/report/559620"
+}
