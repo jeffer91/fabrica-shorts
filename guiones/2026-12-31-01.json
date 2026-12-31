@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-31-01",
+  "titular": "¡Liverpool remonta y golea en Villa Park!",
+  "gancho": "¡Perdía dos a cero y terminó ganando cinco a dos! El Liverpool hizo locuras en Villa Park.",
+  "desarrollo": "Mira esto. Pau Torres y un penal de McGinn pusieron arriba al Aston Villa. Pero Tyrone Mings se fue expulsado antes del descanso. Trey Nyoni descontó en el añadido del primer tiempo. Ojo, después el argentino Mac Allister empató. Chiesa, recién entrado, le dio la vuelta. ¿Y el final? Koumas y Wirtz sellaron la goleada.",
+  "cierre": "Sigue a 11 Records y dime, ¿quién más remonta así un partido que perdía?",
+  "comentario": "¿Mejor remontada de la Premier esta temporada, sí o no?",
+  "imagenes": [
+    {"buscar": "Villa Park stadium Aston Villa", "debe": ["Villa", "Park"], "wiki": "Villa Park", "momento": "Villa"},
+    {"buscar": "Pau Torres Aston Villa", "debe": ["Pau", "Torres"], "wiki": "Pau Torres", "momento": "Torres"},
+    {"buscar": "John McGinn Aston Villa", "debe": ["McGinn"], "wiki": "John McGinn", "momento": "McGinn"},
+    {"buscar": "Tyrone Mings Aston Villa", "debe": ["Mings"], "wiki": "Tyrone Mings", "momento": "Mings"},
+    {"buscar": "Trey Nyoni Liverpool", "debe": ["Nyoni"], "wiki": "Trey Nyoni", "momento": "Nyoni"},
+    {"buscar": "Alexis Mac Allister Liverpool", "debe": ["Mac", "Allister"], "wiki": "Alexis Mac Allister", "momento": "Allister"},
+    {"buscar": "Federico Chiesa Liverpool", "debe": ["Chiesa"], "wiki": "Federico Chiesa", "momento": "Chiesa"},
+    {"buscar": "Lewis Koumas Liverpool footballer", "debe": ["Lewis", "Koumas"], "wiki": "Lewis Koumas", "momento": "Koumas"},
+    {"buscar": "Florian Wirtz Liverpool", "debe": ["Wirtz"], "wiki": "Florian Wirtz", "momento": "Wirtz"}
+  ],
+  "publicacion": {
+    "texto": "¡Perdía 2-0 y ganó 5-2! 🔥⚽\nEl Liverpool remontó en Villa Park con goles de Nyoni, Mac Allister, Chiesa, Koumas y Wirtz tras la expulsión de Tyrone Mings.\n¿Mejor remontada de la Premier esta temporada? Te leo 👇\n\nFuente: 3news\n#futbol #11records #Liverpool #PremierLeague #MacAllister",
+    "titulo_youtube": "¡Perdía 2-0 y ganó 5-2! La remontada del Liverpool ante el Aston Villa",
+    "etiquetas": ["Liverpool", "Aston Villa", "Alexis Mac Allister", "Florian Wirtz", "Federico Chiesa", "Premier League", "fútbol"]
+  },
+  "fuente": "https://3news.com/sports/football/premier-league-results-30-december-2026"
+}
