@@ -16,10 +16,11 @@
       "momento": "Cristiano"
     },
     {
-      "buscar": "Riyadh skyline Kingdom Centre",
+      "buscar": "Riyadh",
       "debe": [
         "Riyadh"
       ],
+      "wiki": "Riyadh",
       "momento": "Riad"
     },
     {
@@ -39,9 +40,9 @@
       "momento": "Martinelli"
     },
     {
-      "buscar": "Sultan Mandash Al Hilal",
+      "buscar": "Al Hilal 2023",
       "debe": [
-        "Mandash"
+        "Hilal"
       ],
       "momento": "Mandash"
     },
@@ -54,16 +55,15 @@
       "momento": "Summerville"
     },
     {
-      "buscar": "Cristiano Ronaldo Al Nassr 2025",
+      "buscar": "Cristiano Ronaldo 2023",
       "debe": [
         "Cristiano",
         "Ronaldo"
       ],
-      "wiki": "Cristiano Ronaldo",
       "momento": "travesaño"
     },
     {
-      "buscar": "Ange Postecoglou",
+      "buscar": "Ange Postecoglou Celtic",
       "debe": [
         "Postecoglou"
       ],
@@ -71,11 +71,11 @@
       "momento": "Postecoglou"
     },
     {
-      "buscar": "Simone Inzaghi",
+      "buscar": "Simone Inzaghi Inter",
       "debe": [
+        "Simone",
         "Inzaghi"
       ],
-      "wiki": "Simone Inzaghi",
       "momento": "Inzaghi"
     }
   ],
