@@ -6,20 +6,80 @@
   "cierre": "¿Traición o profesionalismo? Comenta y sigue a 11 Records, porque este delantero...",
   "comentario": "¿Calvert-Lewin debió celebrar el gol ante el Everton?",
   "imagenes": [
-    {"buscar": "Dominic Calvert-Lewin Everton", "debe": ["Calvert"], "wiki": "Dominic Calvert-Lewin"},
-    {"buscar": "Elland Road stadium Leeds", "debe": ["Elland"], "wiki": "Elland Road", "momento": "Leeds"},
-    {"buscar": "Noah Okafor footballer 2025", "debe": ["Okafor"], "wiki": "Noah Okafor", "momento": "Okafor"},
-    {"buscar": "Sean Longstaff footballer 2025", "debe": ["Longstaff"], "wiki": "Sean Longstaff", "momento": "Longstaff"},
-    {"buscar": "Dominic Calvert-Lewin Leeds United 2025", "debe": ["Calvert"], "wiki": "Dominic Calvert-Lewin", "momento": "tercero"},
-    {"buscar": "Goodison Park Everton stadium", "debe": ["Goodison"], "wiki": "Goodison Park", "momento": "descontó"},
-    {"buscar": "Daniel Farke Leeds United 2025", "debe": ["Farke"], "wiki": "Daniel Farke", "momento": "Farke"},
-    {"buscar": "Elland Road Leeds United stadium", "debe": ["Elland"], "wiki": "Elland Road", "momento": "Elland"},
-    {"buscar": "Dominic Calvert-Lewin England 2024", "debe": ["Calvert"], "wiki": "Dominic Calvert-Lewin", "momento": "delantero"}
+    {
+      "buscar": "",
+      "debe": [
+        "Calvert"
+      ],
+      "wiki": "Dominic Calvert-Lewin"
+    },
+    {
+      "buscar": "Elland Road stadium Leeds",
+      "debe": [
+        "Elland"
+      ],
+      "wiki": "Elland Road",
+      "momento": "Leeds"
+    },
+    {
+      "buscar": "Noah Okafor footballer 2025",
+      "debe": [
+        "Okafor"
+      ],
+      "wiki": "Noah Okafor",
+      "momento": "Okafor"
+    },
+    {
+      "buscar": "Sean Longstaff footballer 2025",
+      "debe": [
+        "Longstaff"
+      ],
+      "wiki": "Sean Longstaff",
+      "momento": "Longstaff"
+    },
+    {
+      "buscar": "Elland Road Leeds United stadium",
+      "debe": [
+        "Elland"
+      ],
+      "momento": "tercero"
+    },
+    {
+      "buscar": "Goodison Park Everton stadium",
+      "debe": [
+        "Goodison"
+      ],
+      "wiki": "Goodison Park",
+      "momento": "descontó"
+    },
+    {
+      "buscar": "Daniel Farke Leeds United 2025",
+      "debe": [
+        "Farke"
+      ],
+      "wiki": "Daniel Farke",
+      "momento": "Farke"
+    },
+    {
+      "buscar": "Dominic Calvert-Lewin Everton",
+      "debe": [
+        "Calvert"
+      ],
+      "momento": "Traición"
+    }
   ],
   "publicacion": {
     "texto": "¡La ley del ex se cumplió en Elland Road! ⚽🔥\nDominic Calvert-Lewin le marcó a su antiguo Everton y el Leeds de Daniel Farke ganó tres a uno para empezar el 2027.\n¿Debió celebrarlo? Te leo 👇\n\nFuente: Sky Sports\n#futbol #11records #CalvertLewin #Leeds #PremierLeague",
     "titulo_youtube": "¡Calvert-Lewin le marca a su exequipo! El Leeds vence 3-1 al Everton en la Premier",
-    "etiquetas": ["Dominic Calvert-Lewin", "Leeds United", "Everton", "Premier League", "Noah Okafor", "Daniel Farke", "fútbol"]
+    "etiquetas": [
+      "Dominic Calvert-Lewin",
+      "Leeds United",
+      "Everton",
+      "Premier League",
+      "Noah Okafor",
+      "Daniel Farke",
+      "fútbol"
+    ]
   },
   "fuente": "https://www.skysports.com/football/video/13629225/goal-d-calvert-lewin-45-leeds-3-0-everton"
 }
