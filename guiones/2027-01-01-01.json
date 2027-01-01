@@ -1,0 +1,24 @@
+{
+  "id": "2027-01-01-01",
+  "titular": "¡Endrick se fractura el pie y será operado!",
+  "gancho": "¡Quería irse del Real Madrid para jugar más, y ahora no podrá jugar en meses!",
+  "desarrollo": "Mira lo que le pasó a Endrick. El brasileño se golpeó en el entrenamiento del miércoles en Valdebebas. El club confirmó una fractura en la base del primer metatarso del pie izquierdo. Será operado en los próximos días. La prensa española habla de tres a cinco meses fuera. ¿Y lo peor? Casi no jugaba con Mourinho, y el Milan lo quería en enero.",
+  "cierre": "Sigue a 11 Records y dime, ¿debería irse del Real Madrid cuando vuelva?",
+  "comentario": "¿Endrick debe quedarse en el Real Madrid o buscar minutos en otro club?",
+  "imagenes": [
+    {"buscar": "Endrick Real Madrid 2025", "debe": ["Endrick"], "wiki": "Endrick (footballer, born 2006)", "momento": "Madrid"},
+    {"buscar": "Endrick Real Madrid training", "debe": ["Endrick"], "wiki": "Endrick (footballer, born 2006)", "momento": "Endrick"},
+    {"buscar": "Ciudad Real Madrid Valdebebas training ground", "debe": ["Ciudad", "Real", "Madrid"], "wiki": "Ciudad Real Madrid", "momento": "Valdebebas"},
+    {"buscar": "Santiago Bernabéu stadium", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "club"},
+    {"buscar": "Endrick Real Madrid 2024", "debe": ["Endrick"], "wiki": "Endrick (footballer, born 2006)", "momento": "operado"},
+    {"buscar": "José Mourinho 2025", "debe": ["Mourinho"], "wiki": "José Mourinho", "momento": "Mourinho"},
+    {"buscar": "San Siro stadium AC Milan", "debe": ["San", "Siro"], "wiki": "San Siro", "momento": "Milan"},
+    {"buscar": "Endrick Brazil national team", "debe": ["Endrick"], "wiki": "Endrick (footballer, born 2006)", "momento": "irse"}
+  ],
+  "publicacion": {
+    "texto": "¡Golpe duro para Endrick! 😱\nEl Real Madrid confirmó una fractura en la base del primer metatarso del pie izquierdo del brasileño, que será operado en los próximos días. La prensa española habla de tres a cinco meses de baja.\n¿Debe quedarse en el Madrid o buscar minutos en otro club? Te leo 👇\n\nFuente: ESPN\n#futbol #11records #RealMadrid #Endrick #LaLiga",
+    "titulo_youtube": "¡Endrick se fractura el pie y será operado! Meses fuera del Real Madrid",
+    "etiquetas": ["Endrick", "Real Madrid", "LaLiga", "José Mourinho", "lesión", "fútbol"]
+  },
+  "fuente": "https://www.espn.com/soccer/story/_/id/50930698/endrick-surgery-broken-foot-real-madrid"
+}
