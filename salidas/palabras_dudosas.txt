@@ -165,3 +165,4 @@ prueba-gestos-01: nassr, qadsiah, joao, hilal
 2026-12-31-02: aindjoven, marzio, bos, brain
 2026-12-31-03: ipswich, royers, chabi, premier
 2026-12-31-03: ipswich, royers, chabi, premier
+2027-01-01-01: endric, mourino
