@@ -1,0 +1,25 @@
+{
+  "id": "2027-01-02-01",
+  "titular": "¡JJ Gabriel ya es del Real Madrid!",
+  "gancho": "¡Tiene dieciséis años, dejó al Manchester United, y ya es jugador del Real Madrid!",
+  "desarrollo": "Se llama Yei Yei Gabriel, y era la gran joya de las inferiores del United. El Real Madrid lo anunció de forma oficial. Primero jugará en el Castilla, el filial blanco. ¿Y sabes cuánto costó? Según la prensa española, unos trescientos sesenta mil euros por derechos de formación. ¡Casi gratis! Su contrato iría hasta 2029. Y ojo, tiene pasaporte irlandés, así que no ocupa plaza de extracomunitario.",
+  "cierre": "Sigue a 11 Records y dime, ¿triunfará en Madrid un chico que apenas...",
+  "comentario": "¿JJ Gabriel llegará al primer equipo del Real Madrid?",
+  "imagenes": [
+    {"buscar": "JJ Gabriel Manchester United", "debe": ["Gabriel"], "wiki": "JJ Gabriel", "momento": "dieciséis"},
+    {"buscar": "Old Trafford stadium", "debe": ["Old", "Trafford"], "wiki": "Old Trafford", "momento": "Manchester"},
+    {"buscar": "Santiago Bernabéu stadium", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "Madrid"},
+    {"buscar": "JJ Gabriel footballer", "debe": ["Gabriel"], "wiki": "JJ Gabriel", "momento": "Gabriel"},
+    {"buscar": "Estadio Alfredo Di Stéfano Real Madrid Castilla", "debe": ["Stefano"], "wiki": "Estadio Alfredo Di Stéfano", "momento": "Castilla"},
+    {"buscar": "Ciudad Real Madrid Valdebebas", "debe": ["Valdebebas"], "momento": "costó"},
+    {"buscar": "JJ Gabriel Manchester United academy", "debe": ["Gabriel"], "wiki": "JJ Gabriel", "momento": "contrato"},
+    {"buscar": "Flag of Ireland", "debe": ["Ireland"], "wiki": "Flag of Ireland", "momento": "irlandés"},
+    {"buscar": "Santiago Bernabéu stadium Real Madrid", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "triunfará"}
+  ],
+  "publicacion": {
+    "texto": "¡El Real Madrid se lleva la joya del United! 🔥\nJJ Gabriel, de 16 años, ya es oficialmente jugador blanco y empezará en el Castilla. Según la prensa española, costó unos 360.000 euros por derechos de formación.\n¿Llegará al primer equipo? Te leo 👇\n\nFuente: RPP / Excélsior\n#futbol #11records #RealMadrid #JJGabriel #ManchesterUnited #fichajes",
+    "titulo_youtube": "¡JJ Gabriel, 16 años, deja al Manchester United y ficha por el Real Madrid!",
+    "etiquetas": ["JJ Gabriel", "Real Madrid", "Manchester United", "Real Madrid Castilla", "fichajes", "LaLiga", "fútbol"]
+  },
+  "fuente": "https://rpp.pe/futbol/futbol-mundial/jj-gabriel-es-nuevo-jugador-del-real-madrid-noticia-1725165"
+}
