@@ -6,20 +6,92 @@
   "cierre": "Sigue a 11 Records y dime, ¿triunfará en Madrid un chico que apenas...",
   "comentario": "¿JJ Gabriel llegará al primer equipo del Real Madrid?",
   "imagenes": [
-    {"buscar": "JJ Gabriel Manchester United", "debe": ["Gabriel"], "wiki": "JJ Gabriel", "momento": "dieciséis"},
-    {"buscar": "Old Trafford stadium", "debe": ["Old", "Trafford"], "wiki": "Old Trafford", "momento": "Manchester"},
-    {"buscar": "Santiago Bernabéu stadium", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "Madrid"},
-    {"buscar": "JJ Gabriel footballer", "debe": ["Gabriel"], "wiki": "JJ Gabriel", "momento": "Gabriel"},
-    {"buscar": "Estadio Alfredo Di Stéfano Real Madrid Castilla", "debe": ["Stefano"], "wiki": "Estadio Alfredo Di Stéfano", "momento": "Castilla"},
-    {"buscar": "Ciudad Real Madrid Valdebebas", "debe": ["Valdebebas"], "momento": "costó"},
-    {"buscar": "JJ Gabriel Manchester United academy", "debe": ["Gabriel"], "wiki": "JJ Gabriel", "momento": "contrato"},
-    {"buscar": "Flag of Ireland", "debe": ["Ireland"], "wiki": "Flag of Ireland", "momento": "irlandés"},
-    {"buscar": "Santiago Bernabéu stadium Real Madrid", "debe": ["Bernabeu"], "wiki": "Santiago Bernabéu Stadium", "momento": "triunfará"}
+    {
+      "buscar": "JJ Gabriel Manchester United",
+      "debe": [
+        "Gabriel"
+      ],
+      "wiki": "JJ Gabriel",
+      "momento": "dieciséis"
+    },
+    {
+      "buscar": "Old Trafford stadium 2023",
+      "debe": [
+        "Old",
+        "Trafford"
+      ],
+      "wiki": "Old Trafford",
+      "momento": "Manchester"
+    },
+    {
+      "buscar": "Santiago Bernabéu stadium",
+      "debe": [
+        "Bernabeu"
+      ],
+      "wiki": "Santiago Bernabéu Stadium",
+      "momento": "Madrid"
+    },
+    {
+      "buscar": "Carrington Training Centre Manchester United",
+      "debe": [
+        "Carrington"
+      ],
+      "wiki": "Trafford Training Centre",
+      "momento": "Gabriel"
+    },
+    {
+      "buscar": "Estadio Alfredo Di Stéfano Real Madrid Castilla",
+      "debe": [
+        "Stefano"
+      ],
+      "wiki": "Estadio Alfredo Di Stéfano",
+      "momento": "Castilla"
+    },
+    {
+      "buscar": "euro banknotes",
+      "debe": [
+        "euro"
+      ],
+      "wiki": "Euro banknotes",
+      "momento": "euros"
+    },
+    {
+      "buscar": "Florentino Pérez Real Madrid",
+      "debe": [
+        "Florentino"
+      ],
+      "wiki": "Florentino Pérez",
+      "momento": "contrato"
+    },
+    {
+      "buscar": "Aviva Stadium Dublin",
+      "debe": [
+        "Aviva"
+      ],
+      "wiki": "Aviva Stadium",
+      "momento": "irlandés"
+    },
+    {
+      "buscar": "Santiago Bernabéu stadium Real Madrid",
+      "debe": [
+        "Bernabeu"
+      ],
+      "wiki": "Santiago Bernabéu Stadium",
+      "momento": "triunfará"
+    }
   ],
   "publicacion": {
     "texto": "¡El Real Madrid se lleva la joya del United! 🔥\nJJ Gabriel, de 16 años, ya es oficialmente jugador blanco y empezará en el Castilla. Según la prensa española, costó unos 360.000 euros por derechos de formación.\n¿Llegará al primer equipo? Te leo 👇\n\nFuente: RPP / Excélsior\n#futbol #11records #RealMadrid #JJGabriel #ManchesterUnited #fichajes",
     "titulo_youtube": "¡JJ Gabriel, 16 años, deja al Manchester United y ficha por el Real Madrid!",
-    "etiquetas": ["JJ Gabriel", "Real Madrid", "Manchester United", "Real Madrid Castilla", "fichajes", "LaLiga", "fútbol"]
+    "etiquetas": [
+      "JJ Gabriel",
+      "Real Madrid",
+      "Manchester United",
+      "Real Madrid Castilla",
+      "fichajes",
+      "LaLiga",
+      "fútbol"
+    ]
   },
   "fuente": "https://rpp.pe/futbol/futbol-mundial/jj-gabriel-es-nuevo-jugador-del-real-madrid-noticia-1725165"
 }
